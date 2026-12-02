@@ -1,0 +1,16 @@
+{
+  "name": "uma-tic",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Plataforma modular de unidades de microaprendizaje TIC de la UNRC",
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "catalogo": "node scripts/generar-catalogo.mjs",
+    "check": "node scripts/validar-proyecto.mjs",
+    "test": "node --test",
+    "dev": "node scripts/generar-catalogo.mjs && node scripts/servidor.mjs"
+  }
+}

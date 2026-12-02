@@ -1,0 +1,57 @@
+name: Publicar GitHub Pages
+
+on:
+  push:
+    branches: [main, master]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: github-pages
+  cancel-in-progress: false
+
+jobs:
+  preparar:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: read
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          package-manager-cache: false
+      - name: Generar catálogo automáticamente
+        run: npm run catalogo
+      - name: Validar plataforma
+        run: npm run check
+      - name: Probar el sistema
+        run: npm test
+      - uses: actions/configure-pages@v5
+      - name: Preparar archivos estáticos
+        run: |
+          mkdir _site
+          cp index.html .nojekyll _site/
+          cp -R assets src capsulas _site/
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: _site
+
+  publicar:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    needs: preparar
+    permissions:
+      pages: write
+      id-token: write
+    steps:
+      - name: Publicar
+        id: deployment
+        uses: actions/deploy-pages@v4

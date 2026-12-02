@@ -1,0 +1,27 @@
+name: Validar plataforma
+
+on:
+  pull_request:
+  push:
+    branches: [main, master]
+
+permissions:
+  contents: read
+
+jobs:
+  validar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          package-manager-cache: false
+      - name: Descubrir cápsulas y generar catálogo
+        run: npm run catalogo
+      - name: Validar módulos, catálogo y recursos
+        run: npm run check
+      - name: Probar el sistema
+        run: npm test
