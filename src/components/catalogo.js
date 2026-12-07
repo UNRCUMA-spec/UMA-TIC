@@ -1,5 +1,34 @@
+const AREA_SOCIAL = 'Humanidades, ciencias sociales y formación ética';
+
+const portadasSociales = {
+    'APA 7': {
+        src: 'capsulas/sociales/portadas/portada-apa-7.jpg',
+        alt: 'Libro abierto con una cita textual y una referencia académica.'
+    },
+    'Perspectiva de género': {
+        src: 'capsulas/sociales/portadas/portada-perspectiva-genero.jpg',
+        alt: 'Tres conceptos conectados representan cuerpo, identidad y roles sociales.'
+    },
+    'Desarrollo sostenible': {
+        src: 'capsulas/sociales/portadas/portada-desarrollo-sostenible.jpg',
+        alt: 'Una hoja sobre tres pilares representa el equilibrio de la sostenibilidad.'
+    },
+    'Equidad': {
+        src: 'capsulas/sociales/portadas/portada-equidad.jpg',
+        alt: 'Una balanza y caminos accesibles representan igualdad y equidad.'
+    },
+    'Expresión oral y escrita': {
+        src: 'capsulas/sociales/portadas/portada-expresion-oral-escrita.jpg',
+        alt: 'Un globo de diálogo junto a una hoja representa la comunicación oral y escrita.'
+    },
+    'Responsabilidad social': {
+        src: 'capsulas/sociales/portadas/portada-responsabilidad-social.jpg',
+        alt: 'Personas conectadas representan participación y responsabilidad comunitaria.'
+    }
+};
+
 export function renderCatalogo(filtradas, area) {
-    const esCatalogoSocial = area === 'Humanidades, ciencias sociales y formación ética';
+    const esCatalogoSocial = area === AREA_SOCIAL;
 
     const grid = document.getElementById('gridCapsulas');
     grid.innerHTML = '';
@@ -13,6 +42,7 @@ export function renderCatalogo(filtradas, area) {
 
     let materiaActual = null;
     filtradas.forEach(cap => {
+        const portadaSocial = cap.area === AREA_SOCIAL ? portadasSociales[cap.materia] : null;
         let colorHeader = 'bg-slate-800 border-slate-600 text-amber-200';
         let colorBoton = 'bg-slate-800 hover:bg-slate-900 border-slate-700 text-white';
         let colorFormato = 'text-slate-800';
@@ -57,13 +87,29 @@ export function renderCatalogo(filtradas, area) {
         }
 
         grid.innerHTML += `
-            <div class="bg-white rounded-2xl shadow-md border border-slate-200 hover:shadow-xl transition duration-300 flex flex-col overflow-hidden group">
-                <div class="${colorHeader} p-4 flex justify-between items-center border-b">
-                    <span class="text-[11px] font-semibold uppercase tracking-wider bg-black/20 px-2.5 py-0.5 rounded">${cap.area}</span>
-                    <span class="text-xs text-slate-200"><i class="far fa-clock mr-1"></i>${cap.duracion}</span>
-                </div>
+            <div class="bg-white rounded-2xl shadow-md border border-slate-200 hover:shadow-xl transition duration-300 flex flex-col overflow-hidden group ${portadaSocial ? 'social-capsule-card' : ''}">
+                ${portadaSocial ? `
+                    <figure class="social-card-cover">
+                        <img data-social-cover src="${portadaSocial.src}" alt="${portadaSocial.alt}" loading="lazy">
+                        <span class="social-card-cover-fallback" role="img" aria-label="Carátula no disponible. ${portadaSocial.alt}">
+                            <i class="fas fa-image" aria-hidden="true"></i>
+                            <span>Carátula no disponible</span>
+                        </span>
+                    </figure>
+                ` : `
+                    <div class="${colorHeader} p-4 flex justify-between items-center border-b">
+                        <span class="text-[11px] font-semibold uppercase tracking-wider bg-black/20 px-2.5 py-0.5 rounded">${cap.area}</span>
+                        <span class="text-xs text-slate-200"><i class="far fa-clock mr-1"></i>${cap.duracion}</span>
+                    </div>
+                `}
                 <div class="p-5 flex-grow flex flex-col justify-between">
                     <div>
+                        ${portadaSocial ? `
+                            <div class="social-card-meta">
+                                <span class="social-card-topic">${cap.materia}</span>
+                                <span class="social-card-duration"><i class="far fa-clock" aria-hidden="true"></i>${cap.duracion}</span>
+                            </div>
+                        ` : ''}
                         <h3 class="font-bold text-slate-900 text-base group-hover:text-vino-800 transition mb-2">${cap.titulo}</h3>
                         <p class="text-xs text-slate-600 line-clamp-3 leading-relaxed mb-4">${cap.explicacion}</p>
                     </div>
@@ -79,5 +125,12 @@ export function renderCatalogo(filtradas, area) {
                 </div>
             </div>
         `;
+    });
+
+    grid.querySelectorAll('[data-social-cover]').forEach(image => {
+        image.addEventListener('error', () => {
+            image.hidden = true;
+            image.closest('.social-card-cover').classList.add('is-fallback');
+        }, { once: true });
     });
 }
