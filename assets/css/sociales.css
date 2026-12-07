@@ -52,32 +52,47 @@ a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible {
 
 .hero {
   position: relative;
-  isolation: isolate;
   overflow: hidden;
   width: min(100% - 32px,1080px);
   margin: 22px auto 0;
   border-bottom: 5px solid #c8a46a;
   border-radius: 20px;
-  background: linear-gradient(130deg,#14532d,#166534);
+  background: linear-gradient(135deg,#123f2b 0%,#14532d 52%,#1b6b3c 100%);
+  background-size: 220% 220%;
+  background-position: 0% 50%;
+  animation: hero-gradient-drift 15s ease-in-out infinite;
   color: white;
   text-align: left;
   padding: clamp(24px,5vw,48px);
   box-shadow: 0 8px 24px rgba(20,83,45,.14);
 }
 
-.hero::before {
-  content: "";
-  position: absolute;
-  z-index: 0;
-  inset: 0;
-  background: url("../images/apa7-fondo.svg") center / cover no-repeat;
-  opacity: .1;
-  pointer-events: none;
+.hero h1,
+.hero h1 + p {
+  animation: hero-content-enter 420ms ease-out both;
 }
 
-.hero > * {
-  position: relative;
-  z-index: 1;
+@keyframes hero-gradient-drift {
+  0%,
+  100% {
+    background-position: 0% 50%;
+  }
+
+  50% {
+    background-position: 100% 50%;
+  }
+}
+
+@keyframes hero-content-enter {
+  from {
+    opacity: 0;
+    transform: translateY(9px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
 .brand {
@@ -98,6 +113,7 @@ a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible {
 }
 
 .hero-visual {
+  display: none;
   max-width: 720px;
   margin: 22px 0 0;
   border: 1px solid rgba(255, 255, 255, .35);
@@ -120,26 +136,6 @@ a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible {
 
 .meta {
   font-size: 15px;
-}
-
-nav {
-  position: sticky;
-  top: 0;
-  background: #e8f1e9;
-  border-top: 3px solid #398b50;
-  border-bottom: 1px solid #cbdcca;
-  z-index: 2;
-  display: flex;
-  justify-content: center;
-  gap: 22px;
-  flex-wrap: wrap;
-  padding: 14px;
-}
-
-nav a {
-  text-decoration: none;
-  font-size: 15px;
-  color: #244a34;
 }
 
 main {
@@ -200,6 +196,16 @@ h3 {
   border-left: 5px solid #287b45;
   padding: 20px;
   border-radius: 0 12px 12px 0;
+}
+
+body:not(.page-conceptos-genero) .note:nth-child(3n + 2) {
+  border-left-color: #6f9e75;
+  background: #f0f4f7;
+}
+
+body:not(.page-conceptos-genero) .note:nth-child(3n) {
+  border-left-color: #39834a;
+  background: #d0e9d3;
 }
 
 .tabs {
@@ -581,7 +587,8 @@ blockquote {
 
 .paraphrase-error {
   border-left: 5px solid #9b3a3a;
-  background: #fff7f7;
+  background: #fce8e8;
+  color: #702c2c;
 }
 
 .paraphrase-label {
@@ -682,21 +689,10 @@ blockquote {
   .paraphrase-examples {
     grid-template-columns: 1fr;
   }
-  nav {
-    gap: 10px;
-    padding: 10px;
-  }
-  nav a {
-    font-size: 13px;
-  }
   .hero {
     width: calc(100% - 14px);
     margin-top: 7px;
     padding: 26px 20px;
-  }
-  .hero::before {
-    background-position: 72% center;
-    opacity: .13;
   }
   section {
     padding: 22px 18px;
@@ -719,4 +715,689 @@ blockquote {
   html {
     scroll-behavior: auto;
   }
+}
+
+.page-conceptos-genero .concept-grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+  align-items: stretch;
+}
+
+.page-conceptos-genero .concept-card {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 20px;
+  border-radius: 12px;
+}
+
+.page-conceptos-genero .concept-card h3,
+.page-conceptos-genero .concept-card p {
+  margin: 0;
+}
+
+.page-conceptos-genero .concept-card--sex {
+  background: #edf6ee;
+}
+
+.page-conceptos-genero .concept-card--gender {
+  border-left-color: #526a83;
+  background: #f0f4f7;
+}
+
+.page-conceptos-genero .concept-card--roles {
+  border-left-color: #a97822;
+  background: #fbf5e9;
+}
+
+.page-conceptos-genero .concept-example {
+  margin-top: auto;
+  padding-top: 12px;
+  border-top: 1px solid rgba(38, 56, 44, .18);
+}
+
+.page-conceptos-genero .example-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.page-conceptos-genero .example-card {
+  padding: 22px;
+  border: 1px solid;
+  border-radius: 14px;
+}
+
+.page-conceptos-genero .example-card h3 {
+  margin: 0 0 12px;
+}
+
+.page-conceptos-genero .example-card p:last-child {
+  margin-bottom: 0;
+}
+
+.page-conceptos-genero .expectation {
+  border-color: #e5d1a7;
+  background: #fff8ed;
+}
+
+.page-conceptos-genero .expectation h3,
+.page-conceptos-genero .expectation .example-label {
+  color: #725017;
+}
+
+.page-conceptos-genero .alternative {
+  border-color: #b8d5be;
+  background: #eff7f0;
+}
+
+.page-conceptos-genero .alternative h3,
+.page-conceptos-genero .alternative .example-label {
+  color: #205b35;
+}
+
+.page-conceptos-genero .example-label {
+  margin: 0 0 8px;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+
+.takeaway {
+  margin-top: 20px;
+  padding: 22px 24px;
+  border: 1px solid #a9cdb0;
+  border-left: 6px solid #287b45;
+  border-radius: 0 14px 14px 0;
+  background: #edf6ee;
+}
+
+.takeaway h3 {
+  margin: 0 0 8px;
+  color: #214a34;
+  font-size: 20px;
+}
+
+.takeaway p:last-child {
+  margin-bottom: 0;
+}
+
+.example-label {
+  margin: 0 0 8px;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+
+.page-conceptos-genero .drag-answer-slot,
+.page-conceptos-genero .puzzle-slot {
+  border-style: dashed;
+}
+
+.page-conceptos-genero .puzzle-piece {
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 10px;
+}
+
+.page-conceptos-genero .puzzle-piece::before {
+  content: "⋮⋮";
+  flex: 0 0 auto;
+  color: #5e7563;
+  font-weight: 700;
+  letter-spacing: -.15em;
+}
+
+.page-conceptos-genero .puzzle-piece:active {
+  cursor: grabbing;
+}
+
+@media(max-width:820px) {
+  .page-conceptos-genero .concept-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media(max-width:650px) {
+  .page-conceptos-genero .concept-grid,
+  .page-conceptos-genero .example-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+:root {
+  --social-page-bg: #c3e8c5;
+  --social-page-text: #263b2f;
+  --social-surface: #8bcf8e;
+  --social-surface-raised: #8bcf8e;
+  --social-exercise-bg: #72bd79;
+  --social-border: #80af86;
+  --social-text: #eff5f0;
+  --social-muted: #c2d0c5;
+  --social-accent: #205a30;
+  --social-focus: #ffd166;
+  --social-tint-green: #e2f1e3;
+  --social-tint-blue: #d9eedc;
+  --social-tint-gold: #d0e9d3;
+}
+
+body {
+  color: var(--social-page-text);
+  background: var(--social-page-bg);
+}
+
+a {
+  color: var(--social-accent);
+}
+
+a:hover {
+  color: #174f28;
+}
+
+a:focus-visible,
+button:focus-visible,
+summary:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible {
+  outline-color: var(--social-focus);
+}
+
+.skip {
+  color: #18251e;
+}
+
+nav {
+  background: #21332a;
+  border-bottom-color: var(--social-border);
+}
+
+nav a {
+  color: var(--social-text);
+}
+
+section {
+  border-color: var(--social-border);
+  background: var(--social-surface);
+  color: var(--social-page-text);
+  box-shadow: 0 5px 18px rgba(0, 0, 0, .18);
+}
+
+h2 {
+  color: var(--social-page-text);
+}
+
+h3,
+.eyebrow {
+  color: var(--social-accent);
+}
+
+.placeholder {
+  border-color: #8dbb98;
+  background: var(--social-surface-raised);
+  color: var(--social-page-text);
+}
+
+.note {
+  border-left-color: #79b987;
+  background: var(--social-tint-green);
+  color: var(--social-page-text);
+}
+
+body:not(.page-conceptos-genero) .note:nth-child(3n + 2) {
+  border-left-color: #6f9e75;
+  background: var(--social-tint-blue);
+}
+
+body:not(.page-conceptos-genero) .note:nth-child(3n) {
+  border-left-color: #39834a;
+  background: var(--social-tint-gold);
+}
+
+.page-conceptos-genero .concept-card--sex {
+  background: var(--social-tint-green);
+}
+
+.page-conceptos-genero .concept-card--gender {
+  border-left-color: #8daec9;
+  background: var(--social-tint-blue);
+}
+
+.page-conceptos-genero .concept-card--roles {
+  border-left-color: #e0bd72;
+  background: var(--social-tint-gold);
+}
+
+.page-conceptos-genero .concept-card--gender h3 {
+  color: #c4d9ec;
+}
+
+.page-conceptos-genero .concept-card--roles h3 {
+  color: #f2d896;
+}
+
+.page-conceptos-genero .concept-example {
+  border-top-color: rgba(239, 245, 240, .24);
+}
+
+.page-conceptos-genero .expectation {
+  border-color: #94733b;
+  background: #443a27;
+}
+
+.page-conceptos-genero .expectation h3,
+.page-conceptos-genero .expectation .example-label {
+  color: #f2d896;
+}
+
+.page-conceptos-genero .alternative {
+  border-color: #5d8a66;
+  background: #294631;
+}
+
+.page-conceptos-genero .alternative h3,
+.page-conceptos-genero .alternative .example-label {
+  color: #c6ebcd;
+}
+
+.takeaway {
+  border-color: #80af86;
+  border-left-color: #39834a;
+  background: var(--social-tint-green);
+  color: var(--social-page-text);
+}
+
+.takeaway h3 {
+  color: var(--social-accent);
+}
+
+.takeaway {
+  position: relative;
+}
+
+.takeaway::after {
+  content: "";
+  position: absolute;
+  top: 16px;
+  left: 18px;
+  width: 50px;
+  height: 50px;
+  border: 1px solid #8fce9a;
+  border-radius: 50%;
+  background-color: #35583e;
+  background-image: url("../images/idea-lightbulb.svg");
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: 38px;
+  box-shadow: 0 0 0 5px rgba(255, 209, 102, .1);
+  animation: takeaway-icon-glow 2.8s ease-in-out infinite;
+  pointer-events: none;
+}
+
+.takeaway .example-label {
+  display: flex;
+  align-items: center;
+  margin-left: 64px;
+  min-height: 50px;
+}
+
+@keyframes takeaway-icon-glow {
+  0%,
+  100% {
+    transform: translateY(0) scale(1);
+    box-shadow: 0 0 0 5px rgba(255, 209, 102, .1);
+  }
+
+  50% {
+    transform: translateY(-4px) scale(1.06);
+    box-shadow: 0 0 0 8px rgba(255, 209, 102, .16), 0 0 20px rgba(255, 209, 102, .28);
+  }
+}
+
+@media(prefers-reduced-motion:reduce) {
+  .takeaway::after {
+    animation: none;
+  }
+}
+
+.tabs button {
+  background: #354b3c;
+  color: var(--social-text);
+}
+
+.tabs [aria-selected=true] {
+  background: #287b45;
+  color: white;
+}
+
+.panel,
+.carousel,
+.puzzle,
+.matching {
+  border-color: var(--social-border);
+  background: var(--social-exercise-bg);
+}
+
+.carousel-slide,
+.paraphrase-examples div,
+.matching-row {
+  border-color: var(--social-border);
+  background: var(--social-exercise-bg);
+}
+
+.carousel-slide h4,
+.carousel-status,
+.puzzle-feedback,
+.matching-feedback,
+.paraphrase-examples h4 {
+  color: var(--social-accent);
+}
+
+.visual-figure figcaption,
+.feedback,
+.paraphrase-source,
+.paraphrase-correction {
+  border-left-color: #79b987;
+  background: var(--social-tint-green);
+}
+
+details,
+fieldset {
+  border-color: var(--social-border);
+}
+
+summary {
+  color: var(--social-accent);
+}
+
+.puzzle-preview,
+.puzzle-pieces {
+  border-color: #b7d9bb;
+  background: #eef7ef;
+  color: var(--social-page-text);
+}
+
+.puzzle-slot,
+.drag-answer-slot {
+  border-color: #6f9e75;
+  background: #eef7ef;
+  color: var(--social-page-text);
+}
+
+.puzzle-slot.has-piece,
+.drag-answer-slot.has-piece {
+  border-color: #6f9e75;
+  border-style: solid;
+  background: #fff;
+  color: var(--social-page-text);
+}
+
+.puzzle-slot.is-over,
+.drag-answer-slot.is-over,
+.drag-answer-slot:focus-visible {
+  outline: 3px solid #6f9e75;
+  outline-offset: 2px;
+}
+
+.drag-instructions {
+  color: var(--social-page-text);
+}
+
+.drag-answer-slot.is-correct,
+.matching-row.is-correct select {
+  border-color: #39834a;
+  background: #dff1e1;
+  color: #1e4725;
+}
+
+.drag-answer-slot.is-wrong,
+.matching-row.is-wrong select {
+  border-color: #a85050;
+  background: #fce8e8;
+  color: #702c2c;
+}
+
+.puzzle-piece {
+  border-color: #b7d9bb;
+  background: #fff;
+  color: var(--social-page-text);
+}
+
+.puzzle-piece:hover,
+.puzzle-piece:focus-visible {
+  border-color: #6f9e75;
+  background: #e4f2e5;
+  color: #1e4725;
+}
+
+.puzzle-piece:focus-visible {
+  outline: 3px solid #6f9e75;
+  outline-offset: 2px;
+}
+
+.puzzle-piece.is-selected {
+  border-color: #39834a;
+  background: #dff1e1;
+}
+
+.page-conceptos-genero .puzzle-piece::before {
+  color: #39834a;
+}
+
+.puzzle-reset {
+  background: #506657;
+}
+
+.puzzle-reset:hover {
+  background: #3e5345;
+}
+
+textarea,
+.matching-row select {
+  border-color: #8dbb98;
+  background: #1d2c23;
+  color: var(--social-text);
+}
+
+blockquote {
+  border-left-color: #79b987;
+  background: var(--social-tint-green);
+}
+
+.paraphrase-card {
+  border-color: var(--social-border);
+  background: var(--social-exercise-bg);
+}
+
+.paraphrase-error {
+  border-left-color: #df9298;
+  background: #512e33;
+}
+
+.paraphrase-label {
+  border-top-color: #8b5a60;
+  color: #ffd7da;
+}
+
+.matching-row span {
+  color: var(--social-page-text);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero {
+    background-size: 100% 100%;
+    background-position: center;
+    animation: none;
+  }
+
+  .hero h1,
+  .hero h1 + p {
+    animation: none;
+  }
+}
+
+section h3,
+section .eyebrow,
+section a {
+  color: #174f28;
+}
+
+section .panel,
+section .carousel,
+section .puzzle,
+section .matching,
+section .paraphrase-card,
+section .carousel-slide,
+section .matching-row,
+section .paraphrase-examples > div {
+  color: var(--social-page-text);
+}
+
+section .carousel-slide h4,
+section .carousel-status,
+section .puzzle-feedback,
+section .matching-feedback,
+section .paraphrase-examples h4 {
+  color: var(--social-page-text);
+}
+
+section .panel h3,
+section .carousel h3,
+section .puzzle h3,
+section .matching h3 {
+  color: var(--social-page-text);
+}
+
+section .drag-instructions,
+section .placeholder,
+section .feedback {
+  color: var(--social-page-text);
+}
+
+section .note,
+section .takeaway,
+section .expectation,
+section .alternative,
+section .visual-figure figcaption,
+section blockquote,
+section .paraphrase-source,
+section .paraphrase-correction {
+  color: var(--social-page-text);
+}
+
+section .paraphrase-error {
+  background: #fce8e8;
+  color: #702c2c;
+}
+
+section .note h3,
+section .takeaway h3,
+section .expectation h3,
+section .alternative h3,
+section .note .eyebrow,
+section .takeaway .example-label,
+section .note a {
+  color: var(--social-accent);
+}
+
+section .puzzle-preview {
+  color: var(--social-page-text);
+}
+
+section .paraphrase-label {
+  color: #612c32;
+}
+
+.takeaway {
+  color: var(--social-page-text);
+}
+
+.page-conceptos-genero {
+  --concept-sex-bg: #e2f1e3;
+  --concept-gender-bg: #d9eedc;
+  --concept-roles-bg: #d0e9d3;
+  --concept-text: #263b2f;
+  --concept-heading: #205a30;
+  --concept-border: #80af86;
+  --concept-accent: #39834a;
+}
+
+.page-conceptos-genero .concept-card--sex,
+.page-conceptos-genero .concept-card--gender,
+.page-conceptos-genero .concept-card--roles {
+  border-left-color: var(--concept-accent);
+  color: var(--concept-text);
+}
+
+.page-conceptos-genero .concept-card--sex {
+  background: var(--concept-sex-bg);
+}
+
+.page-conceptos-genero .concept-card--gender {
+  background: var(--concept-gender-bg);
+}
+
+.page-conceptos-genero .concept-card--roles {
+  background: var(--concept-roles-bg);
+}
+
+.page-conceptos-genero .concept-card h3,
+.page-conceptos-genero .example-card h3,
+.page-conceptos-genero .example-label {
+  color: var(--concept-heading);
+}
+
+.page-conceptos-genero .expectation .example-label,
+.page-conceptos-genero .alternative .example-label {
+  color: var(--concept-heading);
+}
+
+.page-conceptos-genero .concept-example {
+  border-top-color: var(--concept-border);
+}
+
+.page-conceptos-genero .expectation,
+.page-conceptos-genero .alternative {
+  border-color: var(--concept-border);
+  color: var(--concept-text);
+}
+
+.page-conceptos-genero .expectation {
+  border-left-color: #6f9e75;
+  background: #e6f3e7;
+}
+
+.page-conceptos-genero .alternative {
+  border-left-color: var(--concept-accent);
+  background: #d5ebd8;
+}
+
+.page-conceptos-genero #introduccion .grid > div:first-child .note {
+  border-left-color: #6f9e75;
+  background: var(--concept-sex-bg);
+  color: var(--concept-text);
+}
+
+.page-conceptos-genero #introduccion .grid > .note {
+  border-left-color: var(--concept-accent);
+  background: var(--concept-gender-bg);
+  color: var(--concept-text);
+}
+
+.page-conceptos-genero #introduccion .note h3 {
+  color: var(--concept-heading);
+}
+
+.page-conceptos-genero .takeaway {
+  border-color: var(--concept-border);
+  border-left-color: var(--concept-accent);
+  background: var(--concept-roles-bg);
+  color: var(--concept-text);
+}
+
+.page-conceptos-genero .takeaway h3,
+.page-conceptos-genero .takeaway .example-label {
+  color: var(--concept-heading);
 }

@@ -7,7 +7,7 @@
     <link rel="stylesheet" href="../../../assets/css/sociales.css">
     <script src="../../../src/components/sociales.js" defer></script>
   </head>
-  <body>
+  <body class="page-conceptos-genero">
     <a class="skip" href="#introduccion">Saltar al contenido</a>
     <header class="hero">
       <div class="brand">
@@ -19,18 +19,46 @@
       <p class="meta">Perspectiva de género · 7 minutos</p>
       <a class="button" href="../../../index.html?area=sociales">Regresar al menú de Ciencias Sociales</a>
       <figure class="hero-visual" role="img" aria-labelledby="genero-titulo genero-desc">
-        <svg viewBox="0 0 760 280" xmlns="http://www.w3.org/2000/svg">
-          <title id="genero-titulo">Perspectiva de género</title>
-          <desc id="genero-desc">Personas diversas dialogan y realizan actividades sin asignar roles por estereotipos de género.</desc>
-          <rect width="760" height="280" fill="#f4f8f5"/>
-          <g>
-            <circle cx="180" cy="125" r="38" fill="#526a83"/><circle cx="380" cy="125" r="38" fill="#c4832a"/><circle cx="580" cy="125" r="38" fill="#2f7b4b"/>
-            <path d="M145 230v-55c0-28 70-28 70 0v55M345 230v-55c0-28 70-28 70 0v55M545 230v-55c0-28 70-28 70 0v55" fill="#687f70"/>
+        <svg viewBox="0 0 760 250" xmlns="http://www.w3.org/2000/svg">
+          <title id="genero-titulo">Tres conceptos relacionados, pero distintos</title>
+          <desc id="genero-desc">Diagrama con tres tarjetas: sexo, representado por características corporales; género, por identidad y normas sociales; y roles sociales, por expectativas aprendidas.</desc>
+          <rect width="760" height="250" fill="#f4f8f5"/>
+          <g stroke-width="2">
+            <rect x="14" y="14" width="228" height="222" rx="16" fill="#edf6ee" stroke="#b8d5be"/>
+            <rect x="266" y="14" width="228" height="222" rx="16" fill="#f0f4f7" stroke="#c3d1db"/>
+            <rect x="518" y="14" width="228" height="222" rx="16" fill="#fbf5e9" stroke="#e5d1a7"/>
           </g>
-          <g fill="none" stroke="#26364a" stroke-width="4" stroke-dasharray="8 7"><path d="M218 125h124M418 125h124"/></g>
-          <g fill="#26364a" font-family="system-ui" font-size="15" font-weight="700" text-anchor="middle"><text x="180" y="245">PERSONA</text><text x="380" y="245">PERSONA</text><text x="580" y="245">PERSONA</text></g>
-          <g fill="#fff"><rect x="260" y="80" width="42" height="34" rx="6"/><rect x="458" y="80" width="42" height="34" rx="6"/></g>
-          <text x="380" y="35" fill="#26364a" font-family="system-ui" font-size="18" font-weight="700" text-anchor="middle">Sexo ≠ género ≠ rol social</text>
+          <g fill="none" stroke="#287b45" stroke-width="4" stroke-linecap="round">
+            <circle cx="128" cy="66" r="29"/>
+            <circle cx="128" cy="66" r="5" fill="#287b45"/>
+            <circle cx="128" cy="45" r="3" fill="#287b45"/>
+            <circle cx="110" cy="57" r="3" fill="#287b45"/>
+            <circle cx="146" cy="57" r="3" fill="#287b45"/>
+            <circle cx="110" cy="76" r="3" fill="#287b45"/>
+            <circle cx="146" cy="76" r="3" fill="#287b45"/>
+            <circle cx="128" cy="87" r="3" fill="#287b45"/>
+            <path d="M119 66h-6m30 0h-6m-9-9v-6m0 30v-6"/>
+          </g>
+          <g fill="none" stroke="#526a83" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="380" cy="57" r="12"/>
+            <path d="M353 98c3-20 14-29 27-29s24 9 27 29"/>
+            <path d="M359 46c5-14 17-21 31-18 10 2 17 10 19 20"/>
+          </g>
+          <g fill="none" stroke="#a97822" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="596" y="34" width="72" height="64" rx="9"/>
+            <path d="M610 52h5m8 0h31M610 66h5m8 0h31M610 80h5m8 0h20"/>
+          </g>
+          <g text-anchor="middle" font-family="Arial, Helvetica, sans-serif" fill="#26382c">
+            <text x="128" y="137" font-size="19" font-weight="700">Sexo</text>
+            <text x="128" y="162" font-size="14">Características</text>
+            <text x="128" y="182" font-size="14">corporales</text>
+            <text x="380" y="137" font-size="19" font-weight="700">Género</text>
+            <text x="380" y="162" font-size="14">Identidad y normas</text>
+            <text x="380" y="182" font-size="14">sociales</text>
+            <text x="632" y="137" font-size="19" font-weight="700">Roles sociales</text>
+            <text x="632" y="162" font-size="14">Expectativas</text>
+            <text x="632" y="182" font-size="14">aprendidas</text>
+          </g>
         </svg>
       </figure>
     </header>
@@ -53,37 +81,40 @@
       </section>
       <section id="conceptos">
         <h2>Sexo, género y roles sociales</h2>
-        <div class="grid">
-          <div class="note">
+        <div class="grid concept-grid">
+          <article class="note concept-card concept-card--sex">
             <h3>Sexo</h3>
-            <p>Se refiere a un conjunto de características corporales, como la anatomía reproductiva, las hormonas y los cromosomas. Estas características presentan variaciones; no todas las personas encajan de la misma manera en categorías binarias. El sexo asignado al nacer suele basarse en características observadas, pero no describe por sí solo todos los aspectos de una persona.</p>
-          </div>
-          <div class="note">
+            <p class="concept-definition">Conjunto de características corporales, como la anatomía, las hormonas y los cromosomas. Presentan variaciones y no siempre se organizan en dos conjuntos uniformes.</p>
+            <p class="concept-example"><strong>Ejemplo cotidiano:</strong> en una consulta se consideran distintas características corporales para orientar los cuidados de salud.</p>
+          </article>
+          <article class="note concept-card concept-card--gender">
             <h3>Género</h3>
-            <p>Comprende normas, significados y relaciones que una sociedad asocia con el género. También incluye dimensiones personales, como la identidad y la expresión de género. Las ideas sobre el género cambian entre culturas y a lo largo del tiempo; no son una medida de las capacidades de alguien.</p>
-          </div>
-        </div>
-        <div class="note">
-          <h3>Roles sociales de género</h3>
-          <p>Son expectativas aprendidas acerca de tareas, comportamientos o responsabilidades que se consideran apropiados para las personas según el género que se les atribuye. Son normas sociales, no habilidades determinadas por el sexo.</p>
+            <p class="concept-definition">Incluye dimensiones personales, como la identidad y la expresión, y significados y normas sociales. Sus formas varían entre culturas y a lo largo del tiempo.</p>
+            <p class="concept-example"><strong>Ejemplo cotidiano:</strong> una persona expresa cómo reconoce su género y cómo desea que otras personas la nombren.</p>
+          </article>
+          <article class="note concept-card concept-card--roles">
+            <h3>Roles sociales</h3>
+            <p class="concept-definition">Expectativas aprendidas sobre las tareas, los comportamientos o las responsabilidades que se atribuyen a las personas según su género.</p>
+            <p class="concept-example"><strong>Ejemplo cotidiano:</strong> en un equipo, se pide a las mujeres tomar notas y a los hombres instalar el equipo sin preguntar quién quiere hacerlo.</p>
+          </article>
         </div>
       </section>
       <section id="ejemplos">
         <h2>Cómo aparecen en lo cotidiano</h2>
-        <div class="grid">
-          <div>
-            <h3>Una expectativa aprendida</h3>
-            <p>En un grupo, se pide automáticamente a las mujeres que organicen la celebración y a los hombres que conecten el equipo. Esa distribución refleja una expectativa sobre los roles; no demuestra que unas personas tengan más capacidad para organizar ni otras para la tecnología.</p>
-          </div>
-          <div>
-            <h3>Una alternativa equitativa</h3>
-            <p>El grupo pregunta quién quiere hacer cada tarea, considera los intereses y comparte responsabilidades. Así evita asignarlas por estereotipos y permite que cada persona participe en distintas actividades.</p>
-          </div>
+        <div class="grid example-grid">
+          <article class="example-card expectation">
+            <p class="example-label">Expectativa aprendida</p>
+            <h3>Reparto automático</h3>
+            <p><strong>Situación:</strong> un grupo organiza una celebración y prepara el equipo.</p>
+            <p><strong>Expectativa o rol:</strong> se asigna la organización a las mujeres y la conexión del equipo a los hombres, sin preguntarles.</p>
+          </article>
+          <article class="example-card alternative">
+            <p class="example-label">Alternativa equitativa</p>
+            <h3>Decisión compartida</h3>
+            <p><strong>Situación:</strong> el grupo distribuye las mismas tareas para la celebración.</p>
+            <p><strong>Alternativa equitativa:</strong> pregunta quién quiere hacer cada tarea, considera intereses y comparte responsabilidades.</p>
+          </article>
         </div>
-        <details>
-          <summary>Idea para recordar</summary>
-          <p>El cuerpo, la identidad y las expectativas sociales son aspectos relacionados, pero no equivalentes. Antes de atribuir una tarea o capacidad a alguien, considera a la persona y la situación, no un estereotipo.</p>
-        </details>
       </section>
       <section id="ampliacion">
         <h2>Una mirada interseccional</h2>
@@ -102,22 +133,22 @@
         <h2>Actividad: distingue los conceptos</h2>
         <p>Selecciona una respuesta en cada situación y revisa la explicación.</p>
         <form data-quiz>
-          <fieldset data-explanation="El sexo se relaciona con características corporales; estas presentan variaciones y no se reducen siempre a dos conjuntos uniformes.">
-            <legend>1. ¿Qué describe principalmente el concepto de sexo?</legend>
-            <label><input required type="radio" name="sexo" value="a">Las tareas que una comunidad espera que realice cada persona.</label>
-            <label><input required type="radio" name="sexo" value="b" data-correct="true">Un conjunto de características corporales que presenta variaciones entre personas.</label>
-            <label><input required type="radio" name="sexo" value="c">Las preferencias de una persona sobre sus pasatiempos.</label>
+          <fieldset data-explanation="El sexo se relaciona con características corporales, como la anatomía, las hormonas y los cromosomas, que presentan variaciones.">
+            <legend>1. En una consulta, se revisan características corporales para orientar cuidados de salud. ¿Qué concepto describe principalmente esas características?</legend>
+            <label><input required type="radio" name="sexo" value="a">Los roles sociales que se esperan de una persona.</label>
+            <label><input required type="radio" name="sexo" value="b" data-correct="true">El sexo, que comprende características corporales.</label>
+            <label><input required type="radio" name="sexo" value="c">La identidad de género de la persona.</label>
             <div class="feedback" role="status"></div>
           </fieldset>
-          <fieldset data-explanation="La identidad es una dimensión personal del género; no debe confundirse con las características corporales ni con los roles que otras personas esperan.">
-            <legend>2. ¿Cuál es un ejemplo de identidad de género?</legend>
-            <label><input required type="radio" name="genero" value="a">La opinión de una familia sobre quién debe cocinar.</label>
-            <label><input required type="radio" name="genero" value="b">Una característica anatómica observada al nacer.</label>
-            <label><input required type="radio" name="genero" value="c" data-correct="true">La manera en que una persona reconoce y nombra su propio género.</label>
+          <fieldset data-explanation="La identidad de género es una dimensión personal: cada persona reconoce su género y puede expresarlo de distintas maneras.">
+            <legend>2. Al conocer a un grupo nuevo, Alex comparte cómo reconoce su propio género. ¿Qué dimensión está expresando?</legend>
+            <label><input required type="radio" name="genero" value="a">Una característica corporal observada al nacer.</label>
+            <label><input required type="radio" name="genero" value="b" data-correct="true">Su identidad de género.</label>
+            <label><input required type="radio" name="genero" value="c">Una tarea asignada por el grupo según una expectativa social.</label>
             <div class="feedback" role="status"></div>
           </fieldset>
           <fieldset data-explanation="Repartir tareas automáticamente según el género atribuido reproduce una expectativa social; preguntar por intereses y compartirlas evita basarse en estereotipos.">
-            <legend>3. Un equipo asigna a las niñas la decoración y a los niños la tecnología sin preguntarles. ¿Qué refleja?</legend>
+            <legend>3. En una actividad escolar, se invita a las niñas a decorar y a los niños a usar las herramientas, sin preguntarles qué prefieren. ¿Qué refleja?</legend>
             <label><input required type="radio" name="roles" value="a" data-correct="true">Un rol o estereotipo de género aplicado a tareas cotidianas.</label>
             <label><input required type="radio" name="roles" value="b">Una diferencia de capacidad determinada por el sexo.</label>
             <label><input required type="radio" name="roles" value="c">Una decisión basada en los intereses que expresó cada integrante.</label>
@@ -147,6 +178,11 @@
           <p class="puzzle-feedback" data-puzzle-feedback role="status"></p>
         </div>
       </section>
+      <aside class="takeaway" aria-labelledby="takeaway-title">
+        <p class="example-label">Idea para recordar</p>
+        <h3 id="takeaway-title">El cuerpo, la identidad y las expectativas sociales son aspectos relacionados, pero distintos.</h3>
+        <p>Antes de atribuir una tarea o capacidad a alguien, considera a la persona y la situación, no un estereotipo.</p>
+      </aside>
       <section id="fuentes">
         <h2>Fuentes de información</h2>
         <p>Organización Mundial de la Salud. (s. f.). <a href="https://www.who.int/health-topics/gender"><em>Gender and health</em></a>.</p>
