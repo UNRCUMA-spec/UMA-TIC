@@ -2,7 +2,6 @@ export default {
     orden: 29,
     vista: 'redisenada',
 
-    id: 15,
     titulo: "Consultas SQL con JOIN: relacionar tablas",
     imagenPortada: "assets/images/portadas/portada-sql-joins.svg",
     mostrarPortadaCatalogo: true,

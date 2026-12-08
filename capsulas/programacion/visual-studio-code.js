@@ -2,7 +2,6 @@ export default {
     orden: 16,
     vista: 'redisenada',
 
-    id: 8,
     titulo: "¿Qué es Visual Studio Code?",
     imagenPortada: "assets/images/portadas/portada-visual-studio-code.svg",
     mostrarPortadaCatalogo: true,

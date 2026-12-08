@@ -1,7 +1,6 @@
 const capsulaSqlCrud = {
     activar,
     orden: 28,
-    id: 9,
     titulo: "El lenguaje de los datos: Consultas básicas en SQL (CRUD)",
     area: "Datos, sistemas de información e inteligencia artificial",
     asignatura: "Base de Datos",

@@ -1,6 +1,5 @@
 export default {
 
-    "id": 21,
     "titulo": "La triple restricción: alcance, tiempo y costo",
     "area": "Gestión, innovación y administración tecnológica",
     "duracion": "7 min",

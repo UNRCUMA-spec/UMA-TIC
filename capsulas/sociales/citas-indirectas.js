@@ -1,7 +1,6 @@
 export default {
     orden: 3,
 
-        id: 103,
         titulo: "Citas indirectas y paráfrasis en APA 7",
         area: "Humanidades, ciencias sociales y formación ética",
         materia: "APA 7",

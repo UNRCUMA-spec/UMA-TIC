@@ -1,6 +1,5 @@
 export default {
 
-    "id": 28,
     "titulo": "Innovación disruptiva vs. incremental",
     "area": "Gestión, innovación y administración tecnológica",
     "duracion": "6 min",

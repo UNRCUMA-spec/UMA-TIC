@@ -1,6 +1,5 @@
 export default {
 
-    "id": 22,
     "titulo": "¿Cómo gana dinero una app? Modelos de ingresos digitales",
     "area": "Gestión, innovación y administración tecnológica",
     "duracion": "9 min",

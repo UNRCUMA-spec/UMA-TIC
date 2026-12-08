@@ -1,7 +1,6 @@
 export default {
     orden: 32,
 
-    id: 6,
     titulo: "Introducción a la Administración de Proyectos TIC",
     area: "Gestión, innovación y administración tecnológica",
     duracion: "7 min",

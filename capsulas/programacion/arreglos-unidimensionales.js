@@ -1,7 +1,6 @@
 export default {
     orden: 15,
 
-    id: 2,
     titulo: "Introducción a Arreglos Unidimensionales (Vectores) en C++",
     area: "Programación y desarrollo de software",
     duracion: "7 min",

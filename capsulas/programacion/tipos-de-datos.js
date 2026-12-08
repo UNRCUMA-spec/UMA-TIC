@@ -1,7 +1,6 @@
 export default {
 
     "orden": 18,
-    "id": 19,
     "titulo": "Variables y tipos de datos",
     "area": "Programación y desarrollo de software",
     "duracion": "7 min",

@@ -2,7 +2,6 @@ export default {
     orden: 20,
     vista: 'redisenada',
 
-    id: 10,
     titulo: "Colaboración y herramientas avanzadas de Git y GitHub",
     imagenPortada: "assets/images/portadas/portada-ramas-y-conflictos.svg",
     mostrarPortadaCatalogo: true,

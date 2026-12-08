@@ -1,6 +1,5 @@
 export default {
 
-    "id": 27,
     "titulo": "Gobierno de TI: quién decide sobre la tecnología",
     "area": "Gestión, innovación y administración tecnológica",
     "duracion": "6 min",
