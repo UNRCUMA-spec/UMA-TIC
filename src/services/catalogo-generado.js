@@ -33,6 +33,31 @@ import capsula29 from "../../capsulas/bases-de-datos/sql-agrupaciones.js";
 import capsula30 from "../../capsulas/bases-de-datos/sql-subconsultas.js";
 import capsula31 from "../../capsulas/gestion/administracion-de-proyectos.js";
 import capsula32 from "../../capsulas/investigacion/protocolo-practica-profesional.js";
+import capsula33 from "../../capsulas/gestion/gobierno-de-ti.js";
+import capsula34 from "../../capsulas/gestion/innovacion-disruptiva.js";
+import capsula35 from "../../capsulas/gestion/matriz-eisenhower.js";
+import capsula36 from "../../capsulas/gestion/modelos-ingresos.js";
+import capsula37 from "../../capsulas/gestion/ruta-critica.js";
+import capsula38 from "../../capsulas/gestion/triple-restriccion.js";
+import capsula39 from "../../capsulas/matematicas/busqueda-raices-biseccion-newton-raphson.js";
+import capsula40 from "../../capsulas/matematicas/distribucion-normal-desviacion-estandar.js";
+import capsula41 from "../../capsulas/matematicas/ecuaciones-lineales-gauss-jordan.js";
+import capsula42 from "../../capsulas/matematicas/gradiente-derivada-direccional.js";
+import capsula43 from "../../capsulas/matematicas/induccion-electromagnetica-faraday-lenz.js";
+import capsula44 from "../../capsulas/matematicas/integracion-numerica-trapecio-simpson.js";
+import capsula45 from "../../capsulas/matematicas/integracion-por-sustitucion.js";
+import capsula46 from "../../capsulas/matematicas/integral-definida-teorema-fundamental.js";
+import capsula47 from "../../capsulas/matematicas/ley-coulomb-campo-electrico.js";
+import capsula48 from "../../capsulas/matematicas/logica-proposicional-tablas-verdad.js";
+import capsula49 from "../../capsulas/matematicas/metodo-simplex-analisis-sensibilidad.js";
+import capsula50 from "../../capsulas/matematicas/producto-punto-cruz-r3.js";
+import capsula51 from "../../capsulas/matematicas/programacion-lineal-region-factible.js";
+import capsula52 from "../../capsulas/matematicas/regla-cadena-optimizacion.js";
+import capsula53 from "../../capsulas/matematicas/regla-de-tres.js";
+import capsula54 from "../../capsulas/matematicas/sistema-binario.js";
+import capsula55 from "../../capsulas/matematicas/teorema-bayes-probabilidad-condicional.js";
+import capsula56 from "../../capsulas/matematicas/teoria-grafos-arboles.js";
+import capsula57 from "../../capsulas/matematicas/transformaciones-lineales-matrices.js";
 
 export const listaCapsulas = [
     capsula0,
@@ -68,4 +93,29 @@ export const listaCapsulas = [
     capsula30,
     capsula31,
     capsula32,
+    capsula33,
+    capsula34,
+    capsula35,
+    capsula36,
+    capsula37,
+    capsula38,
+    capsula39,
+    capsula40,
+    capsula41,
+    capsula42,
+    capsula43,
+    capsula44,
+    capsula45,
+    capsula46,
+    capsula47,
+    capsula48,
+    capsula49,
+    capsula50,
+    capsula51,
+    capsula52,
+    capsula53,
+    capsula54,
+    capsula55,
+    capsula56,
+    capsula57,
 ];
