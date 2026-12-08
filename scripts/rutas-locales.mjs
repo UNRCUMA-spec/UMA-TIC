@@ -45,7 +45,7 @@ export async function validarRecursosCapsulas(raiz, entradas) {
     function visitar(valor, origen, campo = '') {
         if (typeof valor === 'string') {
             extraerReferencias(valor).forEach(referencia => comprobarReferencia(referencia, 'index.html', archivos, errores, origen));
-            if (['urlAbrir', 'imagenBanner', 'url', 'src', 'href'].includes(campo)) comprobarReferencia(valor, 'index.html', archivos, errores, origen);
+            if (['urlAbrir', 'imagenBanner', 'imagenPortada', 'url', 'src', 'href'].includes(campo)) comprobarReferencia(valor, 'index.html', archivos, errores, origen);
         } else if (Array.isArray(valor)) valor.forEach(elemento => visitar(elemento, origen));
         else if (valor && typeof valor === 'object') Object.entries(valor).forEach(([clave, elemento]) => visitar(elemento, origen, clave));
     }

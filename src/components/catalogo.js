@@ -97,6 +97,15 @@ export function renderCatalogo(filtradas, area) {
                         </span>
                     </figure>
                 ` : `
+                    ${cap.mostrarPortadaCatalogo && cap.imagenPortada ? `
+                        <figure class="capsule-card-cover">
+                            <img data-capsule-cover src="${cap.imagenPortada}" alt="${cap.imagenAlt || cap.titulo}" width="960" height="540" loading="lazy" decoding="async">
+                            <span class="capsule-card-cover-fallback" role="img" aria-label="Carátula no disponible. ${cap.imagenAlt || cap.titulo}">
+                                <i class="fas fa-image" aria-hidden="true"></i>
+                                <span>Carátula no disponible</span>
+                            </span>
+                        </figure>
+                    ` : ''}
                     <div class="${colorHeader} p-4 flex justify-between items-center border-b">
                         <span class="text-[11px] font-semibold uppercase tracking-wider bg-black/20 px-2.5 py-0.5 rounded">${cap.area}</span>
                         <span class="text-xs text-slate-200"><i class="far fa-clock mr-1"></i>${cap.duracion}</span>
@@ -132,5 +141,14 @@ export function renderCatalogo(filtradas, area) {
             image.hidden = true;
             image.closest('.social-card-cover').classList.add('is-fallback');
         }, { once: true });
+    });
+
+    grid.querySelectorAll('[data-capsule-cover]').forEach(image => {
+        const mostrarAviso = () => {
+            image.hidden = true;
+            image.closest('.capsule-card-cover').classList.add('is-fallback');
+        };
+        image.addEventListener('error', mostrarAviso, { once: true });
+        if (image.complete && image.naturalWidth === 0) mostrarAviso();
     });
 }

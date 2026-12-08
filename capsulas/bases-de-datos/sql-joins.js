@@ -4,6 +4,9 @@ export default {
 
     id: 15,
     titulo: "Consultas SQL con JOIN: relacionar tablas",
+    imagenPortada: "assets/images/portadas/portada-sql-joins.svg",
+    mostrarPortadaCatalogo: true,
+    imagenAlt: "INNER JOIN entre Estudiantes e Inscripciones que combina las filas con el mismo identificador.",
     area: "Datos, sistemas de información e inteligencia artificial",
     duracion: "7 minutos",
     nivel: "Intermedio",

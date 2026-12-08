@@ -337,6 +337,7 @@ body {
     min-width: 0;
 }
 
+.capsule-card-cover,
 .social-card-cover {
     position: relative;
     width: 100%;
@@ -346,6 +347,7 @@ body {
     background: linear-gradient(135deg, #630037, #174b42);
 }
 
+.capsule-card-cover img,
 .social-card-cover img {
     display: block;
     width: 100%;
@@ -353,6 +355,15 @@ body {
     object-fit: cover;
 }
 
+.capsule-card-cover {
+    background: #f1f5f9;
+}
+
+.capsule-card-cover img {
+    object-fit: contain;
+}
+
+.capsule-card-cover-fallback,
 .social-card-cover-fallback {
     position: absolute;
     inset: 0;
@@ -366,11 +377,13 @@ body {
     text-align: center;
 }
 
+.capsule-card-cover-fallback i,
 .social-card-cover-fallback i {
     color: #e8cc8d;
     font-size: 2rem;
 }
 
+.capsule-card-cover.is-fallback .capsule-card-cover-fallback,
 .social-card-cover.is-fallback .social-card-cover-fallback {
     display: grid;
 }

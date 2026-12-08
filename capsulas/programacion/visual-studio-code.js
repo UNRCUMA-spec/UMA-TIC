@@ -4,6 +4,9 @@ export default {
 
     id: 8,
     titulo: "¿Qué es Visual Studio Code?",
+    imagenPortada: "assets/images/portadas/portada-visual-studio-code.svg",
+    mostrarPortadaCatalogo: true,
+    imagenAlt: "Editor de Visual Studio Code con explorador de archivos, código Python y terminal integrada.",
     area: "Programación y desarrollo de software",
     duracion: "5 min",
     nivel: "Inicial",
