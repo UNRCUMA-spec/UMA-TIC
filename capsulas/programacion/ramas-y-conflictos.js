@@ -4,6 +4,9 @@ export default {
 
     id: 10,
     titulo: "Colaboración y herramientas avanzadas de Git y GitHub",
+    imagenPortada: "assets/images/portadas/portada-ramas-y-conflictos.svg",
+    mostrarPortadaCatalogo: true,
+    imagenAlt: "Rama de trabajo de Git que pasa por un pull request y una revisión antes de integrarse a main.",
     area: "Programación y desarrollo de software",
     duracion: "5 a 7 minutos",
     nivel: "Inicial",

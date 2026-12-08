@@ -4,6 +4,9 @@ export default {
 
     id: 16,
     titulo: "SQL: agrupar y resumir datos con GROUP BY y HAVING",
+    imagenPortada: "assets/images/portadas/portada-sql-agrupaciones.svg",
+    mostrarPortadaCatalogo: true,
+    imagenAlt: "GROUP BY cuenta las filas por grupo y HAVING conserva el grupo que cumple la condición sobre COUNT.",
     area: "Datos, sistemas de información e inteligencia artificial",
     duracion: "7 minutos",
     nivel: "Intermedio",

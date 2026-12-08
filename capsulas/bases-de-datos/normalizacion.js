@@ -4,6 +4,9 @@ export default {
 
     id: 12,
     titulo: "Normalización de Bases de Datos: Evitando la Redundancia",
+    imagenPortada: "assets/images/portadas/portada-normalizacion.svg",
+    mostrarPortadaCatalogo: true,
+    imagenAlt: "Una tabla con nombres repetidos se separa en Clientes y Pedidos para evitar la redundancia.",
     area: "Datos, sistemas de información e inteligencia artificial",
     duracion: "5 a 7 minutos",
     nivel: "Intermedio",

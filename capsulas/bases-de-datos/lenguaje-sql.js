@@ -4,6 +4,9 @@ export default {
 
     id: 13,
     titulo: "Lenguaje SQL: Comandos Esenciales DDL y DML",
+    imagenPortada: "assets/images/portadas/portada-lenguaje-sql.svg",
+    mostrarPortadaCatalogo: true,
+    imagenAlt: "Comandos DDL para definir estructuras y comandos DML para insertar, actualizar y eliminar datos.",
     area: "Datos, sistemas de información e inteligencia artificial",
     duracion: "5 a 7 minutos",
     nivel: "Inicial",
