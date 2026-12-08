@@ -1,7 +1,6 @@
 export default {
     orden: 23,
 
-    id: 5,
     titulo: "Normalización de Bases de Datos Relacionales",
     area: "Datos, sistemas de información e inteligencia artificial",
     duracion: "10 min",

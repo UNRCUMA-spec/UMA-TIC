@@ -2,7 +2,6 @@ export default {
     orden: 24,
     vista: 'redisenada',
 
-    id: 11,
     titulo: "Fundamentos de Bases de Datos: El Modelo Relacional",
     imagenPortada: "assets/images/portadas/portada-modelo-relacional.svg",
     mostrarPortadaCatalogo: true,

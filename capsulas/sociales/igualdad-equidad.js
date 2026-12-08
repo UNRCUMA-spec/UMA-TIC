@@ -1,7 +1,6 @@
 export default {
     orden: 7,
 
-        id: 107,
         titulo: "Igualdad vs. Equidad: Justicia social en la práctica",
         area: "Humanidades, ciencias sociales y formación ética",
         materia: "Equidad",

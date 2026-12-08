@@ -1,7 +1,6 @@
 export default {
     orden: 10,
 
-        id: 110,
         titulo: "Redacción académica y vicios del lenguaje",
         area: "Humanidades, ciencias sociales y formación ética",
         materia: "Expresión oral y escrita",

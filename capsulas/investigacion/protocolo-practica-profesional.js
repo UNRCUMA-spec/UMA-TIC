@@ -1,7 +1,6 @@
 export default {
     orden: 33,
 
-    id: 7,
     titulo: "Estructura del Protocolo de Práctica Profesional",
     area: "Investigación, integración y práctica profesional",
     duracion: "9 min",

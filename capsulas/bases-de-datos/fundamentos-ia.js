@@ -1,6 +1,5 @@
 export default {
   orden: 1,
-  id: 115,
   titulo: "Fundamentos de Inteligencia Artificial",
   area: "Datos, sistemas de información e inteligencia artificial",
   subtema: "Inteligencia Artificial",

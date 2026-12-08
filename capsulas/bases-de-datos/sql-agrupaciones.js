@@ -2,7 +2,6 @@ export default {
     orden: 30,
     vista: 'redisenada',
 
-    id: 16,
     titulo: "SQL: agrupar y resumir datos con GROUP BY y HAVING",
     imagenPortada: "assets/images/portadas/portada-sql-agrupaciones.svg",
     mostrarPortadaCatalogo: true,

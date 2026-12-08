@@ -2,7 +2,6 @@ export default {
     orden: 26,
     vista: 'redisenada',
 
-    id: 13,
     titulo: "Lenguaje SQL: Comandos Esenciales DDL y DML",
     imagenPortada: "assets/images/portadas/portada-lenguaje-sql.svg",
     mostrarPortadaCatalogo: true,

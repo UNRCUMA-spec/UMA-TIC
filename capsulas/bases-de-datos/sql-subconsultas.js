@@ -2,7 +2,6 @@ export default {
     orden: 31,
     vista: 'redisenada',
 
-    id: 17,
     titulo: "Subconsultas SQL: consultas dentro de consultas",
     imagenPortada: "assets/images/portadas/portada-sql-subconsultas.svg",
     mostrarPortadaCatalogo: true,

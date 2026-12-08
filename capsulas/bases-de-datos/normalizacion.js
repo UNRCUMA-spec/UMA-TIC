@@ -2,7 +2,6 @@ export default {
     orden: 25,
     vista: 'redisenada',
 
-    id: 12,
     titulo: "Normalización de Bases de Datos: Evitando la Redundancia",
     imagenPortada: "assets/images/portadas/portada-normalizacion.svg",
     mostrarPortadaCatalogo: true,

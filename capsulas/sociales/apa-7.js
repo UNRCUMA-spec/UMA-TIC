@@ -1,7 +1,6 @@
 export default {
     orden: 1,
 
-        id: 101,
         titulo: "Cómo citar y referenciar en APA 7",
         area: "Humanidades, ciencias sociales y formación ética",
         materia: "APA 7",

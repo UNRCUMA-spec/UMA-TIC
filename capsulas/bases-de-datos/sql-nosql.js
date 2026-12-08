@@ -2,7 +2,6 @@ export default {
     orden: 27,
     vista: 'redisenada',
 
-    id: 14,
     titulo: "Bases de Datos SQL vs. NoSQL: Criterios de Selección",
     imagenPortada: "assets/images/portadas/portada-sql-nosql.svg",
     mostrarPortadaCatalogo: true,

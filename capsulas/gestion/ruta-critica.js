@@ -1,6 +1,5 @@
 export default {
 
-    "id": 26,
     "titulo": "Ruta crítica: qué actividades fijan la fecha final",
     "area": "Gestión, innovación y administración tecnológica",
     "duracion": "6 min",

@@ -1,7 +1,6 @@
 export default {
 
     "orden": 17,
-    "id": 18,
     "titulo": "Condicionales (if / else)",
     "area": "Programación y desarrollo de software",
     "duracion": "8 min",

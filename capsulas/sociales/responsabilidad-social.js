@@ -1,7 +1,6 @@
 export default {
     orden: 14,
 
-        id: 114,
         titulo: "Responsabilidad Social Empresarial (RSE) y Universitaria",
         area: "Humanidades, ciencias sociales y formación ética",
         materia: "Responsabilidad social",

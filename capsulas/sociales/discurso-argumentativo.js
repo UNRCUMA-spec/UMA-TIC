@@ -1,7 +1,6 @@
 export default {
     orden: 9,
 
-        id: 109,
         titulo: "Estructura del discurso argumentativo y comunicación asertiva",
         area: "Humanidades, ciencias sociales y formación ética",
         materia: "Expresión oral y escrita",

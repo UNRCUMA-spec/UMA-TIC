@@ -1,6 +1,5 @@
 export default {
 
-    "id": 24,
     "titulo": "Sistema binario",
     "area": "Matemáticas y ciencias básicas",
     "duracion": "8 min",

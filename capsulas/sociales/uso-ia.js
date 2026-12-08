@@ -1,7 +1,6 @@
 export default {
     orden: 4,
 
-        id: 104,
         titulo: "Uso de IA generativa en APA 7",
         area: "Humanidades, ciencias sociales y formación ética",
         materia: "APA 7",

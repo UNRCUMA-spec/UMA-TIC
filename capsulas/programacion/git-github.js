@@ -2,7 +2,6 @@ export default {
     orden: 19,
     vista: 'redisenada',
 
-    id: 20,
     titulo: "Git y GitHub: Control de Versiones",
     imagenPortada: "assets/images/portadas/portada-git-github.svg",
     mostrarPortadaCatalogo: true,

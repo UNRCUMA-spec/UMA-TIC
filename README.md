@@ -4,6 +4,21 @@
 
 Cada cápsula tiene su propio módulo. El catálogo se descubre y genera automáticamente, por lo que incorporar contenido no requiere modificar la navegación, los componentes ni `index.html`.
 
+## Identificadores automáticos
+
+El generador asigna siempre el ID a partir de la ruta del módulo dentro de `capsulas/`, sin esa carpeta inicial ni la extensión `.js`. Quien escribe una cápsula no agrega un campo `id` ni busca números disponibles.
+
+| Para revisar | Antes | Ahora |
+| --- | --- | --- |
+| Módulo `capsulas/programacion/git-github.js` | `id: 20` escrito en el contenido | ID generado: `programacion/git-github` |
+| Nueva cápsula | Elegir un número que no se repita | Crear el archivo con un nombre descriptivo |
+| Identidad entre generaciones | Depende del número asignado | La misma ruta produce el mismo ID |
+| Posición en el catálogo | Campo opcional `orden` | Sin cambios; es independiente del ID |
+
+La ruta incluye el área y las subcarpetas, por lo que el mismo nombre de archivo en áreas distintas no colisiona. Cambiar el título conserva el ID; renombrar o mover el módulo lo cambia. La plataforma no publica enlaces persistentes por ID ni mantiene alias numéricos.
+
+La revisión automática comprueba que las cápsulas se descubran sin registro manual, que los IDs y el catálogo sean deterministas y que la búsqueda y la apertura de cápsulas utilicen los IDs generados. Los comandos de comprobación se muestran a continuación.
+
 ## Desarrollo local
 
 Se necesita **Node.js 22 o posterior** y npm. El proyecto no tiene dependencias que instalar.
@@ -27,7 +42,7 @@ Estas comprobaciones validan el contenido, el catálogo y la estructura local de
 ## Estructura
 
 ```text
-UMA-TIC.github.io/
+UMA-TIC/
 ├── .github/
 │   ├── workflows/              # Validación y publicación en GitHub Pages
 │   ├── CODEOWNERS              # Responsables de revisión
@@ -58,11 +73,11 @@ UMA-TIC.github.io/
 └── .gitignore
 ```
 
-Las carpetas con rutas anteriores contienen redirecciones para conservar los enlaces compartidos. El contenido que se mantiene y edita está en `capsulas/` y `assets/`.
+El contenido que se mantiene y edita está en `capsulas/` y `assets/`.
 
 ## Agregar contenido
 
-1. Crea un archivo `capsulas/<area>/<nombre-del-tema>.js` con un objeto exportado por defecto y un ID único.
+1. Crea una rama y un archivo `capsulas/<area>/<nombre-del-tema>.js` con un objeto exportado por defecto, sin campo `id`.
 2. Agrega los recursos que necesites y verifica sus rutas.
 3. Genera el catálogo, comprueba el resultado localmente y ejecuta las validaciones.
 4. Abre una propuesta de cambio con el contenido y sus fuentes.

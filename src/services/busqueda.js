@@ -17,7 +17,11 @@ export function filtrarCatalogo(capsulas, { area = 'Todas', formato = 'Todos', q
             const posicion = ordenMateriasSociales.indexOf(materia);
             return posicion < 0 ? ordenMateriasSociales.length : posicion;
         };
-        filtradas.sort((a, b) => ordenMateria(a.materia) - ordenMateria(b.materia) || a.id - b.id);
+        // El orden editorial es independiente del ID de ruta. Conserva la
+        // secuencia existente y usa el ID solo como desempate estable.
+        filtradas.sort((a, b) => ordenMateria(a.materia) - ordenMateria(b.materia)
+            || (a.orden ?? Number.MAX_SAFE_INTEGER) - (b.orden ?? Number.MAX_SAFE_INTEGER)
+            || String(a.id).localeCompare(String(b.id), 'es'));
     }
     return filtradas;
 }

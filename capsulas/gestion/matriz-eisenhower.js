@@ -1,6 +1,5 @@
 export default {
 
-    "id": 23,
     "titulo": "Matriz de Eisenhower: priorizar lo urgente y lo importante",
     "area": "Gestión, innovación y administración tecnológica",
     "duracion": "9 min",

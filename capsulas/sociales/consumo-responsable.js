@@ -1,7 +1,6 @@
 export default {
     orden: 6,
 
-        id: 106,
         titulo: "Consumo responsable y huella ecológica",
         area: "Humanidades, ciencias sociales y formación ética",
         materia: "Desarrollo sostenible",
