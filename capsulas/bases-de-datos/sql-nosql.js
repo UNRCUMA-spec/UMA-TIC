@@ -4,6 +4,9 @@ export default {
 
     id: 14,
     titulo: "Bases de Datos SQL vs. NoSQL: Criterios de Selección",
+    imagenPortada: "assets/images/portadas/portada-sql-nosql.svg",
+    mostrarPortadaCatalogo: true,
+    imagenAlt: "Comparación de una tabla relacional SQL y un documento NoSQL para elegir según las necesidades de los datos.",
     area: "Datos, sistemas de información e inteligencia artificial",
     duracion: "5 a 7 minutos",
     nivel: "Intermedio",

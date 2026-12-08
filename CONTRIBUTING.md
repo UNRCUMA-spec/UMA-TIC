@@ -60,6 +60,8 @@ El ID del ejemplo es ilustrativo: comprueba que esté libre antes de usarlo. El 
 
 El campo opcional `vista: 'redisenada'` selecciona el diseño de detalle con ruta de aprendizaje. Revisa una cápsula existente del mismo tipo antes de agregar campos avanzados como `quiz`, `referencias` o `retoPractico`.
 
+Para mostrar una portada en la tarjeta del catálogo, agrega `mostrarPortadaCatalogo: true`, `imagenPortada` con la ruta de la imagen e `imagenAlt` con una descripción breve de su contenido. La portada se activa por cápsula para conservar la presentación de las demás. Se recomienda una imagen horizontal de proporción 16:9; las rutas locales se comprueban durante la validación.
+
 Para un cuestionario de varias preguntas, usa `quiz` con objetos que incluyan `pregunta`, `opciones` y `respuestaCorrecta`; cada pregunta puede incluir sus propios mensajes de retroalimentación. Una cápsula social que abre una página independiente usa `urlAbrir` y `materia`; consulta los módulos de `capsulas/sociales/` como referencia.
 
 ## Recursos e interacciones

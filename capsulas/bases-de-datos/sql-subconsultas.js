@@ -4,6 +4,9 @@ export default {
 
     id: 17,
     titulo: "Subconsultas SQL: consultas dentro de consultas",
+    imagenPortada: "assets/images/portadas/portada-sql-subconsultas.svg",
+    mostrarPortadaCatalogo: true,
+    imagenAlt: "Consulta SQL principal con una subconsulta que calcula el promedio para filtrar calificaciones superiores.",
     area: "Datos, sistemas de información e inteligencia artificial",
     duracion: "8 minutos",
     nivel: "Avanzado",

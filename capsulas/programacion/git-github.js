@@ -4,6 +4,9 @@ export default {
 
     id: 20,
     titulo: "Git y GitHub: Control de Versiones",
+    imagenPortada: "assets/images/portadas/portada-git-github.svg",
+    mostrarPortadaCatalogo: true,
+    imagenAlt: "Historial de commits en un repositorio local de Git que se envía a un repositorio remoto en GitHub.",
     area: "Programación y desarrollo de software",
     duracion: "5 a 7 minutos",
     nivel: "Inicial",
