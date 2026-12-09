@@ -85,6 +85,7 @@ export default {
         }
     ],
     "imagenPortada": "assets/images/portadas/portada-matriz-eisenhower.png",
+    "mostrarPortadaCatalogo": true,
     "imagenAlt": "Matriz de dos por dos con los cuadrantes hacer, programar, delegar y eliminar",
 
     practicaUrl: "assets/visuales/gestion/matriz-eisenhower.html",

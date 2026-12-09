@@ -85,6 +85,7 @@ export default {
         }
     ],
     "imagenPortada": "assets/images/portadas/portada-regla-de-tres.png",
+    "mostrarPortadaCatalogo": true,
     "imagenAlt": "Esquema de una proporción: 5 fotos son 20 MB, 12 fotos son x",
 
     practicaUrl: "assets/visuales/matematicas/regla-de-tres.html",
