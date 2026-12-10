@@ -1,0 +1,606 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Cápsula UMA-TIC: Propiedades ACID en Bases de Datos</title>
+    <style>
+        * { box-sizing: border-box; }
+        body {
+            margin: 0;
+            font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+            background: #f4f5f9;
+            color: #1e293b;
+            line-height: 1.55;
+        }
+        code, pre {
+            font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+        }
+        .topbar {
+            background: #ffffff;
+            border-bottom: 1px solid #e2e8f0;
+            padding: 12px 20px;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+        }
+        .brand { display: flex; align-items: center; gap: 10px; }
+        .brand-badge {
+            width: 38px; height: 38px; border-radius: 10px;
+            background: #6b1d3a; color: #ffffff; font-weight: 800;
+            display: grid; place-items: center; font-size: 13px;
+        }
+        .brand-title { font-weight: 800; font-size: 16px; color: #0f172a; }
+        .brand-sub { font-size: 12px; color: #64748b; }
+        .container { max-width: 1040px; margin: 24px auto; padding: 0 16px 40px; }
+        .hero {
+            background: linear-gradient(135deg, #0f172a 0%, #4c1d95 55%, #6b1d3a 100%);
+            color: #ffffff; border-radius: 20px; padding: 28px;
+            display: grid; grid-template-columns: 1.35fr 1fr; gap: 20px;
+            align-items: center; box-shadow: 0 10px 25px rgba(15, 23, 42, 0.15);
+            margin-bottom: 20px;
+        }
+        @media (max-width: 768px) { .hero { grid-template-columns: 1fr; padding: 20px; } }
+        .tag-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; }
+        .chip {
+            font-size: 11px; font-weight: 700; padding: 4px 10px;
+            border-radius: 999px; background: rgba(255,255,255,0.14); color: #f8fafc;
+        }
+        .hero h1 { margin: 0 0 8px; font-size: 23px; line-height: 1.25; }
+        .hero p { margin: 0; font-size: 14px; color: #e2e8f0; }
+        .hero-media {
+            background: rgba(15, 23, 42, 0.55);
+            border: 1px solid rgba(255, 255, 255, 0.22);
+            border-radius: 14px;
+            padding: 8px;
+            text-align: center;
+        }
+        .hero-media img {
+            width: 100%;
+            max-height: 210px;
+            object-fit: contain;
+            border-radius: 10px;
+            display: block;
+            margin: 0 auto;
+        }
+        .card {
+            background: #ffffff; border: 1px solid #e2e8f0; border-radius: 16px;
+            padding: 20px; margin-bottom: 18px; box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+        }
+        .card h2 {
+            margin: 0 0 12px; font-size: 18px; color: #4c1d95;
+            border-bottom: 1px solid #f1f5f9; padding-bottom: 8px;
+        }
+        .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+        @media (max-width: 720px) { .grid-2 { grid-template-columns: 1fr; } }
+        .acid-card {
+            background: #faf5ff; border: 1px solid #e9d5ff;
+            border-left: 4px solid #6b21a8; border-radius: 12px; padding: 14px;
+        }
+        .acid-card h3 { margin: 4px 0 6px; font-size: 14px; color: #0f172a; }
+        .table-wrap { overflow-x: auto; border: 1px solid #e2e8f0; border-radius: 12px; margin-top: 14px; }
+        table { width: 100%; border-collapse: collapse; font-size: 12px; background: #ffffff; }
+        th { background: #4c1d95; color: #ffffff; padding: 9px 12px; text-align: left; }
+        td { padding: 9px 12px; border-bottom: 1px solid #f1f5f9; }
+        .sim-btns { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+        .sim-btn {
+            padding: 8px 14px; border-radius: 10px; border: 1px solid #cbd5e1;
+            background: #f8fafc; color: #1e293b; font-size: 12px; font-weight: 700; cursor: pointer;
+        }
+        .sim-btn.active { background: #5b21b6; color: #ffffff; border-color: #5b21b6; }
+        .sim-grid { display: grid; grid-template-columns: 1.3fr 1fr; gap: 14px; }
+        @media (max-width: 768px) { .sim-grid { grid-template-columns: 1fr; } }
+        pre {
+            background: #0f172a; color: #ddd6fe; padding: 14px;
+            border-radius: 12px; font-size: 12px; overflow-x: auto; margin: 6px 0 0;
+        }
+        .match-grid { display: grid; grid-template-columns: 1fr 1.15fr; gap: 16px; }
+        @media (max-width: 768px) { .match-grid { grid-template-columns: 1fr; } }
+        .bank-box {
+            border: 1.5px dashed #a855f7; background: #faf5ff; border-radius: 12px;
+            padding: 12px; display: flex; flex-direction: column; gap: 8px; min-height: 180px;
+        }
+        .drag-chip {
+            background: #ffffff; border: 1.5px solid #7e22ce; border-radius: 10px;
+            padding: 10px 12px; font-size: 12px; font-weight: 600; cursor: grab; user-select: none;
+        }
+        .drag-chip.selected { background: #f3e8ff; box-shadow: 0 0 0 3px rgba(126, 34, 206, 0.25); }
+        .slot-card {
+            border: 1.5px dashed #cbd5e1; border-radius: 12px; padding: 10px;
+            margin-bottom: 10px; background: #ffffff;
+        }
+        .slot-card.drag-over { border-color: #7e22ce; background: #faf5ff; }
+        .slot-area { min-height: 38px; background: #f8fafc; border-radius: 8px; padding: 6px; margin-top: 6px; }
+        .btn-main {
+            padding: 9px 16px; border-radius: 10px; border: none;
+            background: #6b21a8; color: #ffffff; font-size: 12px; font-weight: 700; cursor: pointer;
+        }
+        .btn-sec {
+            padding: 9px 16px; border-radius: 10px; border: 1px solid #cbd5e1;
+            background: #ffffff; color: #1e293b; font-size: 12px; font-weight: 700; cursor: pointer;
+        }
+        .quiz-opt {
+            display: block; width: 100%; text-align: left; padding: 10px 14px;
+            margin-bottom: 8px; border-radius: 10px; border: 1px solid #cbd5e1;
+            background: #ffffff; font-size: 13px; cursor: pointer;
+        }
+        .quiz-opt:hover { background: #faf5ff; border-color: #7e22ce; }
+        .feedback { padding: 10px 12px; border-radius: 10px; font-size: 12px; font-weight: 600; margin-top: 8px; }
+        .ok { background: #ecfdf5; color: #065f46; border: 1px solid #a7f3d0; }
+        .err { background: #fef2f2; color: #991b1b; border: 1px solid #fecaca; }
+        .hidden { display: none; }
+        .col-pair-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 10px; }
+        @media (max-width: 720px) { .col-pair-grid { grid-template-columns: 1fr; } }
+        .col-item {
+            display: flex; align-items: center; justify-content: space-between; gap: 8px;
+            width: 100%; text-align: left; padding: 10px 12px; margin-bottom: 8px;
+            border-radius: 10px; border: 1.5px solid #cbd5e1; background: #ffffff;
+            font-size: 12px; font-weight: 600; cursor: pointer; transition: all 0.15s ease;
+        }
+        .col-item:hover { border-color: #7e22ce; background: #faf5ff; }
+        .col-item.active-left { border-color: #6b21a8; background: #f3e8ff; box-shadow: 0 0 0 3px rgba(107, 33, 168, 0.2); }
+        .col-item.paired { border-color: #059669; background: #ecfdf5; color: #065f46; }
+        .pair-badge {
+            display: inline-block; padding: 2px 8px; border-radius: 999px;
+            background: #6b21a8; color: #ffffff; font-size: 11px; font-weight: 700; flex-shrink: 0;
+        }
+        .pair-badge.hidden { display: none !important; }
+        .refs { background: #0f172a; color: #e2e8f0; border-radius: 16px; padding: 20px; font-size: 12px; }
+        .refs h3 { margin: 0 0 10px; font-size: 15px; color: #ffffff; }
+        .refs ul { margin: 0; padding-left: 18px; }
+        .refs li { margin-bottom: 6px; }
+    </style>
+</head>
+<body>
+    <header class="topbar">
+        <div class="brand">
+            <div class="brand-badge">UMA</div>
+            <div>
+                <div class="brand-title">UMA-TIC • UNRC</div>
+                <div class="brand-sub">Bases de Datos • Datos, Sistemas de Información e IA</div>
+            </div>
+        </div>
+    </header>
+
+    <main class="container">
+        <section class="hero">
+            <div>
+                <div class="tag-row">
+                    <span class="chip">Propiedades ACID</span>
+                    <span class="chip">Bases de Datos</span>
+                    <span class="chip">10 min • Intermedio</span>
+                </div>
+                <h1>Propiedades ACID en Bases de Datos: Atomicidad, Consistencia, Aislamiento y Durabilidad</h1>
+                <p>Comprende cómo las <strong>Propiedades ACID</strong> garantizan la integridad de las transacciones SQL ante fallos y accesos simultáneos mediante <code>BEGIN TRANSACTION</code>, <code>COMMIT</code> y <code>ROLLBACK</code>.</p>
+            </div>
+            <div class="hero-media">
+                <img
+                    src="../../../assets/visuales/bases-de-datos/propiedades-acid.png"
+                    alt="Infografía Propiedades ACID en transacciones SQL: Atomicidad, Consistencia, Aislamiento y Durabilidad"
+                />
+            </div>
+        </section>
+
+        <section class="card">
+            <h2>1. Las Cuatro Propiedades ACID y Control de Concurrencia</h2>
+            <p style="margin-top:0;">
+                Cuando múltiples usuarios operan al mismo tiempo sobre una base de datos —como en reservas de vuelos, inscripciones escolares o banca en línea—, las <strong>Propiedades ACID</strong> protegen cada transacción como una unidad lógica confiable:
+            </p>
+            <div class="grid-2">
+                <div class="acid-card">
+                    <strong style="font-size:11px;color:#6b21a8;">A • ATOMICIDAD</strong>
+                    <h3>Principio de "Todo o Nada"</h3>
+                    <p style="margin:0;font-size:13px;color:#475569;">Si una sola sentencia falla dentro de la transacción, el SGBD deshace todas las modificaciones previas para no dejar datos a medias.</p>
+                </div>
+                <div class="acid-card">
+                    <strong style="font-size:11px;color:#6b21a8;">C • CONSISTENCIA</strong>
+                    <h3>Reglas de Integridad Preservadas</h3>
+                    <p style="margin:0;font-size:13px;color:#475569;">Garantiza que la base de datos pase de un estado válido a otro cumpliendo llaves primarias, foráneas y restricciones <code>CHECK</code>.</p>
+                </div>
+                <div class="acid-card">
+                    <strong style="font-size:11px;color:#6b21a8;">I • AISLAMIENTO</strong>
+                    <h3>Sin Interferencias Concurrentes</h3>
+                    <p style="margin:0;font-size:13px;color:#475569;">Evita anomalías cuando dos transacciones leen o escriben los mismos registros simultáneamente (lectura sucia, lectura no repetible y filas fantasma).</p>
+                </div>
+                <div class="acid-card">
+                    <strong style="font-size:11px;color:#6b21a8;">D • DURABILIDAD</strong>
+                    <h3>Persistencia Permanente</h3>
+                    <p style="margin:0;font-size:13px;color:#475569;">Una vez confirmado el <code>COMMIT</code>, los cambios permanecen almacenados en disco aunque ocurra un corte de energía inmediatamente después.</p>
+                </div>
+            </div>
+
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Nivel de Aislamiento SQL</th>
+                            <th>Lectura Sucia</th>
+                            <th>Lectura No Repetible</th>
+                            <th>Fila Fantasma</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><td><strong>READ UNCOMMITTED</strong></td><td style="color:#b91c1c;">Posible</td><td style="color:#b91c1c;">Posible</td><td style="color:#b91c1c;">Posible</td></tr>
+                        <tr><td><strong>READ COMMITTED</strong></td><td style="color:#047857;">Evitada</td><td style="color:#b91c1c;">Posible</td><td style="color:#b91c1c;">Posible</td></tr>
+                        <tr><td><strong>REPEATABLE READ</strong></td><td style="color:#047857;">Evitada</td><td style="color:#047857;">Evitada</td><td style="color:#b91c1c;">Posible</td></tr>
+                        <tr><td><strong>SERIALIZABLE</strong></td><td style="color:#047857;">Evitada</td><td style="color:#047857;">Evitada</td><td style="color:#047857;">Evitada</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <section class="card">
+            <h2>2. Simulador de Transacción Bancaria (BEGIN, COMMIT y ROLLBACK)</h2>
+            <div class="sim-btns">
+                <button type="button" id="btn-tx-inicio" class="sim-btn active" onclick="simularTx('inicio')">1. BEGIN TRANSACTION</button>
+                <button type="button" id="btn-tx-commit" class="sim-btn" onclick="simularTx('commit')">2. Confirmar (COMMIT)</button>
+                <button type="button" id="btn-tx-rollback" class="sim-btn" onclick="simularTx('rollback')">3. Abortar (ROLLBACK)</button>
+            </div>
+            <div class="sim-grid">
+                <div>
+                    <div id="tx-estado" style="font-size:13px;font-weight:700;color:#5b21b6;">Transacción activa en progreso...</div>
+                    <pre id="tx-sql">BEGIN TRANSACTION;
+UPDATE Cuentas SET Saldo = Saldo - 2500 WHERE Id_Cuenta = 'CTA-101';
+UPDATE Cuentas SET Saldo = Saldo + 2500 WHERE Id_Cuenta = 'CTA-202';</pre>
+                </div>
+                <div>
+                    <div style="font-size:12px;font-weight:700;color:#4c1d95;margin-bottom:6px;">Tabla Cuentas</div>
+                    <table>
+                        <thead><tr><th>Id_Cuenta</th><th>Titular</th><th>Saldo</th></tr></thead>
+                        <tbody id="tx-tbody">
+                            <tr><td>CTA-101</td><td>Mariana Solís</td><td><strong>$10,000.00</strong></td></tr>
+                            <tr><td>CTA-202</td><td>Proveedor Alfa</td><td><strong>$4,000.00</strong></td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <section class="card">
+            <h2>3. Ejercicio de Emparejamiento: Relaciona cada Caso con su Propiedad ACID</h2>
+            <p style="font-size:13px;color:#475569;margin-top:0;">
+                Arrastra cada escenario hacia la propiedad ACID que corresponde (o haz clic en una tarjeta y luego en su recuadro destino):
+            </p>
+            <div class="match-grid">
+                <div>
+                    <div style="font-size:12px;font-weight:700;margin-bottom:6px;">Casos por clasificar</div>
+                    <div id="acid-bank" class="bank-box" ondragover="allowDrop(event)" ondrop="dropChip(event, 'acid-bank')">
+                        <div id="c1" class="drag-chip" draggable="true" data-prop="atomicidad" ondragstart="dragChip(event)" onclick="selectChip(event, this)">
+                            Si falla el abono a la cuenta destino, se revierte automáticamente el cargo en la cuenta origen.
+                        </div>
+                        <div id="c2" class="drag-chip" draggable="true" data-prop="consistencia" ondragstart="dragChip(event)" onclick="selectChip(event, this)">
+                            El SGBD bloquea una operación que dejaría saldo negativo violando la restricción CHECK (Saldo &ge; 0).
+                        </div>
+                        <div id="c3" class="drag-chip" draggable="true" data-prop="aislamiento" ondragstart="dragChip(event)" onclick="selectChip(event, this)">
+                            Dos usuarios reservando el último lugar al mismo tiempo no generan sobreventa ni lecturas sucias.
+                        </div>
+                        <div id="c4" class="drag-chip" draggable="true" data-prop="durabilidad" ondragstart="dragChip(event)" onclick="selectChip(event, this)">
+                            Tras confirmar COMMIT y ocurrir un apagón segundos después, el pago sigue guardado al reiniciar.
+                        </div>
+                    </div>
+                </div>
+                <div>
+                    <div class="slot-card" ondragover="allowDrop(event)" ondragleave="leaveSlot(event)" ondrop="dropChip(event, 's-atomicidad')" onclick="assignChip('s-atomicidad')">
+                        <strong style="font-size:12px;color:#4c1d95;">A • Atomicidad (Todo o nada)</strong>
+                        <div id="s-atomicidad" class="slot-area" data-accept="atomicidad"></div>
+                    </div>
+                    <div class="slot-card" ondragover="allowDrop(event)" ondragleave="leaveSlot(event)" ondrop="dropChip(event, 's-consistencia')" onclick="assignChip('s-consistencia')">
+                        <strong style="font-size:12px;color:#4c1d95;">C • Consistencia (Reglas e integridad)</strong>
+                        <div id="s-consistencia" class="slot-area" data-accept="consistencia"></div>
+                    </div>
+                    <div class="slot-card" ondragover="allowDrop(event)" ondragleave="leaveSlot(event)" ondrop="dropChip(event, 's-aislamiento')" onclick="assignChip('s-aislamiento')">
+                        <strong style="font-size:12px;color:#4c1d95;">I • Aislamiento (Control de concurrencia)</strong>
+                        <div id="s-aislamiento" class="slot-area" data-accept="aislamiento"></div>
+                    </div>
+                    <div class="slot-card" ondragover="allowDrop(event)" ondragleave="leaveSlot(event)" ondrop="dropChip(event, 's-durabilidad')" onclick="assignChip('s-durabilidad')">
+                        <strong style="font-size:12px;color:#4c1d95;">D • Durabilidad (Persistencia en disco)</strong>
+                        <div id="s-durabilidad" class="slot-area" data-accept="durabilidad"></div>
+                    </div>
+                </div>
+            </div>
+            <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:12px;">
+                <button type="button" class="btn-main" onclick="verificarEmparejamiento()">Comprobar relaciones</button>
+                <button type="button" class="btn-sec" onclick="reiniciarEmparejamiento()">Reiniciar ejercicio</button>
+            </div>
+            <div id="match-fb" class="feedback hidden"></div>
+        </section>
+
+        <section class="card">
+            <h2>3.5 Relacionar Columnas: Anomalías de Concurrencia y Niveles de Aislamiento</h2>
+            <p style="font-size:13px;color:#475569;margin-top:0;">
+                Haz clic en un concepto de la <strong>Columna A</strong> y después en su definición o solución correspondiente de la <strong>Columna B</strong> para unir cada par:
+            </p>
+            <div class="col-pair-grid">
+                <div>
+                    <div style="font-size:12px;font-weight:700;color:#4c1d95;margin-bottom:6px;">Columna A • Fenómeno o Nivel SQL</div>
+                    <button type="button" id="colA-1" class="col-item" data-pair="p1" onclick="seleccionarColumnaA(this)">
+                        <span>1. Lectura Sucia (Dirty Read)</span>
+                        <span id="badge-colA-1" class="pair-badge hidden"></span>
+                    </button>
+                    <button type="button" id="colA-2" class="col-item" data-pair="p2" onclick="seleccionarColumnaA(this)">
+                        <span>2. Fila Fantasma (Phantom Read)</span>
+                        <span id="badge-colA-2" class="pair-badge hidden"></span>
+                    </button>
+                    <button type="button" id="colA-3" class="col-item" data-pair="p3" onclick="seleccionarColumnaA(this)">
+                        <span>3. Nivel SERIALIZABLE</span>
+                        <span id="badge-colA-3" class="pair-badge hidden"></span>
+                    </button>
+                    <button type="button" id="colA-4" class="col-item" data-pair="p4" onclick="seleccionarColumnaA(this)">
+                        <span>4. Bloqueo Mutuo (Deadlock)</span>
+                        <span id="badge-colA-4" class="pair-badge hidden"></span>
+                    </button>
+                </div>
+                <div>
+                    <div style="font-size:12px;font-weight:700;color:#4c1d95;margin-bottom:6px;">Columna B • Descripción Técnica</div>
+                    <button type="button" id="colB-a" class="col-item" data-match="p3" onclick="seleccionarColumnaB(this)">
+                        <span>Aislamiento más estricto que evita lecturas sucias, no repetibles y filas fantasma.</span>
+                        <span id="badge-colB-a" class="pair-badge hidden"></span>
+                    </button>
+                    <button type="button" id="colB-b" class="col-item" data-match="p1" onclick="seleccionarColumnaB(this)">
+                        <span>Leer datos modificados por otra transacción que todavía no ejecuta COMMIT.</span>
+                        <span id="badge-colB-b" class="pair-badge hidden"></span>
+                    </button>
+                    <button type="button" id="colB-c" class="col-item" data-match="p4" onclick="seleccionarColumnaB(this)">
+                        <span>Dos transacciones se esperan mutuamente para liberar recursos bloqueados.</span>
+                        <span id="badge-colB-c" class="pair-badge hidden"></span>
+                    </button>
+                    <button type="button" id="colB-d" class="col-item" data-match="p2" onclick="seleccionarColumnaB(this)">
+                        <span>Aparecen nuevos registros en una segunda consulta por un INSERT concurrente.</span>
+                        <span id="badge-colB-d" class="pair-badge hidden"></span>
+                    </button>
+                </div>
+            </div>
+            <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:10px;">
+                <button type="button" class="btn-main" onclick="verificarColumnas()">Comprobar columnas</button>
+                <button type="button" class="btn-sec" onclick="reiniciarColumnas()">Reiniciar columnas</button>
+            </div>
+            <div id="col-pair-fb" class="feedback hidden"></div>
+        </section>
+
+        <section class="card">
+            <h2>4. Autoevaluación Rápida</h2>
+            <p style="font-weight:700;font-size:14px;margin-bottom:8px;">
+                1. ¿Qué propiedad ACID garantiza que los cambios de una transacción permanezcan almacenados después de un <code>COMMIT</code> incluso ante un fallo posterior?
+            </p>
+            <button type="button" class="quiz-opt" onclick="responderQuiz(true, 'La Durabilidad asegura que los cambios confirmados mediante COMMIT persistan en almacenamiento no volátil.')">
+                a. Durabilidad
+            </button>
+            <button type="button" class="quiz-opt" onclick="responderQuiz(false, 'La normalización organiza tablas para evitar redundancia, no es una propiedad ACID.')">
+                b. Normalización de claves
+            </button>
+            <button type="button" class="quiz-opt" onclick="responderQuiz(false, 'Un índice acelera búsquedas, pero la persistencia ante fallos tras COMMIT corresponde a la Durabilidad.')">
+                c. Indexación secundaria
+            </button>
+            <div id="quiz-fb" class="feedback hidden"></div>
+        </section>
+
+        <section class="refs">
+            <h3>Referencias Bibliográficas (APA 7.ª edición)</h3>
+            <ul>
+                <li>Connolly, T., &amp; Begg, C. (2015). <em>Database systems: A practical approach to design, implementation, and management</em> (6.ª ed.). Pearson.</li>
+                <li>Elmasri, R., &amp; Navathe, S. B. (2016). <em>Fundamentals of database systems</em> (7.ª ed.). Pearson.</li>
+                <li>Silberschatz, A., Korth, H. F., &amp; Sudarshan, S. (2020). <em>Database system concepts</em> (7.ª ed.). McGraw-Hill Education.</li>
+            </ul>
+        </section>
+    </main>
+
+    <script>
+        const txStates = {
+            inicio: {
+                estado: 'Transacción activa en progreso...',
+                color: '#5b21b6',
+                sql: "BEGIN TRANSACTION;\nUPDATE Cuentas SET Saldo = Saldo - 2500 WHERE Id_Cuenta = 'CTA-101';\nUPDATE Cuentas SET Saldo = Saldo + 2500 WHERE Id_Cuenta = 'CTA-202';",
+                rows: "<tr><td>CTA-101</td><td>Mariana Solís</td><td><strong>$10,000.00</strong></td></tr><tr><td>CTA-202</td><td>Proveedor Alfa</td><td><strong>$4,000.00</strong></td></tr>"
+            },
+            commit: {
+                estado: 'COMMIT ejecutado: saldos actualizados y persistidos en disco.',
+                color: '#047857',
+                sql: "BEGIN TRANSACTION;\nUPDATE Cuentas SET Saldo = Saldo - 2500 WHERE Id_Cuenta = 'CTA-101';\nUPDATE Cuentas SET Saldo = Saldo + 2500 WHERE Id_Cuenta = 'CTA-202';\nCOMMIT;",
+                rows: "<tr style='background:#ecfdf5;'><td>CTA-101</td><td>Mariana Solís</td><td><strong>$7,500.00</strong></td></tr><tr style='background:#ecfdf5;'><td>CTA-202</td><td>Proveedor Alfa</td><td><strong>$6,500.00</strong></td></tr>"
+            },
+            rollback: {
+                estado: 'Falla detectada: ROLLBACK revirtió todos los cambios.',
+                color: '#b91c1c',
+                sql: "BEGIN TRANSACTION;\nUPDATE Cuentas SET Saldo = Saldo - 2500 WHERE Id_Cuenta = 'CTA-101';\n-- Error de conexión antes del abono\nROLLBACK;",
+                rows: "<tr style='background:#fef2f2;'><td>CTA-101</td><td>Mariana Solís</td><td><strong>$10,000.00</strong></td></tr><tr style='background:#fef2f2;'><td>CTA-202</td><td>Proveedor Alfa</td><td><strong>$4,000.00</strong></td></tr>"
+            }
+        };
+
+        function simularTx(tipo) {
+            const d = txStates[tipo] || txStates.inicio;
+            document.getElementById('tx-estado').textContent = d.estado;
+            document.getElementById('tx-estado').style.color = d.color;
+            document.getElementById('tx-sql').textContent = d.sql;
+            document.getElementById('tx-tbody').innerHTML = d.rows;
+            ['inicio', 'commit', 'rollback'].forEach((k) => {
+                document.getElementById(`btn-tx-${k}`).classList.toggle('active', k === tipo);
+            });
+        }
+
+        let draggedId = null;
+        let selectedChip = null;
+
+        function dragChip(ev) {
+            draggedId = ev.currentTarget.id;
+            if (ev.dataTransfer) ev.dataTransfer.setData('text/plain', draggedId);
+        }
+        function allowDrop(ev) {
+            ev.preventDefault();
+            const card = ev.currentTarget.closest('.slot-card');
+            if (card) card.classList.add('drag-over');
+        }
+        function leaveSlot(ev) {
+            const card = ev.currentTarget.closest('.slot-card');
+            if (card) card.classList.remove('drag-over');
+        }
+        function dropChip(ev, targetId) {
+            ev.preventDefault();
+            const card = ev.currentTarget.closest('.slot-card');
+            if (card) card.classList.remove('drag-over');
+            const id = draggedId || (ev.dataTransfer && ev.dataTransfer.getData('text/plain'));
+            const chip = id ? document.getElementById(id) : null;
+            const target = document.getElementById(targetId);
+            if (chip && target) {
+                target.appendChild(chip);
+                chip.classList.remove('selected');
+            }
+            draggedId = null;
+            selectedChip = null;
+        }
+        function selectChip(ev, el) {
+            ev.stopPropagation();
+            if (selectedChip === el) {
+                el.classList.remove('selected');
+                selectedChip = null;
+                return;
+            }
+            document.querySelectorAll('.drag-chip').forEach((c) => c.classList.remove('selected'));
+            el.classList.add('selected');
+            selectedChip = el;
+        }
+        function assignChip(slotId) {
+            if (!selectedChip) return;
+            const slot = document.getElementById(slotId);
+            if (slot) {
+                slot.appendChild(selectedChip);
+                selectedChip.classList.remove('selected');
+                selectedChip = null;
+            }
+        }
+        function verificarEmparejamiento() {
+            let okCount = 0;
+            document.querySelectorAll('.slot-area').forEach((slot) => {
+                const expected = slot.dataset.accept;
+                slot.querySelectorAll('.drag-chip').forEach((chip) => {
+                    if (chip.dataset.prop === expected) okCount += 1;
+                });
+            });
+            const fb = document.getElementById('match-fb');
+            fb.classList.remove('hidden', 'ok', 'err');
+            if (okCount === 4) {
+                fb.classList.add('ok');
+                fb.textContent = '¡Excelente! Relacionaste correctamente los 4 escenarios con las Propiedades ACID.';
+            } else {
+                fb.classList.add('err');
+                fb.textContent = `Llevas ${okCount} de 4 relaciones correctas. Revisa cada propiedad e inténtalo de nuevo.`;
+            }
+        }
+        function reiniciarEmparejamiento() {
+            const bank = document.getElementById('acid-bank');
+            ['c1', 'c2', 'c3', 'c4'].forEach((id) => {
+                const chip = document.getElementById(id);
+                if (chip && bank) {
+                    chip.classList.remove('selected');
+                    bank.appendChild(chip);
+                }
+            });
+            document.getElementById('match-fb').classList.add('hidden');
+            selectedChip = null;
+        }
+        function responderQuiz(ok, msg) {
+            const fb = document.getElementById('quiz-fb');
+            fb.classList.remove('hidden', 'ok', 'err');
+            fb.classList.add(ok ? 'ok' : 'err');
+            fb.textContent = (ok ? '¡Correcto! ' : 'Inténtalo de nuevo: ') + msg;
+        }
+        let colASeleccionada = null;
+        const paresColumnas = {};
+
+        function seleccionarColumnaA(btnA) {
+            document.querySelectorAll('[id^="colA-"]').forEach((b) => b.classList.remove('active-left'));
+            colASeleccionada = btnA;
+            btnA.classList.add('active-left');
+        }
+
+        function seleccionarColumnaB(btnB) {
+            if (!colASeleccionada) {
+                const fb = document.getElementById('col-pair-fb');
+                fb.classList.remove('hidden', 'ok', 'err');
+                fb.classList.add('err');
+                fb.textContent = 'Primero selecciona un elemento de la Columna A.';
+                return;
+            }
+            const idA = colASeleccionada.id;
+            const numLabel = colASeleccionada.querySelector('span').textContent.split('.')[0];
+
+            Object.keys(paresColumnas).forEach((keyA) => {
+                if (paresColumnas[keyA] === btnB.id) {
+                    delete paresColumnas[keyA];
+                    const oldA = document.getElementById(keyA);
+                    if (oldA) {
+                        oldA.classList.remove('paired');
+                        const oldBadgeA = oldA.querySelector('.pair-badge');
+                        if (oldBadgeA) oldBadgeA.classList.add('hidden');
+                    }
+                }
+            });
+
+            if (paresColumnas[idA]) {
+                const prevB = document.getElementById(paresColumnas[idA]);
+                if (prevB) {
+                    prevB.classList.remove('paired');
+                    const prevBadgeB = prevB.querySelector('.pair-badge');
+                    if (prevBadgeB) prevBadgeB.classList.add('hidden');
+                }
+            }
+
+            paresColumnas[idA] = btnB.id;
+            colASeleccionada.classList.remove('active-left');
+            colASeleccionada.classList.add('paired');
+            btnB.classList.add('paired');
+
+            const badgeA = colASeleccionada.querySelector('.pair-badge');
+            const badgeB = btnB.querySelector('.pair-badge');
+            if (badgeA) { badgeA.textContent = `Par ${numLabel}`; badgeA.classList.remove('hidden'); }
+            if (badgeB) { badgeB.textContent = `Par ${numLabel}`; badgeB.classList.remove('hidden'); }
+
+            colASeleccionada = null;
+            document.getElementById('col-pair-fb').classList.add('hidden');
+        }
+
+        function verificarColumnas() {
+            const keysA = ['colA-1', 'colA-2', 'colA-3', 'colA-4'];
+            let correctos = 0;
+            keysA.forEach((idA) => {
+                const elA = document.getElementById(idA);
+                const elB = paresColumnas[idA] ? document.getElementById(paresColumnas[idA]) : null;
+                if (elA && elB && elA.dataset.pair === elB.dataset.match) {
+                    correctos += 1;
+                }
+            });
+            const fb = document.getElementById('col-pair-fb');
+            fb.classList.remove('hidden', 'ok', 'err');
+            if (correctos === 4) {
+                fb.classList.add('ok');
+                fb.textContent = '¡Excelente! Relacionaste correctamente los 4 pares entre ambas columnas.';
+            } else {
+                fb.classList.add('err');
+                fb.textContent = `Tienes ${correctos} de 4 pares correctos. Revisa las relaciones e inténtalo de nuevo.`;
+            }
+        }
+
+        function reiniciarColumnas() {
+            Object.keys(paresColumnas).forEach((k) => {
+                delete paresColumnas[k];
+            });
+            colASeleccionada = null;
+            document.querySelectorAll('.col-item').forEach((el) => {
+                el.classList.remove('active-left', 'paired');
+                el.removeAttribute('style');
+            });
+            document.querySelectorAll('.pair-badge').forEach((badge) => {
+                badge.textContent = '';
+                badge.classList.add('hidden');
+            });
+            const fb = document.getElementById('col-pair-fb');
+            if (fb) {
+                fb.textContent = '';
+                fb.classList.remove('ok', 'err');
+                fb.classList.add('hidden');
+            }
+        }
+    </script>
+</body>
+</html>
