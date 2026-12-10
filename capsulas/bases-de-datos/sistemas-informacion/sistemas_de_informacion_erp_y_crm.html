@@ -1,0 +1,875 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Cápsula UMA-TIC: Sistemas de Información — ERP y CRM</title>
+    <style>
+        /* Reset y base tipográfica para lectura clara en cualquier pantalla */
+        * { box-sizing: border-box; }
+        body {
+            margin: 0;
+            font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+            background: #f4f5f9;
+            color: #1e293b;
+            line-height: 1.55;
+        }
+        code, pre {
+            font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+        }
+        /* Barra superior de navegación */
+        .topbar {
+            background: #ffffff;
+            border-bottom: 1px solid #e2e8f0;
+            padding: 12px 20px;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+        }
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .brand-badge {
+            width: 38px;
+            height: 38px;
+            border-radius: 10px;
+            background: #6b1d3a;
+            color: #ffffff;
+            font-weight: 800;
+            display: grid;
+            place-items: center;
+            font-size: 13px;
+        }
+        .brand-title { font-weight: 800; font-size: 16px; color: #0f172a; }
+        .brand-sub { font-size: 12px; color: #64748b; }
+        .nav-pills { display: flex; flex-wrap: wrap; gap: 8px; }
+        .pill-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 8px 16px;
+            border-radius: 999px;
+            border: 1px solid #cbd5e1;
+            background: #ffffff;
+            color: #1e293b;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.15s ease;
+        }
+        .pill-btn:hover {
+            border-color: #6b1d3a;
+            color: #6b1d3a;
+            background: #fdf8f9;
+        }
+        .pill-btn.materia {
+            background: #fdf8f9;
+            border-color: #e5cfd6;
+        }
+        /* Contenedor principal */
+        .container {
+            max-width: 1040px;
+            margin: 24px auto;
+            padding: 0 16px 40px;
+        }
+        /* Portada / Hero */
+        .hero {
+            background: linear-gradient(135deg, #0f172a 0%, #312e81 55%, #6b1d3a 100%);
+            color: #ffffff;
+            border-radius: 20px;
+            padding: 28px;
+            display: grid;
+            grid-template-columns: 1.4fr 1fr;
+            gap: 20px;
+            align-items: center;
+            box-shadow: 0 10px 25px rgba(15, 23, 42, 0.15);
+            margin-bottom: 20px;
+        }
+        @media (max-width: 768px) {
+            .hero { grid-template-columns: 1fr; padding: 20px; }
+        }
+        .tag-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; }
+        .chip {
+            font-size: 11px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 999px;
+            background: rgba(255,255,255,0.14);
+            color: #f8fafc;
+        }
+        .hero h1 { margin: 0 0 8px; font-size: 24px; line-height: 1.25; }
+        .hero p { margin: 0; font-size: 14px; color: #e2e8f0; }
+        /* Tabla comparativa y arquitectura de integración */
+        .table-wrap {
+            overflow-x: auto;
+            border: 1px solid #e2e8f0;
+            border-radius: 12px;
+            margin-top: 12px;
+        }
+        .data-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 13px;
+            background: #ffffff;
+        }
+        .data-table th {
+            background: #eef2ff;
+            color: #312e81;
+            font-weight: 700;
+            text-align: left;
+            padding: 10px 12px;
+            border-bottom: 1px solid #c7d2fe;
+        }
+        .data-table td {
+            padding: 10px 12px;
+            border-bottom: 1px solid #f1f5f9;
+            color: #334155;
+            vertical-align: top;
+        }
+        .data-table tr:last-child td { border-bottom: none; }
+        .case-banner {
+            margin-top: 14px;
+            background: #0f172a;
+            color: #f8fafc;
+            border-radius: 12px;
+            padding: 14px 16px;
+            border-left: 4px solid #818cf8;
+            font-size: 13px;
+        }
+        /* Estilos para ejercicio de arrastrar y soltar / relacionar columnas */
+        .match-layout {
+            display: grid;
+            grid-template-columns: 1fr 1.2fr;
+            gap: 16px;
+            margin-top: 12px;
+        }
+        @media (max-width: 768px) {
+            .match-layout { grid-template-columns: 1fr; }
+        }
+        .chip-bank {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            padding: 12px;
+            border-radius: 12px;
+            background: #f8fafc;
+            border: 1px dashed #94a3b8;
+            min-height: 180px;
+        }
+        .match-chip {
+            padding: 10px 12px;
+            border-radius: 10px;
+            background: #ffffff;
+            border: 1.5px solid #6366f1;
+            color: #1e293b;
+            font-size: 12px;
+            font-weight: 600;
+            cursor: grab;
+            user-select: none;
+            transition: all 0.15s ease;
+        }
+        .match-chip:active { cursor: grabbing; }
+        .match-chip.selected {
+            background: #eef2ff;
+            box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.28);
+            border-color: #4338ca;
+        }
+        .drop-target {
+            border: 1.5px dashed #cbd5e1;
+            border-radius: 12px;
+            padding: 10px 12px;
+            background: #ffffff;
+            margin-bottom: 10px;
+            transition: all 0.15s ease;
+        }
+        .drop-target:last-child { margin-bottom: 0; }
+        .drop-target.drag-over {
+            border-color: #4f46e5;
+            background: #eef2ff;
+        }
+        .target-label {
+            font-size: 12px;
+            font-weight: 700;
+            color: #312e81;
+            margin-bottom: 6px;
+            display: block;
+        }
+        .drop-slot {
+            min-height: 40px;
+            border-radius: 8px;
+            background: #f8fafc;
+            padding: 6px;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+        .action-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 14px;
+        }
+        .btn-primary {
+            padding: 9px 16px;
+            border-radius: 10px;
+            border: none;
+            background: #4338ca;
+            color: #ffffff;
+            font-size: 12px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+        .btn-primary:hover { background: #3730a3; }
+        .btn-secondary {
+            padding: 9px 16px;
+            border-radius: 10px;
+            border: 1px solid #cbd5e1;
+            background: #ffffff;
+            color: #1e293b;
+            font-size: 12px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+        .btn-secondary:hover { background: #f1f5f9; }
+        /* Tarjetas de contenido */
+        .card {
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
+            border-radius: 16px;
+            padding: 20px;
+            margin-bottom: 18px;
+            box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+        }
+        .card h2 {
+            margin: 0 0 12px;
+            font-size: 18px;
+            color: #312e81;
+            border-bottom: 1px solid #f1f5f9;
+            padding-bottom: 8px;
+        }
+        .grid-2 {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 14px;
+        }
+        @media (max-width: 720px) {
+            .grid-2 { grid-template-columns: 1fr; }
+        }
+        .pillar-box {
+            border: 1px solid #e2e8f0;
+            border-radius: 12px;
+            padding: 14px;
+            background: #f8fafc;
+        }
+        .pillar-box h3 {
+            margin: 0 0 6px;
+            font-size: 14px;
+            color: #0f172a;
+        }
+        /* Explorador interactivo ERP / CRM / SCM */
+        .mod-btns { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+        .mod-btn {
+            padding: 8px 14px;
+            border-radius: 10px;
+            border: 1px solid #cbd5e1;
+            background: #f8fafc;
+            color: #1e293b;
+            font-size: 12px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.15s ease;
+        }
+        .mod-btn.active {
+            background: #4338ca;
+            color: #ffffff;
+            border-color: #4338ca;
+        }
+        .sim-box {
+            background: #0f172a;
+            color: #e2e8f0;
+            border-radius: 14px;
+            padding: 16px;
+        }
+        .sim-badge {
+            display: inline-block;
+            font-size: 11px;
+            font-weight: 700;
+            padding: 3px 10px;
+            border-radius: 999px;
+            background: rgba(99, 102, 241, 0.25);
+            color: #c7d2fe;
+            margin-bottom: 8px;
+        }
+        pre {
+            background: rgba(0, 0, 0, 0.35);
+            color: #a5f3fc;
+            padding: 12px;
+            border-radius: 10px;
+            font-size: 12px;
+            overflow-x: auto;
+            margin: 10px 0 0;
+        }
+        /* Autoevaluación */
+        .quiz-opt {
+            display: block;
+            width: 100%;
+            text-align: left;
+            padding: 10px 14px;
+            margin-bottom: 8px;
+            border-radius: 10px;
+            border: 1px solid #cbd5e1;
+            background: #ffffff;
+            color: #1e293b;
+            font-size: 13px;
+            cursor: pointer;
+            transition: all 0.15s ease;
+        }
+        .quiz-opt:hover { background: #eef2ff; border-color: #4f46e5; }
+        .feedback {
+            padding: 10px 12px;
+            border-radius: 10px;
+            font-size: 12px;
+            font-weight: 600;
+            margin-top: 8px;
+        }
+        .ok { background: #ecfdf5; color: #065f46; border: 1px solid #a7f3d0; }
+        .err { background: #fef2f2; color: #991b1b; border: 1px solid #fecaca; }
+        .hidden { display: none; }
+        /* Referencias APA */
+        .refs {
+            background: #0f172a;
+            color: #e2e8f0;
+            border-radius: 16px;
+            padding: 20px;
+            font-size: 12px;
+        }
+        .refs h3 { margin: 0 0 10px; font-size: 15px; color: #ffffff; }
+        .refs ul { margin: 0; padding-left: 18px; }
+        .refs li { margin-bottom: 6px; }
+    </style>
+</head>
+<body>
+    <!-- Encabezado institucional -->
+    <header class="topbar">
+        <div class="brand">
+            <div class="brand-badge">UMA</div>
+            <div>
+                <div class="brand-title">UMA-TIC • UNRC</div>
+                <div class="brand-sub">Datos, Sistemas de Información e IA</div>
+            </div>
+        </div>
+        <nav class="nav-pills" aria-label="Navegación principal">
+            <button type="button" class="pill-btn" onclick="mostrarAviso('Menú Principal de UMA-TIC')">
+                <span>🏠</span> Menú Principal
+            </button>
+            <button type="button" class="pill-btn materia" onclick="mostrarAviso('Sistemas de Información • Catálogo de Cápsulas')">
+                <span>←</span> Volver a Cápsulas de la Materia
+            </button>
+        </nav>
+    </header>
+
+    <!-- Mensaje de estado no intrusivo -->
+    <div id="aviso-nav" class="hidden" style="max-width:1040px;margin:12px auto 0;padding:0 16px;">
+        <div id="aviso-texto" class="card" style="margin-bottom:0;background:#eef2ff;border-color:#c7d2fe;color:#312e81;font-size:13px;font-weight:600;"></div>
+    </div>
+
+    <main class="container">
+        <!-- Portada de la cápsula -->
+        <section class="hero">
+            <div>
+                <div class="tag-row">
+                    <span class="chip">ERP • CRM • SCM</span>
+                    <span class="chip">Sistemas de Información</span>
+                    <span class="chip">10 min • Intermedio</span>
+                </div>
+                <h1>Sistemas Empresariales Integrados: ERP, CRM y Cadena de Suministro</h1>
+                <p>
+                    Descubre cómo las organizaciones eliminan islas de información conectando finanzas, inventarios, logística y relación con clientes sobre una base de datos unificada.
+                </p>
+            </div>
+            <div style="text-align:center;">
+                <!-- Ilustración vectorial de integración de sistemas -->
+                <svg viewBox="0 0 280 150" style="width:100%;max-width:280px;height:auto;" role="img" aria-label="Arquitectura integrada de ERP, CRM y base de datos central">
+                    <rect x="10" y="12" width="260" height="126" rx="14" fill="rgba(15,23,42,0.55)" stroke="rgba(255,255,255,0.22)" />
+                    <!-- Nodo central de base de datos -->
+                    <ellipse cx="140" cy="62" rx="34" ry="11" fill="#818cf8" />
+                    <path d="M106 62 v26 a34 11 0 0 0 68 0 v-26" fill="#4f46e5" />
+                    <text x="140" y="114" text-anchor="middle" fill="#ffffff" font-size="10" font-weight="bold">BD CENTRALIZADA</text>
+                    <!-- Módulos conectados -->
+                    <rect x="24" y="28" width="64" height="24" rx="6" fill="#10b981" />
+                    <text x="56" y="44" text-anchor="middle" fill="#ffffff" font-size="10" font-weight="bold">ERP</text>
+                    <rect x="192" y="28" width="64" height="24" rx="6" fill="#f59e0b" />
+                    <text x="224" y="44" text-anchor="middle" fill="#0f172a" font-size="10" font-weight="bold">CRM</text>
+                    <rect x="24" y="84" width="64" height="24" rx="6" fill="#06b6d4" />
+                    <text x="56" y="100" text-anchor="middle" fill="#0f172a" font-size="10" font-weight="bold">SCM</text>
+                    <rect x="192" y="84" width="64" height="24" rx="6" fill="#ec4899" />
+                    <text x="224" y="100" text-anchor="middle" fill="#ffffff" font-size="10" font-weight="bold">BI / KPI</text>
+                    <!-- Líneas de enlace -->
+                    <line x1="88" y1="40" x2="108" y2="62" stroke="#cbd5e1" stroke-width="1.8" />
+                    <line x1="192" y1="40" x2="172" y2="62" stroke="#cbd5e1" stroke-width="1.8" />
+                    <line x1="88" y1="96" x2="108" y2="82" stroke="#cbd5e1" stroke-width="1.8" />
+                    <line x1="192" y1="96" x2="172" y2="82" stroke="#cbd5e1" stroke-width="1.8" />
+                </svg>
+            </div>
+        </section>
+
+        <!-- 1. Contexto y problema de fragmentación -->
+        <section class="card">
+            <h2>1. De los "Silos de Información" a la Empresa Conectada</h2>
+            <p>
+                Cuando cada departamento de una organización opera con archivos o aplicaciones desconectadas —por ejemplo, ventas en hojas de cálculo, almacén en un sistema local y contabilidad en otro—, surgen contradicciones, retrasos y duplicidad de registros. Los <strong>Sistemas de Información Empresariales</strong> unifican procesos clave para que una misma transacción actualice de forma coherente las áreas involucradas.
+            </p>
+            <div class="grid-2" style="margin-top:12px;">
+                <div class="pillar-box">
+                    <h3>Problema: Fragmentación (Silos)</h3>
+                    <p style="margin:0;font-size:13px;color:#475569;">
+                        Un pedido prometido a un cliente sin verificar existencias reales genera cancelaciones, reclamos y pérdida de confianza.
+                    </p>
+                </div>
+                <div class="pillar-box">
+                    <h3>Solución: Integración de Procesos</h3>
+                    <p style="margin:0;font-size:13px;color:#475569;">
+                        Al confirmar una orden, se valida stock, se reserva inventario, se genera factura y se registra el ingreso contable en un flujo continuo.
+                    </p>
+                </div>
+            </div>
+
+            <div class="table-wrap" style="margin-bottom:14px;padding:10px;background:#ffffff;">
+                <img
+                    src="../../../assets/visuales/bases-de-datos/erp-vs-crm.png"
+                    alt="Comparativa visual ERP vs CRM: procesos internos, finanzas e inventario frente a ventas y relación con clientes"
+                    style="width:100%;max-height:320px;object-fit:contain;display:block;border-radius:10px;"
+                />
+            </div>
+
+            <div class="table-wrap" role="region" aria-label="Comparativa de sistemas empresariales">
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Sistema</th>
+                            <th>Proceso Clave</th>
+                            <th>Datos Principales</th>
+                            <th>Valor Organizacional</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>ERP</strong></td>
+                            <td>Finanzas, compras, nómina e inventario interno</td>
+                            <td>Órdenes de compra, pólizas contables, existencias</td>
+                            <td>Trazabilidad financiera y control operativo centralizado</td>
+                        </tr>
+                        <tr>
+                            <td><strong>CRM</strong></td>
+                            <td>Prospección, ventas, campañas y atención al cliente</td>
+                            <td>Historial de contacto, cotizaciones, tickets de soporte</td>
+                            <td>Mayor retención de clientes y mejor seguimiento comercial</td>
+                        </tr>
+                        <tr>
+                            <td><strong>SCM</strong></td>
+                            <td>Abastecimiento, manufactura y logística de entrega</td>
+                            <td>Tiempos de tránsito, lotes, capacidad de proveedores</td>
+                            <td>Reducción de quiebres de stock y entregas puntuales</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="case-banner">
+                <strong>Flujo integrado (De cotización a cobro):</strong> Un ejecutivo registra una oportunidad aprobada en el <strong>CRM</strong>; el <strong>ERP</strong> verifica disponibilidad y emite la factura; el <strong>SCM</strong> coordina el despacho desde el almacén y actualiza el estado de entrega visible para el cliente.
+            </div>
+        </section>
+
+        <!-- 2. Explorador interactivo de sistemas empresariales -->
+        <section class="card">
+            <h2>2. Explorador Interactivo de Sistemas Empresariales</h2>
+            <p style="font-size:13px;color:#475569;margin-top:0;">
+                Selecciona cada sistema para revisar su enfoque operativo, su beneficio principal y un ejemplo de evento registrado:
+            </p>
+            <div class="mod-btns">
+                <button type="button" id="btn-erp" class="mod-btn active" onclick="seleccionarSistema('erp')">ERP (Planificación de Recursos)</button>
+                <button type="button" id="btn-crm" class="mod-btn" onclick="seleccionarSistema('crm')">CRM (Relación con Clientes)</button>
+                <button type="button" id="btn-scm" class="mod-btn" onclick="seleccionarSistema('scm')">SCM (Cadena de Suministro)</button>
+            </div>
+
+            <div class="sim-box">
+                <span id="sys-badge" class="sim-badge">PROCESOS INTERNOS • FINANZAS, RR. HH. Y PRODUCCIÓN</span>
+                <h3 id="sys-titulo" style="margin:0 0 6px;font-size:16px;color:#ffffff;">
+                    ERP (Enterprise Resource Planning)
+                </h3>
+                <p id="sys-desc" style="margin:0;font-size:13px;color:#e2e8f0;">
+                    Integra los procesos centrales de negocio (contabilidad, compras, inventarios, manufactura y nómina) sobre una base de datos compartida para ofrecer una visión única de la operación interna.
+                </p>
+                <pre id="sys-evento">EVENTO ERP: { orden_compra: "OC-409", proveedor: "Insumos Norte", estado: "APROBADA_Y_CONTABILIZADA" }</pre>
+            </div>
+        </section>
+
+        <!-- 2B. Ejercicio de arrastre y emparejamiento -->
+        <section class="card">
+            <h2>2.5 Ejercicio de Emparejamiento: Relaciona cada Caso con su Sistema</h2>
+            <p style="font-size:13px;color:#475569;margin-top:0;">
+                Arrastra cada tarjeta de escenario hacia el sistema correspondiente (o haz clic en una tarjeta y luego en el recuadro destino para relacionar):
+            </p>
+
+            <div class="match-layout">
+                <div>
+                    <div style="font-size:12px;font-weight:700;color:#475569;margin-bottom:6px;">Escenarios por clasificar</div>
+                    <div id="banco-emparejamiento" class="chip-bank"
+                         ondragover="permitirSoltarEmparejamiento(event)"
+                         ondrop="soltarTarjetaEmparejamiento(event, 'banco-emparejamiento')"
+                         onclick="devolverAlBancoSiClic(event)">
+                        <div id="chip-esc-1" class="match-chip" draggable="true" data-correcto="erp"
+                             ondragstart="iniciarArrastreEmparejamiento(event)"
+                             onclick="seleccionarTarjetaEmparejamiento(event, this)">
+                            Conciliar facturas de proveedores y registrar pólizas contables mensuales
+                        </div>
+                        <div id="chip-esc-2" class="match-chip" draggable="true" data-correcto="crm"
+                             ondragstart="iniciarArrastreEmparejamiento(event)"
+                             onclick="seleccionarTarjetaEmparejamiento(event, this)">
+                            Dar seguimiento a tickets de soporte y cotizaciones de clientes frecuentes
+                        </div>
+                        <div id="chip-esc-3" class="match-chip" draggable="true" data-correcto="scm"
+                             ondragstart="iniciarArrastreEmparejamiento(event)"
+                             onclick="seleccionarTarjetaEmparejamiento(event, this)">
+                            Programar rutas de reparto y monitorear tiempos de entrega de insumos
+                        </div>
+                    </div>
+                </div>
+
+                <div>
+                    <div class="drop-target" data-sistema="erp"
+                         ondragover="permitirSoltarEmparejamiento(event)"
+                         ondragleave="salirArrastreEmparejamiento(event)"
+                         ondrop="soltarTarjetaEmparejamiento(event, 'slot-erp')"
+                         onclick="asignarTarjetaASlot('slot-erp')">
+                        <span class="target-label">ERP — Operación interna, finanzas y recursos</span>
+                        <div id="slot-erp" class="drop-slot"></div>
+                    </div>
+
+                    <div class="drop-target" data-sistema="crm"
+                         ondragover="permitirSoltarEmparejamiento(event)"
+                         ondragleave="salirArrastreEmparejamiento(event)"
+                         ondrop="soltarTarjetaEmparejamiento(event, 'slot-crm')"
+                         onclick="asignarTarjetaASlot('slot-crm')">
+                        <span class="target-label">CRM — Relación comercial, ventas y servicio al cliente</span>
+                        <div id="slot-crm" class="drop-slot"></div>
+                    </div>
+
+                    <div class="drop-target" data-sistema="scm"
+                         ondragover="permitirSoltarEmparejamiento(event)"
+                         ondragleave="salirArrastreEmparejamiento(event)"
+                         ondrop="soltarTarjetaEmparejamiento(event, 'slot-scm')"
+                         onclick="asignarTarjetaASlot('slot-scm')">
+                        <span class="target-label">SCM — Abastecimiento, logística y cadena de suministro</span>
+                        <div id="slot-scm" class="drop-slot"></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="action-row">
+                <button type="button" class="btn-primary" onclick="verificarEmparejamiento()">Comprobar relaciones</button>
+                <button type="button" class="btn-secondary" onclick="reiniciarEmparejamiento()">Reiniciar actividad</button>
+            </div>
+            <div id="match-fb" class="feedback hidden"></div>
+        </section>
+
+        <!-- 3. Autoevaluación -->
+        <section class="card">
+            <h2>3. Autoevaluación Rápida</h2>
+            <p style="font-weight:700;font-size:14px;margin-bottom:8px;">
+                1. ¿Cuál es el beneficio principal de integrar un sistema ERP con las áreas de ventas, almacén y finanzas?
+            </p>
+            <button type="button" class="quiz-opt" onclick="responderQuiz(false, 'Un ERP no elimina la necesidad de reglas de negocio ni de capacitación del personal.')">
+                a. Sustituir por completo las decisiones humanas y los procesos de control.
+            </button>
+            <button type="button" class="quiz-opt" onclick="responderQuiz(true, 'Centralizar datos y conectar procesos evita duplicidades y mantiene sincronizados inventarios, ventas y contabilidad.')">
+                b. Compartir información confiable en tiempo real entre áreas y evitar silos de datos.
+            </button>
+            <button type="button" class="quiz-opt" onclick="responderQuiz(false, 'El seguimiento detallado de campañas y fidelización de clientes corresponde principalmente a un CRM.')">
+                c. Reemplazar el seguimiento comercial y de atención personalizada a clientes.
+            </button>
+            <div id="quiz-fb" class="feedback hidden"></div>
+        </section>
+
+        <!-- 4. Referencias APA 7.ª edición -->
+        <section class="refs">
+            <h3>Referencias Bibliográficas (APA 7.ª edición)</h3>
+            <ul>
+                <li>Laudon, K. C., &amp; Laudon, J. P. (2020). <em>Management information systems: Managing the digital firm</em> (16.ª ed.). Pearson.</li>
+                <li>O'Brien, J. A., &amp; Marakas, G. M. (2011). <em>Management information systems</em> (10.ª ed.). McGraw-Hill/Irwin.</li>
+                <li>Stair, R., &amp; Reynolds, G. (2020). <em>Principles of information systems</em> (14.ª ed.). Cengage Learning.</li>
+            </ul>
+        </section>
+    </main>
+
+    <script>
+        // Catálogo de sistemas empresariales para el explorador interactivo
+        const sistemasInfo = {
+            erp: {
+                badge: 'PROCESOS INTERNOS • FINANZAS, RR. HH. Y PRODUCCIÓN',
+                titulo: 'ERP (Enterprise Resource Planning)',
+                desc: 'Integra los procesos centrales de negocio (contabilidad, compras, inventarios, manufactura y nómina) sobre una base de datos compartida para ofrecer una visión única de la operación interna.',
+                evento: 'EVENTO ERP: { orden_compra: "OC-409", proveedor: "Insumos Norte", estado: "APROBADA_Y_CONTABILIZADA" }'
+            },
+            crm: {
+                badge: 'FRONT OFFICE • VENTAS, MARKETING Y SOPORTE',
+                titulo: 'CRM (Customer Relationship Management)',
+                desc: 'Centraliza el historial de prospectos, interacciones, cotizaciones y tickets de soporte para mejorar la retención, el servicio al cliente y la conversión comercial.',
+                evento: 'EVENTO CRM: { cliente_id: "CL-882", canal: "Soporte", ticket: "TK-104", prioridad: "ALTA" }'
+            },
+            scm: {
+                badge: 'FLUJO DE MATERIALES • PROVEEDORES A ENTREGA FINAL',
+                titulo: 'SCM (Supply Chain Management)',
+                desc: 'Coordina el flujo de materias primas, producción, transporte y distribución entre la organización, sus proveedores y los centros logísticos.',
+                evento: 'EVENTO SCM: { embarque: "SH-771", ruta: "CDMX -> MTY", stock_seguridad: "OK" }'
+            }
+        };
+
+        // Estado para el ejercicio de arrastre y selección por clic
+        let tarjetaArrastradaId = null;
+        let tarjetaSeleccionadaEl = null;
+
+        /**
+         * Guarda el ID de la tarjeta al iniciar el arrastre.
+         * @param {DragEvent} ev
+         */
+        function iniciarArrastreEmparejamiento(ev) {
+            try {
+                tarjetaArrastradaId = ev.currentTarget.id;
+                if (ev.dataTransfer) {
+                    ev.dataTransfer.setData('text/plain', ev.currentTarget.id);
+                }
+            } catch (err) {
+                console.error('Error al iniciar arrastre:', err);
+            }
+        }
+
+        /**
+         * Permite soltar elementos sobre zonas válidas y resalta el contenedor.
+         * @param {DragEvent} ev
+         */
+        function permitirSoltarEmparejamiento(ev) {
+            ev.preventDefault();
+            const targetBox = ev.currentTarget.closest('.drop-target') || ev.currentTarget;
+            if (targetBox && targetBox.classList && targetBox.classList.contains('drop-target')) {
+                targetBox.classList.add('drag-over');
+            }
+        }
+
+        /**
+         * Quita el resaltado visual al salir de una zona de destino.
+         * @param {DragEvent} ev
+         */
+        function salirArrastreEmparejamiento(ev) {
+            const targetBox = ev.currentTarget.closest('.drop-target') || ev.currentTarget;
+            if (targetBox && targetBox.classList) {
+                targetBox.classList.remove('drag-over');
+            }
+        }
+
+        /**
+         * Mueve la tarjeta arrastrada hacia el contenedor o columna destino.
+         * @param {DragEvent} ev
+         * @param {string} destinoId
+         */
+        function soltarTarjetaEmparejamiento(ev, destinoId) {
+            ev.preventDefault();
+            try {
+                const targetBox = ev.currentTarget.closest('.drop-target');
+                if (targetBox && targetBox.classList) {
+                    targetBox.classList.remove('drag-over');
+                }
+                const id = tarjetaArrastradaId || (ev.dataTransfer && ev.dataTransfer.getData('text/plain'));
+                const chip = id ? document.getElementById(id) : null;
+                const destino = document.getElementById(destinoId);
+                if (chip && destino) {
+                    destino.appendChild(chip);
+                    chip.classList.remove('selected');
+                }
+                tarjetaArrastradaId = null;
+                tarjetaSeleccionadaEl = null;
+            } catch (err) {
+                console.error('Error al soltar tarjeta:', err);
+            }
+        }
+
+        /**
+         * Selecciona o deselecciona una tarjeta mediante clic/toque para relacionar por columnas.
+         * @param {MouseEvent} ev
+         * @param {HTMLElement} chipEl
+         */
+        function seleccionarTarjetaEmparejamiento(ev, chipEl) {
+            ev.stopPropagation();
+            try {
+                if (tarjetaSeleccionadaEl === chipEl) {
+                    chipEl.classList.remove('selected');
+                    tarjetaSeleccionadaEl = null;
+                    return;
+                }
+                document.querySelectorAll('.match-chip').forEach((el) => el.classList.remove('selected'));
+                chipEl.classList.add('selected');
+                tarjetaSeleccionadaEl = chipEl;
+            } catch (err) {
+                console.error('Error al seleccionar tarjeta:', err);
+            }
+        }
+
+        /**
+         * Coloca la tarjeta seleccionada dentro de la columna/sistema elegido.
+         * @param {string} slotId
+         */
+        function asignarTarjetaASlot(slotId) {
+            try {
+                if (!tarjetaSeleccionadaEl) return;
+                const slot = document.getElementById(slotId);
+                if (slot) {
+                    slot.appendChild(tarjetaSeleccionadaEl);
+                    tarjetaSeleccionadaEl.classList.remove('selected');
+                    tarjetaSeleccionadaEl = null;
+                }
+            } catch (err) {
+                console.error('Error al asignar tarjeta a columna:', err);
+            }
+        }
+
+        /**
+         * Devuelve la tarjeta seleccionada al banco inicial si se hace clic en el fondo del banco.
+         * @param {MouseEvent} ev
+         */
+        function devolverAlBancoSiClic(ev) {
+            if (!tarjetaSeleccionadaEl || ev.target !== ev.currentTarget) return;
+            const banco = document.getElementById('banco-emparejamiento');
+            if (banco) {
+                banco.appendChild(tarjetaSeleccionadaEl);
+                tarjetaSeleccionadaEl.classList.remove('selected');
+                tarjetaSeleccionadaEl = null;
+            }
+        }
+
+        /**
+         * Evalúa las relaciones colocadas en ERP, CRM y SCM.
+         */
+        function verificarEmparejamiento() {
+            try {
+                const slots = [
+                    { id: 'slot-erp', clave: 'erp' },
+                    { id: 'slot-crm', clave: 'crm' },
+                    { id: 'slot-scm', clave: 'scm' }
+                ];
+                let aciertos = 0;
+                const total = 3;
+
+                slots.forEach((s) => {
+                    const contenedor = document.getElementById(s.id);
+                    if (!contenedor) return;
+                    contenedor.querySelectorAll('.match-chip').forEach((chip) => {
+                        if (chip.dataset.correcto === s.clave) {
+                            aciertos += 1;
+                        }
+                    });
+                });
+
+                const fb = document.getElementById('match-fb');
+                if (!fb) return;
+                fb.classList.remove('hidden', 'ok', 'err');
+                if (aciertos === total) {
+                    fb.classList.add('ok');
+                    fb.textContent = `¡Excelente! Relacionaste correctamente ${aciertos} de ${total} escenarios con su sistema empresarial.`;
+                } else {
+                    fb.classList.add('err');
+                    fb.textContent = `Llevas ${aciertos} de ${total} relaciones correctas. Revisa cada recuadro y vuelve a intentarlo.`;
+                }
+            } catch (err) {
+                console.error('Error al verificar emparejamiento:', err);
+            }
+        }
+
+        /**
+         * Regresa todas las tarjetas al banco inicial y oculta la retroalimentación.
+         */
+        function reiniciarEmparejamiento() {
+            try {
+                const banco = document.getElementById('banco-emparejamiento');
+                ['chip-esc-1', 'chip-esc-2', 'chip-esc-3'].forEach((id) => {
+                    const chip = document.getElementById(id);
+                    if (chip && banco) {
+                        chip.classList.remove('selected');
+                        banco.appendChild(chip);
+                    }
+                });
+                tarjetaSeleccionadaEl = null;
+                tarjetaArrastradaId = null;
+                const fb = document.getElementById('match-fb');
+                if (fb) fb.classList.add('hidden');
+            } catch (err) {
+                console.error('Error al reiniciar emparejamiento:', err);
+            }
+        }
+
+        /**
+         * Actualiza el panel del explorador y resalta el botón activo.
+         * @param {string} clave - 'erp' | 'crm' | 'scm'
+         */
+        function seleccionarSistema(clave) {
+            try {
+                const dato = sistemasInfo[clave] || sistemasInfo.erp;
+                const badge = document.getElementById('sys-badge');
+                const titulo = document.getElementById('sys-titulo');
+                const desc = document.getElementById('sys-desc');
+                const evento = document.getElementById('sys-evento');
+
+                if (badge) badge.textContent = dato.badge;
+                if (titulo) titulo.textContent = dato.titulo;
+                if (desc) desc.textContent = dato.desc;
+                if (evento) evento.textContent = dato.evento;
+
+                ['erp', 'crm', 'scm'].forEach((id) => {
+                    const btn = document.getElementById(`btn-${id}`);
+                    if (btn) {
+                        btn.classList.toggle('active', id === clave);
+                    }
+                });
+            } catch (err) {
+                console.error('Error al cambiar de sistema:', err);
+            }
+        }
+
+        /**
+         * Muestra retroalimentación de la pregunta de autoevaluación.
+         * @param {boolean} correcta
+         * @param {string} mensaje
+         */
+        function responderQuiz(correcta, mensaje) {
+            try {
+                const fb = document.getElementById('quiz-fb');
+                if (!fb) return;
+                fb.classList.remove('hidden', 'ok', 'err');
+                fb.classList.add(correcta ? 'ok' : 'err');
+                fb.textContent = (correcta ? '¡Correcto! ' : 'Inténtalo de nuevo: ') + mensaje;
+            } catch (err) {
+                console.error('Error al evaluar respuesta:', err);
+            }
+        }
+
+        /**
+         * Muestra un aviso en pantalla para simular navegación entre vistas.
+         * @param {string} destino
+         */
+        function mostrarAviso(destino) {
+            try {
+                const box = document.getElementById('aviso-nav');
+                const txt = document.getElementById('aviso-texto');
+                if (!box || !txt) return;
+                box.classList.remove('hidden');
+                txt.textContent = 'Destino seleccionado: ' + destino;
+            } catch (err) {
+                console.error('Error al mostrar aviso:', err);
+            }
+        }
+    </script>
+</body>
+</html>
