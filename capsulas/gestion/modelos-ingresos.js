@@ -86,6 +86,7 @@ export default {
         }
     ],
     "imagenPortada": "assets/images/portadas/portada-modelos-ingresos.png",
+    "mostrarPortadaCatalogo": true,
     "imagenAlt": "Teléfono junto a cinco modelos de ingresos: suscripción, freemium, publicidad, comisión y pago único",
 
     practicaUrl: "assets/visuales/gestion/modelos-ingresos.html",
