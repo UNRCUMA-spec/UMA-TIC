@@ -1,7 +1,8 @@
 export default {
-    orden: 21,
+  orden: 21,
 
     id: 3,
+   lista: "redisenada",
     titulo: "Derivadas por Definición e Interpretación Geométrica",
     area: "Matemáticas y ciencias básicas",
     duracion: "8 min",
