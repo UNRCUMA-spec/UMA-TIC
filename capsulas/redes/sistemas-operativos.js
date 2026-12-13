@@ -1,7 +1,7 @@
 export default {
   orden: 29,
   titulo: "Fundamentos de Sistemas Operativos",
-  area: "Infraestructura y Redes",
+  area: "Infraestructura, arquitectura, redes y ciberseguridad",
   duracion: "7 min",
   nivel: "Intermedio",
   formato: "Infografía + Juego Interactivo",
