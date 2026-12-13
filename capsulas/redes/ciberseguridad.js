@@ -1,7 +1,7 @@
 export default {
   orden: 27,
   titulo: "Fundamentos de Ciberseguridad",
-  area: "Infraestructura, arquitectura, redesy ciberseguridad",
+  area: "Infraestructura, arquitectura, redes y ciberseguridad",
   duracion: "7 min",
   nivel: "Intermedio",
   formato: "Infografía + Juego Interactivo",
