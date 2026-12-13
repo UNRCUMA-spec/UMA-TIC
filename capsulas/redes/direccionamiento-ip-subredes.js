@@ -1,7 +1,7 @@
 export default {
   orden: 22,
   titulo: "Fundamentos de Direccionamiento IP y Subredes",
-  area: "Infraestructura y Redes",
+  area: "Infraestructura, arquitectura, redes y ciberseguridad",
   duracion: "7 min",
   nivel: "Intermedio",
   formato: "Infografía + Juego Interactivo",
