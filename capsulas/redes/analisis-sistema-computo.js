@@ -1,7 +1,7 @@
 export default {
   orden: 26,
   titulo: "Análisis de un Sistema de Cómputo",
-  area: "Infraestructura y Redes",
+  area: "Infraestructura, arquitectura, Redes y ciberseguridad",
   duracion: "7 min",
   nivel: "Intermedio",
   formato: "Infografía + Juego Interactivo",
