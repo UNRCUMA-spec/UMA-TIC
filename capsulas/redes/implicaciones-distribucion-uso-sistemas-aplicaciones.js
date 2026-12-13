@@ -1,7 +1,7 @@
 export default {
   orden: 28,
   titulo: "Implicaciones en la Distribución y Uso de los Sistemas y Aplicaciones",
-  area: "Infraestructura y Redes",
+  area: "Infraestructura, arquitectura, redes y ciberseguridad",
   duracion: "7 min",
   nivel: "Intermedio",
   formato: "Infografía + Juego Interactivo",
