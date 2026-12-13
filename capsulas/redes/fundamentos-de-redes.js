@@ -1,7 +1,7 @@
 export default {
   orden: 30,
   titulo: "Fundamentos de Redes",
-  area: "Infraestructura y Redes",
+  area: "Infraestructura, arquitectura, redes y ciberseguridad",
   duracion: "7 min",
   nivel: "Intermedio",
   formato: "Infografía + Juego Interactivo",
