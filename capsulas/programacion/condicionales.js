@@ -86,6 +86,7 @@ export default {
         }
     ],
     "imagenPortada": "assets/images/portadas/portada-condicionales.png",
+    "mostrarPortadaCatalogo": true,
     "imagenAlt": "Diagrama de una decisión: si se cumple la condición se ejecuta if; si no, else",
 
     practicaUrl: "assets/visuales/programacion/condicionales.html",

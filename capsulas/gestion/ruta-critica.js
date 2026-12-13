@@ -87,6 +87,7 @@ export default {
         }
     ],
     "imagenPortada": "assets/images/portadas/portada-ruta-critica.png",
+    "mostrarPortadaCatalogo": true,
     "imagenAlt": "Diagrama de red de cuatro actividades con la ruta crítica resaltada en dorado",
 
     practicaUrl: "assets/visuales/gestion/ruta-critica.html",

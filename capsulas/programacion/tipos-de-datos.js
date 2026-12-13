@@ -87,6 +87,7 @@ export default {
         }
     ],
     "imagenPortada": "assets/images/portadas/portada-tipos-de-datos.png",
+    "mostrarPortadaCatalogo": true,
     "imagenAlt": "Cuatro cajas con ejemplos de texto, entero, decimal y booleano",
 
     practicaUrl: "assets/visuales/programacion/tipos-de-datos.html",
