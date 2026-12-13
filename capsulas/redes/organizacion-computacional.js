@@ -1,7 +1,7 @@
 export default {
   orden: 25,
   titulo: "Fundamentos de Organización Computacional",
-  area: "Infraestructura y Redes",
+  area: "Infraestructura, arquitectura, redes y ciberseguridad",
   duracion: "7 min",
   nivel: "Intermedio",
   formato: "Infografía + Juego Interactivo",
