@@ -1,7 +1,7 @@
 export default {
   orden: 23,
   titulo: "Introducción a las TIC",
-  area: "Infraestructura y Redes",
+  area: "Infraestructura, arquitectura, redes y ciberseguridad",
   duracion: "6 min",
   nivel: "Básico",
   formato: "Infografía + Juego Interactivo",
