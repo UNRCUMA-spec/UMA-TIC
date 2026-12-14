@@ -1,7 +1,6 @@
 export default {
     orden: 12,
 
-        id: 112,
         titulo: "Brechas de desigualdad y lenguaje incluyente",
         area: "Humanidades, ciencias sociales y formación ética",
         materia: "Perspectiva de género",

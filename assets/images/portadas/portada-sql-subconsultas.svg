@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="540" viewBox="0 0 960 540" role="img" aria-labelledby="titulo descripcion">
+<title id="titulo">Subconsultas SQL Una consulta dentro de otra</title>
+<desc id="descripcion">La consulta interna calcula el promedio y la consulta externa selecciona las calificaciones que lo superan.</desc>
+<g font-family="Arial, Helvetica, sans-serif">
+<rect x="0" y="0" width="960" height="540" rx="0" fill="#4c1d95" stroke="none" stroke-width="2"/>
+<text x="36" y="42" fill="#fde68a" font-size="19" font-weight="700" text-anchor="start">BASES DE DATOS</text>
+<text x="924" y="42" fill="#ffffff" font-size="19" font-weight="700" text-anchor="end">UMA-TIC</text>
+<rect x="32" y="68" width="896" height="352" rx="14" fill="#f5f3ff" stroke="none" stroke-width="2"/>
+<rect x="91" y="106" width="778" height="288" rx="14" fill="#0f172a" stroke="none" stroke-width="2"/><rect x="114" y="122" width="236" height="38" rx="19" fill="#dbeafe" stroke="none" stroke-width="2"/><text x="232" y="148" fill="#1e3a8a" font-size="19" font-weight="700" text-anchor="middle">Consulta principal</text><text x="119" y="202" fill="#7dd3fc" font-size="25" font-weight="600" text-anchor="start" font-family="Consolas, monospace">SELECT * FROM Inscripciones</text><text x="119" y="244" fill="#c4b5fd" font-size="25" font-weight="600" text-anchor="start" font-family="Consolas, monospace">WHERE calificacion &gt; (</text><rect x="174" y="263" width="656" height="67" rx="10" fill="#312e81" stroke="#818cf8" stroke-width="2"/><text x="196" y="291" fill="#fde68a" font-size="24" font-weight="600" text-anchor="start" font-family="Consolas, monospace">SELECT AVG(calificacion)</text><text x="196" y="319" fill="#e0e7ff" font-size="22" font-weight="500" text-anchor="start" font-family="Consolas, monospace">FROM Inscripciones</text><text x="119" y="363" fill="#c4b5fd" font-size="25" font-weight="600" text-anchor="start" font-family="Consolas, monospace">);</text><text x="807" y="362" fill="#c7d2fe" font-size="20" font-weight="600" text-anchor="end">Interna → promedio</text>
+<text x="36" y="468" fill="#ffffff" font-size="29" font-weight="700" text-anchor="start">Subconsultas SQL</text><text x="36" y="504" fill="#ffffff" font-size="29" font-weight="700" text-anchor="start">Una consulta dentro de otra</text>
+<rect x="36" y="520" width="84" height="4" rx="2" fill="#fbbf24" stroke="none" stroke-width="2"/>
+</g>
+</svg>

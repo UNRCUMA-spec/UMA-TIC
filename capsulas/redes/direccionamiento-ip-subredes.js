@@ -1,7 +1,6 @@
 export default {
     orden: 22,
 
-    id: 4,
     titulo: "Fundamentos de Direccionamiento IP y Subredes",
     area: "Infraestructura, arquitectura, redes y ciberseguridad",
     duracion: "6 min",

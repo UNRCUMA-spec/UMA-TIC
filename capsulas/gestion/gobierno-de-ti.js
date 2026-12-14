@@ -1,6 +1,5 @@
 export default {
 
-    "id": 27,
     "titulo": "Gobierno de TI: quién decide sobre la tecnología",
     "area": "Gestión, innovación y administración tecnológica",
     "duracion": "6 min",
@@ -88,6 +87,7 @@ export default {
         }
     ],
     "imagenPortada": "assets/images/portadas/portada-gobierno-de-ti.png",
+    "mostrarPortadaCatalogo": true,
     "imagenAlt": "Esquema con el gobierno de TI y la gestión de TI conectados con los objetivos del negocio",
 
     practicaUrl: "assets/visuales/gestion/gobierno-de-ti.html",

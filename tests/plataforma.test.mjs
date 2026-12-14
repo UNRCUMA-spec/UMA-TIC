@@ -3,6 +3,9 @@ import assert from 'node:assert/strict';
 import { listaCapsulas, obtenerCapsula, obtenerFormatos } from '../src/services/catalogo.js';
 import { verDetalleCapsula } from '../src/components/detalle-capsula.js';
 import { renderCatalogo } from '../src/components/catalogo.js';
+import { generarIdCapsula, listarArchivos, RAIZ } from '../scripts/generar-catalogo.mjs';
+import path from 'node:path';
+import { pathToFileURL } from 'node:url';
 
 // Este adaptador comprueba integración y generación de HTML, sin sustituir
 // la revisión visual en un navegador real.
@@ -33,7 +36,8 @@ test('todas las cápsulas del catálogo se abren con su módulo y vista', () => 
     try {
         assert.ok(listaCapsulas.length > 0);
         for (const capsula of listaCapsulas) {
-            assert.equal(obtenerCapsula(String(capsula.id)), capsula);
+            assert.equal(typeof capsula.id, 'string');
+            assert.equal(obtenerCapsula(capsula.id), capsula);
             verDetalleCapsula(capsula.id);
             if (capsula.urlAbrir) {
                 assert.equal(window.location.href, capsula.urlAbrir);
@@ -57,7 +61,7 @@ test('el catálogo muestra cada ID único y deriva todos los formatos', () => {
     try {
         renderCatalogo(listaCapsulas, 'Todas');
         const html = elementos.get('gridCapsulas').innerHTML;
-        const ids = [...html.matchAll(/data-capsula="(\d+)"/g)].map(coincidencia => Number(coincidencia[1]));
+        const ids = [...html.matchAll(/data-capsula="([^"]+)"/g)].map(coincidencia => coincidencia[1]);
         assert.deepEqual(ids, listaCapsulas.map(capsula => capsula.id));
         assert.equal(new Set(ids).size, listaCapsulas.length);
         assert.deepEqual(new Set(obtenerFormatos()), new Set(listaCapsulas.map(capsula => capsula.formato)));
@@ -67,4 +71,22 @@ test('el catálogo muestra cada ID único y deriva todos los formatos', () => {
         delete globalThis.document;
         delete globalThis.window;
     }
+});
+
+test('todas las cápsulas obtienen su ID de la ruta sin declararlo manualmente', async () => {
+    const archivos = (await listarArchivos(path.join(RAIZ, 'capsulas'))).filter(archivo => archivo.endsWith('.js'));
+    assert.ok(archivos.length > 0);
+    assert.equal(listaCapsulas.length, archivos.length);
+    const ids = [];
+    for (const archivo of archivos) {
+        const original = (await import(pathToFileURL(archivo).href)).default;
+        const ruta = path.relative(RAIZ, archivo).split(path.sep).join('/');
+        assert.equal(Object.hasOwn(original, 'id'), false, `${ruta} no debe declarar id`);
+        const id = generarIdCapsula(ruta);
+        ids.push(id);
+        assert.equal(obtenerCapsula(id)?.titulo, original.titulo, ruta);
+    }
+    assert.deepEqual(new Set(listaCapsulas.map(capsula => capsula.id)), new Set(ids));
+    assert.equal(obtenerCapsula(1), undefined);
+    assert.equal(obtenerCapsula('programacion/no-existe'), undefined);
 });

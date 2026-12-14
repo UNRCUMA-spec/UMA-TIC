@@ -1,6 +1,5 @@
 export default {
 
-    "id": 25,
     "titulo": "Regla de tres en la vida digital",
     "area": "Matemáticas y ciencias básicas",
     "duracion": "8 min",
@@ -86,6 +85,7 @@ export default {
         }
     ],
     "imagenPortada": "assets/images/portadas/portada-regla-de-tres.png",
+    "mostrarPortadaCatalogo": true,
     "imagenAlt": "Esquema de una proporción: 5 fotos son 20 MB, 12 fotos son x",
 
     practicaUrl: "assets/visuales/matematicas/regla-de-tres.html",

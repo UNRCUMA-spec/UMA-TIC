@@ -1,6 +1,5 @@
 export default {
 
-    "id": 26,
     "titulo": "Ruta crítica: qué actividades fijan la fecha final",
     "area": "Gestión, innovación y administración tecnológica",
     "duracion": "6 min",
@@ -88,6 +87,7 @@ export default {
         }
     ],
     "imagenPortada": "assets/images/portadas/portada-ruta-critica.png",
+    "mostrarPortadaCatalogo": true,
     "imagenAlt": "Diagrama de red de cuatro actividades con la ruta crítica resaltada en dorado",
 
     practicaUrl: "assets/visuales/gestion/ruta-critica.html",

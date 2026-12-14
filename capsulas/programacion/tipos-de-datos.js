@@ -1,7 +1,6 @@
 export default {
 
     "orden": 18,
-    "id": 19,
     "titulo": "Variables y tipos de datos",
     "area": "Programación y desarrollo de software",
     "duracion": "7 min",
@@ -88,6 +87,7 @@ export default {
         }
     ],
     "imagenPortada": "assets/images/portadas/portada-tipos-de-datos.png",
+    "mostrarPortadaCatalogo": true,
     "imagenAlt": "Cuatro cajas con ejemplos de texto, entero, decimal y booleano",
 
     practicaUrl: "assets/visuales/programacion/tipos-de-datos.html",

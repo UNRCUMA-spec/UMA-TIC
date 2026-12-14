@@ -1,6 +1,5 @@
 export default {
 
-    "id": 28,
     "titulo": "Innovación disruptiva vs. incremental",
     "area": "Gestión, innovación y administración tecnológica",
     "duracion": "6 min",
@@ -88,6 +87,7 @@ export default {
         }
     ],
     "imagenPortada": "assets/images/portadas/portada-innovacion-disruptiva.png",
+    "mostrarPortadaCatalogo": true,
     "imagenAlt": "Gráfica con una línea de innovación sostenida y una disruptiva que sube hasta alcanzar el mercado principal",
 
     practicaUrl: "assets/visuales/gestion/innovacion-disruptiva.html",

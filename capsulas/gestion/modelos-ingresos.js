@@ -1,6 +1,5 @@
 export default {
 
-    "id": 22,
     "titulo": "¿Cómo gana dinero una app? Modelos de ingresos digitales",
     "area": "Gestión, innovación y administración tecnológica",
     "duracion": "9 min",
@@ -87,6 +86,7 @@ export default {
         }
     ],
     "imagenPortada": "assets/images/portadas/portada-modelos-ingresos.png",
+    "mostrarPortadaCatalogo": true,
     "imagenAlt": "Teléfono junto a cinco modelos de ingresos: suscripción, freemium, publicidad, comisión y pago único",
 
     practicaUrl: "assets/visuales/gestion/modelos-ingresos.html",

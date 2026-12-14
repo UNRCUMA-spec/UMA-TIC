@@ -1,7 +1,6 @@
 export default {
 
     "orden": 17,
-    "id": 18,
     "titulo": "Condicionales (if / else)",
     "area": "Programación y desarrollo de software",
     "duracion": "8 min",
@@ -87,6 +86,7 @@ export default {
         }
     ],
     "imagenPortada": "assets/images/portadas/portada-condicionales.png",
+    "mostrarPortadaCatalogo": true,
     "imagenAlt": "Diagrama de una decisión: si se cumple la condición se ejecuta if; si no, else",
 
     practicaUrl: "assets/visuales/programacion/condicionales.html",

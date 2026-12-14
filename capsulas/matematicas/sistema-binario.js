@@ -1,6 +1,5 @@
 export default {
 
-    "id": 24,
     "titulo": "Sistema binario",
     "area": "Matemáticas y ciencias básicas",
     "duracion": "8 min",
@@ -87,6 +86,7 @@ export default {
         }
     ],
     "imagenPortada": "assets/images/portadas/portada-sistema-binario.png",
+    "mostrarPortadaCatalogo": true,
     "imagenAlt": "Ocho bits con el valor de cada posición como potencia de 2",
 
     practicaUrl: "assets/visuales/matematicas/sistema-binario.html",

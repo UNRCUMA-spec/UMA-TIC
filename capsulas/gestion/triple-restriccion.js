@@ -1,6 +1,5 @@
 export default {
 
-    "id": 21,
     "titulo": "La triple restricción: alcance, tiempo y costo",
     "area": "Gestión, innovación y administración tecnológica",
     "duracion": "7 min",
@@ -91,6 +90,7 @@ export default {
         }
     ],
     "imagenPortada": "assets/images/portadas/portada-triple-restriccion.png",
+    "mostrarPortadaCatalogo": true,
     "imagenAlt": "Triángulo con los tres límites de un proyecto: alcance, tiempo y costo",
 
     practicaUrl: "assets/visuales/gestion/triple-restriccion.html",

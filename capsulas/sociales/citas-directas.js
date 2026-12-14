@@ -1,7 +1,6 @@
 export default {
     orden: 2,
 
-        id: 102,
         titulo: "Citas directas en APA 7",
         area: "Humanidades, ciencias sociales y formación ética",
         materia: "APA 7",

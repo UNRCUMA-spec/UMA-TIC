@@ -1,6 +1,5 @@
 export default {
 
-    "id": 23,
     "titulo": "Matriz de Eisenhower: priorizar lo urgente y lo importante",
     "area": "Gestión, innovación y administración tecnológica",
     "duracion": "9 min",
@@ -86,6 +85,7 @@ export default {
         }
     ],
     "imagenPortada": "assets/images/portadas/portada-matriz-eisenhower.png",
+    "mostrarPortadaCatalogo": true,
     "imagenAlt": "Matriz de dos por dos con los cuadrantes hacer, programar, delegar y eliminar",
 
     practicaUrl: "assets/visuales/gestion/matriz-eisenhower.html",

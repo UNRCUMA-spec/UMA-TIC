@@ -7,16 +7,18 @@ El contenido académico se incorpora en archivos independientes dentro de `capsu
 Usa Node.js 22 o posterior. No necesitas ejecutar `npm install`, porque los scripts y las pruebas utilizan las herramientas incluidas en Node.js.
 
 ```sh
+git switch main
+git switch -c feat/capsula-bucles-for
 npm run dev
 ```
 
-Trabaja en una rama propia y abre la plataforma en la dirección HTTP que muestre el servidor. El comando genera el catálogo antes de iniciar.
+Estos comandos crean una rama para tu contribución. Abre la plataforma en la dirección HTTP que muestre el servidor; `npm run dev` genera el catálogo antes de iniciar.
 
 En Windows PowerShell, si se bloquea `npm.ps1` por la política de ejecución, sustituye `npm` por `npm.cmd`: por ejemplo, `npm.cmd run dev` y `npm.cmd test`.
 
 ## Crear una cápsula
 
-Escoge la carpeta del área y utiliza un nombre breve, sin espacios, acentos ni mayúsculas: por ejemplo, `capsulas/programacion/bucles-for.js`. Cada archivo `.js` de contenido debe exportar por defecto una sola cápsula; guarda sus páginas HTML, imágenes u otros recursos en archivos separados.
+Escoge la carpeta del área y utiliza un nombre breve con letras minúsculas, números y guiones, sin espacios ni acentos: por ejemplo, `capsulas/programacion/bucles-for.js`. Usa la misma convención si necesitas subcarpetas. Cada archivo `.js` de contenido debe exportar por defecto una sola cápsula; guarda sus páginas HTML, imágenes u otros recursos en archivos separados. Copia y adapta el ejemplo sin agregar un campo `id`: el generador lo asigna automáticamente desde la ruta.
 
 Los valores de `area` deben coincidir exactamente con los siguientes:
 
@@ -32,7 +34,6 @@ Los valores de `area` deben coincidir exactamente con los siguientes:
 
 ```js
 export default {
-    id: 9001,
     titulo: 'Recorrer una lista con un bucle',
     area: 'Programación y desarrollo de software',
     duracion: '5 min',
@@ -56,9 +57,13 @@ export default {
 };
 ```
 
-El ID del ejemplo es ilustrativo: comprueba que esté libre antes de usarlo. El campo opcional `orden` permite conservar una posición en el catálogo; si se omite, la cápsula se agrega después de las que tienen orden, con un resultado estable según su ruta. No renumeres las cápsulas existentes para incorporar contenido.
+El ejemplo guardado en `capsulas/programacion/bucles-for.js` recibe el ID `programacion/bucles-for`. El módulo existente `capsulas/sociales/citas-directas.js` recibe `sociales/citas-directas`. Se incluyen también las subcarpetas: si guardas un nuevo módulo en `capsulas/sociales/apa-7/citas-directas.js`, recibe `sociales/apa-7/citas-directas`. Dos archivos con el mismo nombre en áreas distintas tienen IDs diferentes. La misma ruta mantiene el ID entre generaciones y al cambiar el título; renombrar o mover el archivo cambia su ID.
+
+El campo opcional `orden` permite conservar una posición en el catálogo; si se omite, la cápsula se agrega después de las que tienen orden, con un resultado estable según su ruta. Es independiente del ID y no necesita cambiarse para incorporar contenido.
 
 El campo opcional `vista: 'redisenada'` selecciona el diseño de detalle con ruta de aprendizaje. Revisa una cápsula existente del mismo tipo antes de agregar campos avanzados como `quiz`, `referencias` o `retoPractico`.
+
+Para mostrar una portada en la tarjeta del catálogo, agrega `mostrarPortadaCatalogo: true`, `imagenPortada` con la ruta de la imagen e `imagenAlt` con una descripción breve de su contenido. La portada se activa por cápsula para conservar la presentación de las demás. Se recomienda una imagen horizontal de proporción 16:9; las rutas locales se comprueban durante la validación.
 
 Para un cuestionario de varias preguntas, usa `quiz` con objetos que incluyan `pregunta`, `opciones` y `respuestaCorrecta`; cada pregunta puede incluir sus propios mensajes de retroalimentación. Una cápsula social que abre una página independiente usa `urlAbrir` y `materia`; consulta los módulos de `capsulas/sociales/` como referencia.
 
