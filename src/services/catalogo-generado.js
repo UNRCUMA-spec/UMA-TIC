@@ -34,14 +34,17 @@ import capsula30 from "../../capsulas/bases-de-datos/sql-agrupaciones.js";
 import capsula31 from "../../capsulas/bases-de-datos/sql-subconsultas.js";
 import capsula32 from "../../capsulas/gestion/administracion-de-proyectos.js";
 import capsula33 from "../../capsulas/investigacion/protocolo-practica-profesional.js";
-import capsula34 from "../../capsulas/gestion/gobierno-de-ti.js";
-import capsula35 from "../../capsulas/gestion/innovacion-disruptiva.js";
-import capsula36 from "../../capsulas/gestion/matriz-eisenhower.js";
-import capsula37 from "../../capsulas/gestion/modelos-ingresos.js";
-import capsula38 from "../../capsulas/gestion/ruta-critica.js";
-import capsula39 from "../../capsulas/gestion/triple-restriccion.js";
-import capsula40 from "../../capsulas/matematicas/regla-de-tres.js";
-import capsula41 from "../../capsulas/matematicas/sistema-binario.js";
+import capsula34 from "../../capsulas/bases-de-datos/propiedades-acid.js";
+import capsula35 from "../../capsulas/bases-de-datos/inteligencia-artificial-machine-learning.js";
+import capsula36 from "../../capsulas/bases-de-datos/sistemas-erp-crm.js";
+import capsula37 from "../../capsulas/gestion/gobierno-de-ti.js";
+import capsula38 from "../../capsulas/gestion/innovacion-disruptiva.js";
+import capsula39 from "../../capsulas/gestion/matriz-eisenhower.js";
+import capsula40 from "../../capsulas/gestion/modelos-ingresos.js";
+import capsula41 from "../../capsulas/gestion/ruta-critica.js";
+import capsula42 from "../../capsulas/gestion/triple-restriccion.js";
+import capsula43 from "../../capsulas/matematicas/regla-de-tres.js";
+import capsula44 from "../../capsulas/matematicas/sistema-binario.js";
 
 export const listaCapsulas = [
     { ...capsula0, id: "bases-de-datos/fundamentos-ia" },
@@ -78,12 +81,15 @@ export const listaCapsulas = [
     { ...capsula31, id: "bases-de-datos/sql-subconsultas" },
     { ...capsula32, id: "gestion/administracion-de-proyectos" },
     { ...capsula33, id: "investigacion/protocolo-practica-profesional" },
-    { ...capsula34, id: "gestion/gobierno-de-ti" },
-    { ...capsula35, id: "gestion/innovacion-disruptiva" },
-    { ...capsula36, id: "gestion/matriz-eisenhower" },
-    { ...capsula37, id: "gestion/modelos-ingresos" },
-    { ...capsula38, id: "gestion/ruta-critica" },
-    { ...capsula39, id: "gestion/triple-restriccion" },
-    { ...capsula40, id: "matematicas/regla-de-tres" },
-    { ...capsula41, id: "matematicas/sistema-binario" },
+    { ...capsula34, id: "bases-de-datos/propiedades-acid" },
+    { ...capsula35, id: "bases-de-datos/inteligencia-artificial-machine-learning" },
+    { ...capsula36, id: "bases-de-datos/sistemas-erp-crm" },
+    { ...capsula37, id: "gestion/gobierno-de-ti" },
+    { ...capsula38, id: "gestion/innovacion-disruptiva" },
+    { ...capsula39, id: "gestion/matriz-eisenhower" },
+    { ...capsula40, id: "gestion/modelos-ingresos" },
+    { ...capsula41, id: "gestion/ruta-critica" },
+    { ...capsula42, id: "gestion/triple-restriccion" },
+    { ...capsula43, id: "matematicas/regla-de-tres" },
+    { ...capsula44, id: "matematicas/sistema-binario" },
 ];
