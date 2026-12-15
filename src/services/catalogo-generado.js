@@ -24,29 +24,42 @@ import capsula20 from "../../capsulas/programacion/ramas-y-conflictos.js";
 import capsula21 from "../../capsulas/matematicas/derivadas-por-definicion.js";
 import capsula22 from "../../capsulas/redes/direccionamiento-ip-subredes.js";
 import capsula23 from "../../capsulas/bases-de-datos/formas-normales.js";
-import capsula24 from "../../capsulas/bases-de-datos/modelo-relacional.js";
-import capsula25 from "../../capsulas/bases-de-datos/normalizacion.js";
-import capsula26 from "../../capsulas/bases-de-datos/lenguaje-sql.js";
-import capsula27 from "../../capsulas/bases-de-datos/sql-nosql.js";
-import capsula28 from "../../capsulas/bases-de-datos/sql-crud.js";
-import capsula29 from "../../capsulas/bases-de-datos/sql-joins.js";
-import capsula30 from "../../capsulas/bases-de-datos/sql-agrupaciones.js";
-import capsula31 from "../../capsulas/bases-de-datos/sql-subconsultas.js";
-import capsula32 from "../../capsulas/gestion/administracion-de-proyectos.js";
-import capsula33 from "../../capsulas/investigacion/protocolo-practica-profesional.js";
-import capsula34 from "../../capsulas/bases-de-datos/propiedades-acid.js";
-import capsula35 from "../../capsulas/bases-de-datos/inteligencia-artificial-machine-learning.js";
-import capsula35 from "../../capsulas/bases-de-datos/inteligencia-de-negocios.js";
-import capsula35 from "../../capsulas/bases-de-datos/indices-optimizacion.js";
-import capsula36 from "../../capsulas/bases-de-datos/sistemas-erp-crm.js";
-import capsula37 from "../../capsulas/gestion/gobierno-de-ti.js";
-import capsula38 from "../../capsulas/gestion/innovacion-disruptiva.js";
-import capsula39 from "../../capsulas/gestion/matriz-eisenhower.js";
-import capsula40 from "../../capsulas/gestion/modelos-ingresos.js";
-import capsula41 from "../../capsulas/gestion/ruta-critica.js";
-import capsula42 from "../../capsulas/gestion/triple-restriccion.js";
-import capsula43 from "../../capsulas/matematicas/regla-de-tres.js";
-import capsula44 from "../../capsulas/matematicas/sistema-binario.js";
+import capsula24 from "../../capsulas/redes/introduccion-a-las-tic.js";
+import capsula25 from "../../capsulas/redes/virtualizacion-y-contenedores.js";
+import capsula26 from "../../capsulas/bases-de-datos/modelo-relacional.js";
+import capsula27 from "../../capsulas/redes/sistemas-logicos.js";
+import capsula28 from "../../capsulas/bases-de-datos/normalizacion.js";
+import capsula29 from "../../capsulas/redes/organizacion-computacional.js";
+import capsula30 from "../../capsulas/bases-de-datos/lenguaje-sql.js";
+import capsula31 from "../../capsulas/redes/analisis-sistema-computo.js";
+import capsula32 from "../../capsulas/bases-de-datos/sql-nosql.js";
+import capsula33 from "../../capsulas/redes/ciberseguridad.js";
+import capsula34 from "../../capsulas/bases-de-datos/sql-crud.js";
+import capsula35 from "../../capsulas/redes/implicaciones-distribucion-uso-sistemas-aplicaciones.js";
+import capsula36 from "../../capsulas/bases-de-datos/sql-joins.js";
+import capsula37 from "../../capsulas/redes/sistemas-operativos.js";
+import capsula38 from "../../capsulas/bases-de-datos/sql-agrupaciones.js";
+import capsula39 from "../../capsulas/redes/fundamentos-de-redes.js";
+import capsula40 from "../../capsulas/bases-de-datos/sql-subconsultas.js";
+import capsula41 from "../../capsulas/gestion/administracion-de-proyectos.js";
+import capsula42 from "../../capsulas/investigacion/protocolo-practica-profesional.js";
+import capsula43 from "../../capsulas/bases-de-datos/propiedades-acid.js";
+import capsula44 from "../../capsulas/bases-de-datos/indices-optimizacion.js";
+import capsula45 from "../../capsulas/bases-de-datos/inteligencia-de-negocios.js";
+import capsula46 from "../../capsulas/bases-de-datos/inteligencia-artificial-machine-learning.js";
+import capsula47 from "../../capsulas/bases-de-datos/sistemas-erp-crm.js";
+import capsula48 from "../../capsulas/gestion/delegar-con-eficacia.js";
+import capsula49 from "../../capsulas/gestion/efectos-de-red.js";
+import capsula50 from "../../capsulas/gestion/gobierno-de-ti.js";
+import capsula51 from "../../capsulas/gestion/innovacion-disruptiva.js";
+import capsula52 from "../../capsulas/gestion/matriz-de-riesgos.js";
+import capsula53 from "../../capsulas/gestion/matriz-eisenhower.js";
+import capsula54 from "../../capsulas/gestion/modelos-ingresos.js";
+import capsula55 from "../../capsulas/gestion/ruta-critica.js";
+import capsula56 from "../../capsulas/gestion/scrum-vs-cascada.js";
+import capsula57 from "../../capsulas/gestion/triple-restriccion.js";
+import capsula58 from "../../capsulas/matematicas/regla-de-tres.js";
+import capsula59 from "../../capsulas/matematicas/sistema-binario.js";
 
 export const listaCapsulas = [
     { ...capsula0, id: "bases-de-datos/fundamentos-ia" },
@@ -73,27 +86,40 @@ export const listaCapsulas = [
     { ...capsula21, id: "matematicas/derivadas-por-definicion" },
     { ...capsula22, id: "redes/direccionamiento-ip-subredes" },
     { ...capsula23, id: "bases-de-datos/formas-normales" },
-    { ...capsula24, id: "bases-de-datos/modelo-relacional" },
-    { ...capsula25, id: "bases-de-datos/normalizacion" },
-    { ...capsula26, id: "bases-de-datos/lenguaje-sql" },
-    { ...capsula27, id: "bases-de-datos/sql-nosql" },
-    { ...capsula28, id: "bases-de-datos/sql-crud" },
-    { ...capsula29, id: "bases-de-datos/sql-joins" },
-    { ...capsula30, id: "bases-de-datos/sql-agrupaciones" },
-    { ...capsula31, id: "bases-de-datos/sql-subconsultas" },
-    { ...capsula32, id: "gestion/administracion-de-proyectos" },
-    { ...capsula33, id: "investigacion/protocolo-practica-profesional" },
-    { ...capsula34, id: "bases-de-datos/propiedades-acid" },
-    { ...capsula35, id: "bases-de-datos/inteligencia-artificial-machine-learning" },
-    { ...capsula35, id: "bases-de-datos/inteligencia-de-negocios" },
-    { ...capsula35, id: "bases-de-datos/indices-optimizacion" },
-    { ...capsula36, id: "bases-de-datos/sistemas-erp-crm" },
-    { ...capsula37, id: "gestion/gobierno-de-ti" },
-    { ...capsula38, id: "gestion/innovacion-disruptiva" },
-    { ...capsula39, id: "gestion/matriz-eisenhower" },
-    { ...capsula40, id: "gestion/modelos-ingresos" },
-    { ...capsula41, id: "gestion/ruta-critica" },
-    { ...capsula42, id: "gestion/triple-restriccion" },
-    { ...capsula43, id: "matematicas/regla-de-tres" },
-    { ...capsula44, id: "matematicas/sistema-binario" },
+    { ...capsula24, id: "redes/introduccion-a-las-tic" },
+    { ...capsula25, id: "redes/virtualizacion-y-contenedores" },
+    { ...capsula26, id: "bases-de-datos/modelo-relacional" },
+    { ...capsula27, id: "redes/sistemas-logicos" },
+    { ...capsula28, id: "bases-de-datos/normalizacion" },
+    { ...capsula29, id: "redes/organizacion-computacional" },
+    { ...capsula30, id: "bases-de-datos/lenguaje-sql" },
+    { ...capsula31, id: "redes/analisis-sistema-computo" },
+    { ...capsula32, id: "bases-de-datos/sql-nosql" },
+    { ...capsula33, id: "redes/ciberseguridad" },
+    { ...capsula34, id: "bases-de-datos/sql-crud" },
+    { ...capsula35, id: "redes/implicaciones-distribucion-uso-sistemas-aplicaciones" },
+    { ...capsula36, id: "bases-de-datos/sql-joins" },
+    { ...capsula37, id: "redes/sistemas-operativos" },
+    { ...capsula38, id: "bases-de-datos/sql-agrupaciones" },
+    { ...capsula39, id: "redes/fundamentos-de-redes" },
+    { ...capsula40, id: "bases-de-datos/sql-subconsultas" },
+    { ...capsula41, id: "gestion/administracion-de-proyectos" },
+    { ...capsula42, id: "investigacion/protocolo-practica-profesional" },
+    { ...capsula43, id: "bases-de-datos/propiedades-acid" },
+    { ...capsula44, id: "bases-de-datos/indices-optimizacion" },
+    { ...capsula45, id: "bases-de-datos/inteligencia-de-negocios" },
+    { ...capsula46, id: "bases-de-datos/inteligencia-artificial-machine-learning" },
+    { ...capsula47, id: "bases-de-datos/sistemas-erp-crm" },
+    { ...capsula48, id: "gestion/delegar-con-eficacia" },
+    { ...capsula49, id: "gestion/efectos-de-red" },
+    { ...capsula50, id: "gestion/gobierno-de-ti" },
+    { ...capsula51, id: "gestion/innovacion-disruptiva" },
+    { ...capsula52, id: "gestion/matriz-de-riesgos" },
+    { ...capsula53, id: "gestion/matriz-eisenhower" },
+    { ...capsula54, id: "gestion/modelos-ingresos" },
+    { ...capsula55, id: "gestion/ruta-critica" },
+    { ...capsula56, id: "gestion/scrum-vs-cascada" },
+    { ...capsula57, id: "gestion/triple-restriccion" },
+    { ...capsula58, id: "matematicas/regla-de-tres" },
+    { ...capsula59, id: "matematicas/sistema-binario" },
 ];
