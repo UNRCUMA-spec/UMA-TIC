@@ -35,6 +35,7 @@ import capsula31 from "../../capsulas/bases-de-datos/sql-subconsultas.js";
 import capsula32 from "../../capsulas/gestion/administracion-de-proyectos.js";
 import capsula33 from "../../capsulas/investigacion/protocolo-practica-profesional.js";
 import capsula34 from "../../capsulas/bases-de-datos/propiedades-acid.js";
+import capsula35 from "../../capsulas/bases-de-datos/inteligencia-artificial-machine-learning.js";
 import capsula35 from "../../capsulas/bases-de-datos/inteligencia-de-negocios.js";
 import capsula35 from "../../capsulas/bases-de-datos/indices-optimizacion.js";
 import capsula36 from "../../capsulas/bases-de-datos/sistemas-erp-crm.js";
@@ -83,6 +84,7 @@ export const listaCapsulas = [
     { ...capsula32, id: "gestion/administracion-de-proyectos" },
     { ...capsula33, id: "investigacion/protocolo-practica-profesional" },
     { ...capsula34, id: "bases-de-datos/propiedades-acid" },
+    { ...capsula35, id: "bases-de-datos/inteligencia-artificial-machine-learning" },
     { ...capsula35, id: "bases-de-datos/inteligencia-de-negocios" },
     { ...capsula35, id: "bases-de-datos/indices-optimizacion" },
     { ...capsula36, id: "bases-de-datos/sistemas-erp-crm" },

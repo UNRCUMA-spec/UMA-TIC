@@ -1,0 +1,757 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Cápsula UMA-TIC: Inteligencia Artificial y Machine Learning</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* Fuente Inter y ajustes visuales complementarios para interacción táctil y de arrastre */
+        body {
+            font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background-color: #f4f5f9;
+            color: #1e293b;
+        }
+        code, pre {
+            font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+        }
+        .ml-chip {
+            cursor: grab;
+            user-select: none;
+            touch-action: manipulation;
+            transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
+        }
+        .ml-chip:active {
+            cursor: grabbing;
+        }
+        .ml-chip.selected-chip {
+            transform: scale(1.02);
+            box-shadow: 0 0 0 3px #7e22ce;
+            border-color: #6b21a8 !important;
+            background-color: #faf5ff !important;
+        }
+        .ml-slot {
+            min-height: 54px;
+            transition: background-color 0.2s ease, border-color 0.2s ease;
+        }
+        .ml-slot.drag-over {
+            background-color: #f3e8ff !important;
+            border-color: #7e22ce !important;
+            border-style: solid !important;
+        }
+        .pair-badge.hidden {
+            display: none !important;
+        }
+    </style>
+</head>
+<body class="min-h-screen antialiased">
+    <!-- Barra superior institucional limpia -->
+    <header class="bg-white border-b border-slate-200 px-4 sm:px-6 py-3">
+        <div class="max-w-5xl mx-auto flex items-center justify-between gap-3">
+            <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-xl bg-[#6b1d3a] text-white font-extrabold text-sm flex items-center justify-center shrink-0">
+                    UMA
+                </div>
+                <div>
+                    <div class="font-extrabold text-sm sm:text-base text-slate-900">UMA-TIC • UNRC</div>
+                    <div class="text-xs text-slate-500">Inteligencia Artificial • Datos, Sistemas de Información e IA</div>
+                </div>
+            </div>
+            <span class="hidden sm:inline-flex items-center px-3 py-1 rounded-full text-xs font-bold bg-purple-50 text-purple-900 border border-purple-200">
+                Cápsula de Estudio Interactiva
+            </span>
+        </div>
+    </header>
+
+    <main class="max-w-5xl mx-auto px-4 sm:px-6 py-6 sm:py-8 space-y-6">
+        <!-- Portada principal -->
+        <section class="rounded-3xl bg-gradient-to-br from-slate-950 via-purple-950 to-[#6b1d3a] text-white p-6 sm:p-8 shadow-lg border border-purple-900/40 grid grid-cols-1 md:grid-cols-12 gap-6 items-center">
+            <div class="md:col-span-8 space-y-3">
+                <div class="flex flex-wrap gap-2">
+                    <span class="px-3 py-1 rounded-full text-xs font-bold bg-white/15 text-purple-100">
+                        Inteligencia Artificial
+                    </span>
+                    <span class="px-3 py-1 rounded-full text-xs font-bold bg-white/15 text-purple-100">
+                        12 min • Intermedio
+                    </span>
+                </div>
+                <h1 class="text-2xl sm:text-3xl font-extrabold leading-tight tracking-tight">
+                    Inteligencia Artificial y Machine Learning: Paradigmas, Modelos y Gobernanza Ética
+                </h1>
+                <p class="text-sm sm:text-base text-purple-100/90 leading-relaxed">
+                    Comprende cómo los sistemas de IA aprenden patrones a partir de datos históricos, compara el aprendizaje supervisado, no supervisado y por refuerzo, y analiza cinco aplicaciones reales junto con los riesgos de sesgo algorítmico.
+                </p>
+            </div>
+            <div class="md:col-span-4 flex justify-center">
+                <img
+                    src="../../../assets/visuales/bases-de-datos/inteligencia-artificial-machine-learning.png"
+                    alt="Ilustración lineal de silueta de Machine Learning con circuitos neuronales, engranes, ADN y símbolos de datos"
+                    class="w-full max-w-[280px] h-auto rounded-2xl border border-white/20 shadow-md object-cover"
+                />
+            </div>
+        </section>
+
+        <!-- 1. Marco Teórico -->
+        <section class="bg-white rounded-2xl p-5 sm:p-6 border border-purple-100 shadow-xs space-y-5">
+            <h2 class="text-lg sm:text-xl font-bold text-purple-950 border-b border-purple-100 pb-2.5">
+                1. Fundamentos de Inteligencia Artificial y Aprendizaje Automático
+            </h2>
+            <div class="space-y-3 text-xs sm:text-sm text-slate-700 leading-relaxed">
+                <p>
+                    La <strong>Inteligencia Artificial (IA)</strong> es el campo de la informática orientado a construir sistemas capaces de realizar tareas que habitualmente requieren inteligencia humana —como percibir señales, comprender lenguaje, planificar o tomar decisiones— (Russell &amp; Norvig, 2020). Dentro de ella, el <strong>Aprendizaje Automático (Machine Learning)</strong> permite que un modelo ajuste sus parámetros internos a partir de ejemplos y datos en lugar de depender únicamente de reglas programadas a mano.
+                </p>
+                <p>
+                    Para que un modelo generalice bien a datos nuevos y no solo "memorice" el entrenamiento (<em>overfitting</em>), se divide el conjunto en <strong>entrenamiento</strong>, <strong>validación</strong> y <strong>prueba</strong>, cuidando la calidad de las variables de entrada (<em>feature engineering</em>) y auditando posibles <strong>sesgos</strong> heredados de datos históricos incompletos o desbalanceados.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5">
+                <div class="bg-purple-50/50 border border-purple-200 border-l-4 border-l-purple-700 rounded-xl p-4 space-y-1">
+                    <span class="text-[11px] font-extrabold uppercase text-purple-800">PARADIGMA 1</span>
+                    <h3 class="font-bold text-slate-900 text-sm">Aprendizaje Supervisado</h3>
+                    <p class="text-xs text-slate-600 leading-relaxed">
+                        Entrena con pares de entrada y etiqueta conocida (respuesta correcta). Resuelve problemas de <strong>clasificación</strong> (ej. spam o no spam, diagnóstico positivo/negativo) y <strong>regresión</strong> (ej. estimar demanda o precio).
+                    </p>
+                </div>
+                <div class="bg-indigo-50/50 border border-indigo-200 border-l-4 border-l-indigo-600 rounded-xl p-4 space-y-1">
+                    <span class="text-[11px] font-extrabold uppercase text-indigo-800">PARADIGMA 2</span>
+                    <h3 class="font-bold text-slate-900 text-sm">Aprendizaje No Supervisado</h3>
+                    <p class="text-xs text-slate-600 leading-relaxed">
+                        Explora datos sin etiquetas previas para descubrir estructuras ocultas, como <strong>agrupamiento (clustering)</strong> de segmentos de clientes, reducción de dimensionalidad o detección de anomalías inusuales.
+                    </p>
+                </div>
+                <div class="bg-emerald-50/50 border border-emerald-200 border-l-4 border-l-emerald-600 rounded-xl p-4 space-y-1">
+                    <span class="text-[11px] font-extrabold uppercase text-emerald-800">PARADIGMA 3</span>
+                    <h3 class="font-bold text-slate-900 text-sm">Aprendizaje por Refuerzo (Reinforcement Learning)</h3>
+                    <p class="text-xs text-slate-600 leading-relaxed">
+                        Un <strong>agente</strong> interactúa con un entorno dinámico, ejecuta acciones y recibe <strong>recompensas o penalizaciones</strong> para aprender una política óptima a largo plazo (ej. control robótico o ruteo dinámico).
+                    </p>
+                </div>
+                <div class="bg-amber-50/50 border border-amber-200 border-l-4 border-l-amber-600 rounded-xl p-4 space-y-1">
+                    <span class="text-[11px] font-extrabold uppercase text-amber-800">RESPONSABILIDAD Y GOBERNANZA</span>
+                    <h3 class="font-bold text-slate-900 text-sm">Explicabilidad, Privacidad y Mitigación de Sesgos</h3>
+                    <p class="text-xs text-slate-600 leading-relaxed">
+                        Exige transparencia sobre cómo se generan las recomendaciones, resguardo de datos personales, supervisión humana en decisiones críticas y métricas de equidad entre grupos.
+                    </p>
+                </div>
+            </div>
+
+            <div class="overflow-x-auto rounded-xl border border-purple-100">
+                <table class="w-full text-xs text-left border-collapse">
+                    <thead>
+                        <tr class="bg-purple-950 text-white">
+                            <th class="p-3 font-semibold">Enfoque</th>
+                            <th class="p-3 font-semibold">¿Usa Etiquetas?</th>
+                            <th class="p-3 font-semibold">Pregunta Clave que Responde</th>
+                            <th class="p-3 font-semibold">Algoritmos Típicos</th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-purple-100 bg-white">
+                        <tr>
+                            <td class="p-2.5 font-bold text-slate-900">Supervisado</td>
+                            <td class="p-2.5 text-emerald-700 font-semibold">Sí (X → Y)</td>
+                            <td class="p-2.5">¿A qué categoría pertenece o qué valor numérico tendrá?</td>
+                            <td class="p-2.5">Regresión logística, Random Forest, Gradient Boosting</td>
+                        </tr>
+                        <tr class="bg-purple-50/30">
+                            <td class="p-2.5 font-bold text-slate-900">No supervisado</td>
+                            <td class="p-2.5 text-indigo-700 font-semibold">No (solo X)</td>
+                            <td class="p-2.5">¿Qué grupos naturales o patrones atípicos existen?</td>
+                            <td class="p-2.5">K-Means, DBSCAN, PCA (Análisis de componentes)</td>
+                        </tr>
+                        <tr>
+                            <td class="p-2.5 font-bold text-slate-900">Por refuerzo</td>
+                            <td class="p-2.5 text-amber-800 font-semibold">Señal de recompensa</td>
+                            <td class="p-2.5">¿Qué secuencia de acciones maximiza el resultado acumulado?</td>
+                            <td class="p-2.5">Q-Learning, PPO, Actor-Critic</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- 2. Cinco Ejemplos Reales -->
+        <section class="bg-white rounded-2xl p-5 sm:p-6 border border-purple-100 shadow-xs space-y-4">
+            <h2 class="text-lg sm:text-xl font-bold text-purple-950 border-b border-purple-100 pb-2.5">
+                2. Cinco Ejemplos Reales de Inteligencia Artificial Aplicada
+            </h2>
+            <p class="text-xs sm:text-sm text-slate-600">
+                Revisa cómo se aplican distintos modelos de IA y aprendizaje automático en contextos cotidianos y organizacionales:
+            </p>
+
+            <div class="space-y-3">
+                <article class="border border-slate-200 border-l-4 border-l-purple-700 rounded-xl p-4 bg-white space-y-1.5">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <span class="text-[11px] font-extrabold px-2.5 py-0.5 rounded-full bg-purple-100 text-purple-900">
+                            EJEMPLO 1 • SALUD Y DIAGNÓSTICO MÉDICO
+                        </span>
+                        <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200">
+                            Apoyo clínico con validación médica
+                        </span>
+                    </div>
+                    <h3 class="font-bold text-sm sm:text-base text-slate-900">Triaje y priorización de estudios radiológicos</h3>
+                    <p class="text-xs text-slate-600 leading-relaxed">
+                        Modelos de visión por computadora entrenados con miles de radiografías etiquetadas señalan zonas sospechosas y colocan al frente de la cola de revisión los casos con mayor urgencia clínica, reduciendo tiempos de espera sin sustituir el juicio del médico especialista.
+                    </p>
+                </article>
+
+                <article class="border border-slate-200 border-l-4 border-l-indigo-600 rounded-xl p-4 bg-white space-y-1.5">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <span class="text-[11px] font-extrabold px-2.5 py-0.5 rounded-full bg-indigo-100 text-indigo-900">
+                            EJEMPLO 2 • EDUCACIÓN Y ACOMPAÑAMIENTO ESTUDIANTIL
+                        </span>
+                        <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200">
+                            Detección temprana de rezago
+                        </span>
+                    </div>
+                    <h3 class="font-bold text-sm sm:text-base text-slate-900">Sistemas de tutoría adaptativa y prevención de deserción</h3>
+                    <p class="text-xs text-slate-600 leading-relaxed">
+                        A partir de patrones anonimizados de práctica, dificultad de ejercicios y participación en plataformas educativas, los algoritmos sugieren repasos personalizados y alertan a docentes cuando un estudiante muestra señales tempranas de desfase en un tema.
+                    </p>
+                </article>
+
+                <article class="border border-slate-200 border-l-4 border-l-sky-600 rounded-xl p-4 bg-white space-y-1.5">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <span class="text-[11px] font-extrabold px-2.5 py-0.5 rounded-full bg-sky-100 text-sky-900">
+                            EJEMPLO 3 • FINANZAS Y SEGURIDAD TRANSACCIONAL
+                        </span>
+                        <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200">
+                            Detección de anomalías en milisegundos
+                        </span>
+                    </div>
+                    <h3 class="font-bold text-sm sm:text-base text-slate-900">Detección de fraude en pagos con tarjeta</h3>
+                    <p class="text-xs text-slate-600 leading-relaxed">
+                        Los sistemas evalúan en tiempo real variables como monto, ubicación, comercio, frecuencia y dispositivo frente al historial del usuario para detectar operaciones atípicas, solicitar doble verificación o bloquear cargos fraudulentos.
+                    </p>
+                </article>
+
+                <article class="border border-slate-200 border-l-4 border-l-amber-600 rounded-xl p-4 bg-white space-y-1.5">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <span class="text-[11px] font-extrabold px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-900">
+                            EJEMPLO 4 • ENERGÍA Y MANTENIMIENTO INDUSTRIAL
+                        </span>
+                        <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200">
+                            Mantenimiento predictivo
+                        </span>
+                    </div>
+                    <h3 class="font-bold text-sm sm:text-base text-slate-900">Predicción de fallas en turbinas y equipos de planta</h3>
+                    <p class="text-xs text-slate-600 leading-relaxed">
+                        Sensores de vibración, temperatura y presión alimentan modelos predictivos que estiman la probabilidad de falla de un componente antes de que ocurra una detención no programada, permitiendo programar intervenciones preventivas.
+                    </p>
+                </article>
+
+                <article class="border border-slate-200 border-l-4 border-l-emerald-600 rounded-xl p-4 bg-white space-y-1.5">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <span class="text-[11px] font-extrabold px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-900">
+                            EJEMPLO 5 • MOVILIDAD URBANA Y TRANSPORTE
+                        </span>
+                        <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200">
+                            Optimización de rutas y tiempos
+                        </span>
+                    </div>
+                    <h3 class="font-bold text-sm sm:text-base text-slate-900">Estimación dinámica de tiempos de llegada y tráfico</h3>
+                    <p class="text-xs text-slate-600 leading-relaxed">
+                        Combinando datos históricos de velocidades por tramo, incidentes viales, clima y horarios pico, los modelos estiman tiempos de arribo más precisos y recomiendan rutas alternativas para reducir congestión y emisiones.
+                    </p>
+                </article>
+            </div>
+        </section>
+
+        <!-- 3. Simulador Interactivo de Paradigmas de ML -->
+        <section class="bg-white rounded-2xl p-5 sm:p-6 border border-purple-100 shadow-xs space-y-4">
+            <h2 class="text-lg sm:text-xl font-bold text-purple-950 border-b border-purple-100 pb-2.5">
+                3. Simulador Interactivo: Selección de Paradigma Según el Problema
+            </h2>
+            <p class="text-xs sm:text-sm text-slate-600">
+                Elige un escenario para inspeccionar las entradas, la salida esperada y una representación conceptual del modelo:
+            </p>
+            <div class="flex flex-wrap gap-2">
+                <button type="button" id="btn-ml-supervisado" onclick="simularParadigmaML('supervisado')" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-purple-700 text-white cursor-pointer transition">
+                    1. Clasificación / Regresión (Supervisado)
+                </button>
+                <button type="button" id="btn-ml-clustering" onclick="simularParadigmaML('clustering')" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-100 text-slate-800 hover:bg-purple-50 border border-slate-200 cursor-pointer transition">
+                    2. Segmentación (No Supervisado)
+                </button>
+                <button type="button" id="btn-ml-refuerzo" onclick="simularParadigmaML('refuerzo')" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-100 text-slate-800 hover:bg-purple-50 border border-slate-200 cursor-pointer transition">
+                    3. Control Secuencial (Refuerzo)
+                </button>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-4 items-start">
+                <div class="md:col-span-7 space-y-1.5">
+                    <div id="ml-sim-titulo" class="text-xs sm:text-sm font-bold text-purple-900">
+                        Aprendizaje Supervisado: Predicción de riesgo de impago o rotación
+                    </div>
+                    <pre id="ml-sim-code" class="bg-slate-900 text-purple-200 p-3.5 rounded-xl text-xs overflow-x-auto border border-slate-800">Entrada (X): [antiguedad_meses, tickets_soporte, uso_mensual]
+Etiqueta histórica (Y): "Renovó" (0) | "Canceló" (1)
+Salida del modelo: Probabilidad de cancelación = 0.78 (Alerta preventiva)</pre>
+                </div>
+                <div class="md:col-span-5 bg-purple-50/50 border border-purple-100 rounded-xl p-3.5 space-y-1.5 text-xs">
+                    <div class="font-bold text-purple-950">Criterios Técnicos del Enfoque</div>
+                    <div id="ml-sim-meta" class="space-y-1 text-slate-700 leading-relaxed">
+                        <div><strong>Requiere datos etiquetados:</strong> Sí, en el conjunto de entrenamiento.</div>
+                        <div><strong>Métrica habitual:</strong> Precisión, Recall, F1-Score o RMSE.</div>
+                        <div><strong>Riesgo a vigilar:</strong> Sesgo histórico si las etiquetas reflejan decisiones pasadas inequitativas.</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. Ejercicio 1: Emparejamiento por Arrastre / Clic -->
+        <section class="bg-white rounded-2xl p-5 sm:p-6 border border-purple-100 shadow-xs space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-2 border-b border-purple-100 pb-2.5">
+                <h2 class="text-lg sm:text-xl font-bold text-purple-950">
+                    4. Ejercicio 1 (Emparejamiento): Relaciona cada Caso con su Enfoque de IA
+                </h2>
+                <span class="text-xs font-bold bg-purple-50 text-purple-900 border border-purple-200 px-3 py-1 rounded-full">
+                    Arrastrar / Clic
+                </span>
+            </div>
+            <p class="text-xs text-slate-600">
+                Arrastra cada tarjeta hacia el enfoque correspondiente (o haz clic en una tarjeta y luego en su casilla destino):
+            </p>
+
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-4">
+                <div class="md:col-span-5 space-y-2">
+                    <div class="text-xs font-bold text-slate-700">Casos por emparejar</div>
+                    <div id="ml-bank" class="p-3 rounded-xl bg-purple-50/50 border-2 border-dashed border-purple-300 space-y-2 min-h-[190px]">
+                        <div id="ml-c1" draggable="true" data-cat="sup" class="ml-chip bg-white border-2 border-purple-200 rounded-xl p-2.5 text-xs font-semibold text-slate-900 shadow-2xs">
+                            Clasificar correos electrónicos entrantes en "Correo válido" o "Spam" usando ejemplos históricos etiquetados.
+                        </div>
+                        <div id="ml-c2" draggable="true" data-cat="nosup" class="ml-chip bg-white border-2 border-purple-200 rounded-xl p-2.5 text-xs font-semibold text-slate-900 shadow-2xs">
+                            Agrupar millones de compras sin etiquetas previas para descubrir perfiles de consumo similares.
+                        </div>
+                        <div id="ml-c3" draggable="true" data-cat="ref" class="ml-chip bg-white border-2 border-purple-200 rounded-xl p-2.5 text-xs font-semibold text-slate-900 shadow-2xs">
+                            Entrenar un controlador autónomo que ajusta parámetros de red recibiendo recompensas por baja latencia.
+                        </div>
+                        <div id="ml-c4" draggable="true" data-cat="etica" class="ml-chip bg-white border-2 border-purple-200 rounded-xl p-2.5 text-xs font-semibold text-slate-900 shadow-2xs">
+                            Auditar un modelo de selección para evitar que penalice a ciertos grupos demográficos por datos sesgados.
+                        </div>
+                    </div>
+                </div>
+
+                <div class="md:col-span-7 space-y-2.5">
+                    <div class="border-2 border-dashed border-purple-300 rounded-xl p-3 bg-purple-50/20">
+                        <span class="text-xs font-bold text-purple-950 block mb-1">Aprendizaje Supervisado</span>
+                        <div id="ml-slot-sup" data-accept="sup" class="ml-slot rounded-lg bg-white p-2 space-y-1.5 border border-slate-200"></div>
+                    </div>
+                    <div class="border-2 border-dashed border-purple-300 rounded-xl p-3 bg-purple-50/20">
+                        <span class="text-xs font-bold text-purple-950 block mb-1">Aprendizaje No Supervisado</span>
+                        <div id="ml-slot-nosup" data-accept="nosup" class="ml-slot rounded-lg bg-white p-2 space-y-1.5 border border-slate-200"></div>
+                    </div>
+                    <div class="border-2 border-dashed border-purple-300 rounded-xl p-3 bg-purple-50/20">
+                        <span class="text-xs font-bold text-purple-950 block mb-1">Aprendizaje por Refuerzo</span>
+                        <div id="ml-slot-ref" data-accept="ref" class="ml-slot rounded-lg bg-white p-2 space-y-1.5 border border-slate-200"></div>
+                    </div>
+                    <div class="border-2 border-dashed border-purple-300 rounded-xl p-3 bg-purple-50/20">
+                        <span class="text-xs font-bold text-purple-950 block mb-1">Ética, Equidad y Gobernanza de IA</span>
+                        <div id="ml-slot-etica" data-accept="etica" class="ml-slot rounded-lg bg-white p-2 space-y-1.5 border border-slate-200"></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="flex flex-wrap gap-2.5 pt-1">
+                <button type="button" id="btn-verificar-ml-match" class="px-4 py-2 rounded-xl bg-purple-700 hover:bg-purple-800 text-white text-xs font-bold cursor-pointer">
+                    Comprobar relaciones
+                </button>
+                <button type="button" id="btn-reiniciar-ml-match" class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 border border-slate-300 text-xs font-semibold cursor-pointer">
+                    Reiniciar ejercicio
+                </button>
+            </div>
+            <div id="ml-match-fb" class="hidden p-3 rounded-xl text-xs font-semibold border"></div>
+        </section>
+
+        <!-- 5. Ejercicio 2: Relacionar Columnas A <-> B -->
+        <section class="bg-white rounded-2xl p-5 sm:p-6 border border-purple-100 shadow-xs space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-2 border-b border-purple-100 pb-2.5">
+                <h2 class="text-lg sm:text-xl font-bold text-purple-950">
+                    5. Ejercicio 2 (Relacionar Columnas): Términos Clave de Machine Learning
+                </h2>
+                <span class="text-xs font-bold bg-indigo-50 text-indigo-900 border border-indigo-200 px-3 py-1 rounded-full">
+                    Unir Columnas A ↔ B
+                </span>
+            </div>
+            <p class="text-xs text-slate-600">
+                Haz clic en un término de la <strong>Columna A</strong> y después en su definición de la <strong>Columna B</strong>:
+            </p>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div class="space-y-2">
+                    <span class="text-xs font-bold text-purple-950 block">Columna A • Concepto</span>
+                    <button type="button" data-ml-a="1" data-pair="p1" class="ml-col-a w-full flex items-center justify-between gap-2 text-left px-3.5 py-2.5 rounded-xl border-2 border-slate-200 bg-white hover:border-purple-400 text-xs font-semibold cursor-pointer transition">
+                        <span>1. Sobreajuste (Overfitting)</span>
+                        <span class="pair-badge hidden px-2 py-0.5 rounded-full bg-purple-700 text-white text-[10px] font-bold"></span>
+                    </button>
+                    <button type="button" data-ml-a="2" data-pair="p2" class="ml-col-a w-full flex items-center justify-between gap-2 text-left px-3.5 py-2.5 rounded-xl border-2 border-slate-200 bg-white hover:border-purple-400 text-xs font-semibold cursor-pointer transition">
+                        <span>2. Conjunto de Prueba (Test Set)</span>
+                        <span class="pair-badge hidden px-2 py-0.5 rounded-full bg-purple-700 text-white text-[10px] font-bold"></span>
+                    </button>
+                    <button type="button" data-ml-a="3" data-pair="p3" class="ml-col-a w-full flex items-center justify-between gap-2 text-left px-3.5 py-2.5 rounded-xl border-2 border-slate-200 bg-white hover:border-purple-400 text-xs font-semibold cursor-pointer transition">
+                        <span>3. Sesgo Algorítmico</span>
+                        <span class="pair-badge hidden px-2 py-0.5 rounded-full bg-purple-700 text-white text-[10px] font-bold"></span>
+                    </button>
+                    <button type="button" data-ml-a="4" data-pair="p4" class="ml-col-a w-full flex items-center justify-between gap-2 text-left px-3.5 py-2.5 rounded-xl border-2 border-slate-200 bg-white hover:border-purple-400 text-xs font-semibold cursor-pointer transition">
+                        <span>4. Clustering (Agrupamiento)</span>
+                        <span class="pair-badge hidden px-2 py-0.5 rounded-full bg-purple-700 text-white text-[10px] font-bold"></span>
+                    </button>
+                </div>
+
+                <div class="space-y-2">
+                    <span class="text-xs font-bold text-purple-950 block">Columna B • Definición</span>
+                    <button type="button" data-ml-b="a" data-match="p3" class="ml-col-b w-full flex items-center justify-between gap-2 text-left px-3.5 py-2.5 rounded-xl border-2 border-slate-200 bg-white hover:border-purple-400 text-xs font-semibold cursor-pointer transition">
+                        <span>Errores sistemáticos o tratos desiguales derivados de datos o diseño con sesgos.</span>
+                        <span class="pair-badge hidden px-2 py-0.5 rounded-full bg-purple-700 text-white text-[10px] font-bold"></span>
+                    </button>
+                    <button type="button" data-ml-b="b" data-match="p1" class="ml-col-b w-full flex items-center justify-between gap-2 text-left px-3.5 py-2.5 rounded-xl border-2 border-slate-200 bg-white hover:border-purple-400 text-xs font-semibold cursor-pointer transition">
+                        <span>El modelo memoriza ruido del entrenamiento y rinde mal ante datos nuevos.</span>
+                        <span class="pair-badge hidden px-2 py-0.5 rounded-full bg-purple-700 text-white text-[10px] font-bold"></span>
+                    </button>
+                    <button type="button" data-ml-b="c" data-match="p4" class="ml-col-b w-full flex items-center justify-between gap-2 text-left px-3.5 py-2.5 rounded-xl border-2 border-slate-200 bg-white hover:border-purple-400 text-xs font-semibold cursor-pointer transition">
+                        <span>Agrupar observaciones similares sin contar con etiquetas previas.</span>
+                        <span class="pair-badge hidden px-2 py-0.5 rounded-full bg-purple-700 text-white text-[10px] font-bold"></span>
+                    </button>
+                    <button type="button" data-ml-b="d" data-match="p2" class="ml-col-b w-full flex items-center justify-between gap-2 text-left px-3.5 py-2.5 rounded-xl border-2 border-slate-200 bg-white hover:border-purple-400 text-xs font-semibold cursor-pointer transition">
+                        <span>Datos reservados que no se usaron al entrenar para medir capacidad de generalización.</span>
+                        <span class="pair-badge hidden px-2 py-0.5 rounded-full bg-purple-700 text-white text-[10px] font-bold"></span>
+                    </button>
+                </div>
+            </div>
+
+            <div class="flex flex-wrap gap-2.5 pt-1">
+                <button type="button" id="btn-verificar-ml-cols" class="px-4 py-2 rounded-xl bg-purple-700 hover:bg-purple-800 text-white text-xs font-bold cursor-pointer">
+                    Comprobar columnas
+                </button>
+                <button type="button" id="btn-reiniciar-ml-cols" class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 border border-slate-300 text-xs font-semibold cursor-pointer">
+                    Reiniciar columnas
+                </button>
+            </div>
+            <div id="ml-cols-fb" class="hidden p-3 rounded-xl text-xs font-semibold border"></div>
+        </section>
+
+        <!-- 6. Autoevaluación -->
+        <section class="bg-white rounded-2xl p-5 sm:p-6 border border-purple-100 shadow-xs space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-2 border-b border-purple-100 pb-2.5">
+                <h2 class="text-lg sm:text-xl font-bold text-purple-950">6. Autoevaluación de Comprensión</h2>
+                <span id="ml-quiz-score" class="text-xs bg-purple-100 text-purple-900 font-bold px-3 py-1 rounded-full">
+                    Puntaje: 0 / 2
+                </span>
+            </div>
+
+            <div class="space-y-2 pb-4 border-b border-purple-100">
+                <p class="font-bold text-xs sm:text-sm text-slate-900">
+                    1. ¿Por qué es fundamental evaluar un modelo de Machine Learning con un conjunto de prueba separado del entrenamiento?
+                </p>
+                <div class="space-y-1.5">
+                    <button type="button" data-ml-q="1" data-ml-ok="true" data-ml-msg="Evaluar con datos no vistos permite comprobar si el modelo generaliza bien y no solo memorizó el entrenamiento." class="ml-opt-1 w-full text-left px-3.5 py-2.5 rounded-xl border border-slate-200 hover:bg-purple-50 text-xs cursor-pointer transition">
+                        a. Para medir su capacidad de generalizar a datos nuevos y detectar sobreajuste.
+                    </button>
+                    <button type="button" data-ml-q="1" data-ml-ok="false" data-ml-msg="El conjunto de prueba no se utiliza para reemplazar la limpieza de datos ni borrar la base original." class="ml-opt-1 w-full text-left px-3.5 py-2.5 rounded-xl border border-slate-200 hover:bg-purple-50 text-xs cursor-pointer transition">
+                        b. Para borrar automáticamente los valores nulos de la base de datos de producción.
+                    </button>
+                </div>
+                <div id="ml-fb-1" class="hidden p-2.5 rounded-lg text-xs font-semibold border"></div>
+            </div>
+
+            <div class="space-y-2">
+                <p class="font-bold text-xs sm:text-sm text-slate-900">
+                    2. En una clínica médica, ¿qué papel cumple un sistema de IA de apoyo al diagnóstico?
+                </p>
+                <div class="space-y-1.5">
+                    <button type="button" data-ml-q="2" data-ml-ok="false" data-ml-msg="Los sistemas de apoyo clínico complementan y priorizan información, pero no sustituyen la responsabilidad ética y clínica humana." class="ml-opt-2 w-full text-left px-3.5 py-2.5 rounded-xl border border-slate-200 hover:bg-purple-50 text-xs cursor-pointer transition">
+                        a. Sustituir por completo la revisión médica y la responsabilidad clínica.
+                    </button>
+                    <button type="button" data-ml-q="2" data-ml-ok="true" data-ml-msg="Apoya priorizando hallazgos y reduciendo tiempos de espera, manteniendo la supervisión y decisión clínica humana." class="ml-opt-2 w-full text-left px-3.5 py-2.5 rounded-xl border border-slate-200 hover:bg-purple-50 text-xs cursor-pointer transition">
+                        b. Asistir y priorizar casos bajo supervisión y criterio profesional humano.
+                    </button>
+                </div>
+                <div id="ml-fb-2" class="hidden p-2.5 rounded-lg text-xs font-semibold border"></div>
+            </div>
+        </section>
+
+        <!-- 7. Referencias APA 7.ª Edición -->
+        <section class="bg-slate-900 text-purple-100 rounded-2xl p-5 border border-purple-900/40">
+            <h3 class="text-sm font-bold text-white mb-2">Referencias Bibliográficas (APA 7.ª edición)</h3>
+            <ul class="space-y-1.5 text-xs text-purple-100/90 leading-relaxed pl-5 -indent-5">
+                <li>Goodfellow, I., Bengio, Y., &amp; Courville, A. (2016). <em>Deep learning</em>. MIT Press.</li>
+                <li>Mitchell, T. M. (1997). <em>Machine learning</em>. McGraw-Hill.</li>
+                <li>Russell, S., &amp; Norvig, P. (2020). <em>Artificial intelligence: A modern approach</em> (4.ª ed.). Pearson.</li>
+            </ul>
+        </section>
+    </main>
+
+    <script>
+        (function () {
+            // Datos del simulador de paradigmas de ML
+            const paradigmasML = {
+                supervisado: {
+                    titulo: 'Aprendizaje Supervisado: Predicción de riesgo de impago o rotación',
+                    code: 'Entrada (X): [antiguedad_meses, tickets_soporte, uso_mensual]\nEtiqueta histórica (Y): "Renovó" (0) | "Canceló" (1)\nSalida del modelo: Probabilidad de cancelación = 0.78 (Alerta preventiva)',
+                    meta: '<div><strong>Requiere datos etiquetados:</strong> Sí, en el conjunto de entrenamiento.</div><div><strong>Métrica habitual:</strong> Precisión, Recall, F1-Score o RMSE.</div><div><strong>Riesgo a vigilar:</strong> Sesgo histórico si las etiquetas reflejan decisiones pasadas inequitativas.</div>'
+                },
+                clustering: {
+                    titulo: 'Aprendizaje No Supervisado: Segmentación de patrones de consumo',
+                    code: 'Entrada (X): [frecuencia_compra, ticket_promedio, categoria_principal]\nEtiquetas (Y): No disponibles previamente\nSalida del modelo: Cluster #2 ("Clientes de reposición periódica")',
+                    meta: '<div><strong>Requiere datos etiquetados:</strong> No; busca similitud o estructura interna.</div><div><strong>Métrica habitual:</strong> Cohesión interna, separación o silueta.</div><div><strong>Riesgo a vigilar:</strong> Interpretar correlaciones o grupos como causalidad directa.</div>'
+                },
+                refuerzo: {
+                    titulo: 'Aprendizaje por Refuerzo: Ajuste dinámico en entornos interactivos',
+                    code: 'Estado (S_t): [carga_red, cola_espera, ventana_horaria]\nAcción (A_t): Asignar_Ruta_B\nRecompensa (R_t): +1.0 por baja latencia / -1.0 por congestión',
+                    meta: '<div><strong>Requiere datos etiquetados:</strong> Opera mediante ensayo-error y recompensas.</div><div><strong>Métrica habitual:</strong> Recompensa acumulada y estabilidad de política.</div><div><strong>Riesgo a vigilar:</strong> Recompensas mal diseñadas que incentiven atajos no deseados.</div>'
+                }
+            };
+
+            window.simularParadigmaML = function (clave) {
+                try {
+                    const info = paradigmasML[clave] || paradigmasML.supervisado;
+                    const tituloEl = document.getElementById('ml-sim-titulo');
+                    const codeEl = document.getElementById('ml-sim-code');
+                    const metaEl = document.getElementById('ml-sim-meta');
+                    if (tituloEl) tituloEl.textContent = info.titulo;
+                    if (codeEl) codeEl.textContent = info.code;
+                    if (metaEl) metaEl.innerHTML = info.meta;
+
+                    ['supervisado', 'clustering', 'refuerzo'].forEach((k) => {
+                        const btn = document.getElementById(`btn-ml-${k}`);
+                        if (!btn) return;
+                        btn.className = k === clave
+                            ? 'px-3.5 py-2 rounded-xl text-xs font-bold bg-purple-700 text-white cursor-pointer transition'
+                            : 'px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-100 text-slate-800 hover:bg-purple-50 border border-slate-200 cursor-pointer transition';
+                    });
+                } catch (err) {
+                    console.error('Error al cambiar paradigma ML:', err);
+                }
+            };
+
+            // Ejercicio 1: Arrastre y clic para emparejar casos con paradigmas
+            let draggedChip = null;
+            let selectedChip = null;
+
+            document.querySelectorAll('.ml-chip').forEach((chip) => {
+                chip.addEventListener('dragstart', (ev) => {
+                    draggedChip = chip;
+                    if (ev.dataTransfer) ev.dataTransfer.setData('text/plain', chip.id);
+                });
+                chip.addEventListener('click', (ev) => {
+                    ev.stopPropagation();
+                    if (selectedChip === chip) {
+                        chip.classList.remove('selected-chip');
+                        selectedChip = null;
+                        return;
+                    }
+                    document.querySelectorAll('.ml-chip').forEach((c) => c.classList.remove('selected-chip'));
+                    chip.classList.add('selected-chip');
+                    selectedChip = chip;
+                });
+            });
+
+            document.querySelectorAll('.ml-slot').forEach((slot) => {
+                slot.addEventListener('dragover', (ev) => {
+                    ev.preventDefault();
+                    slot.classList.add('drag-over');
+                });
+                slot.addEventListener('dragleave', () => slot.classList.remove('drag-over'));
+                slot.addEventListener('drop', (ev) => {
+                    ev.preventDefault();
+                    slot.classList.remove('drag-over');
+                    const chip = draggedChip || (ev.dataTransfer && document.getElementById(ev.dataTransfer.getData('text/plain')));
+                    if (chip) {
+                        slot.appendChild(chip);
+                        chip.classList.remove('selected-chip');
+                    }
+                    draggedChip = null;
+                    selectedChip = null;
+                });
+                slot.addEventListener('click', () => {
+                    if (!selectedChip) return;
+                    slot.appendChild(selectedChip);
+                    selectedChip.classList.remove('selected-chip');
+                    selectedChip = null;
+                });
+            });
+
+            const btnVerifyMatch = document.getElementById('btn-verificar-ml-match');
+            if (btnVerifyMatch) {
+                btnVerifyMatch.addEventListener('click', () => {
+                    let okCount = 0;
+                    document.querySelectorAll('.ml-slot').forEach((slot) => {
+                        const expected = slot.dataset.accept;
+                        slot.querySelectorAll('.ml-chip').forEach((chip) => {
+                            if (chip.dataset.cat === expected) okCount += 1;
+                        });
+                    });
+                    const fb = document.getElementById('ml-match-fb');
+                    if (!fb) return;
+                    fb.classList.remove('hidden', 'bg-emerald-50', 'text-emerald-900', 'border-emerald-300', 'bg-amber-50', 'text-amber-900', 'border-amber-300');
+                    if (okCount === 4) {
+                        fb.classList.add('bg-emerald-50', 'text-emerald-900', 'border-emerald-300');
+                        fb.textContent = '¡Excelente! Emparejaste correctamente los 4 casos con su enfoque de IA.';
+                    } else {
+                        fb.classList.add('bg-amber-50', 'text-amber-900', 'border-amber-300');
+                        fb.textContent = `Llevas ${okCount} de 4 relaciones correctas. Revisa cada recuadro e inténtalo de nuevo.`;
+                    }
+                });
+            }
+
+            const btnResetMatch = document.getElementById('btn-reiniciar-ml-match');
+            if (btnResetMatch) {
+                btnResetMatch.addEventListener('click', () => {
+                    const bank = document.getElementById('ml-bank');
+                    ['ml-c1', 'ml-c2', 'ml-c3', 'ml-c4'].forEach((id) => {
+                        const chip = document.getElementById(id);
+                        if (chip && bank) {
+                            chip.classList.remove('selected-chip');
+                            bank.appendChild(chip);
+                        }
+                    });
+                    selectedChip = null;
+                    draggedChip = null;
+                    const fb = document.getElementById('ml-match-fb');
+                    if (fb) fb.classList.add('hidden');
+                });
+            }
+
+            // Ejercicio 2: Relacionar Columnas A <-> B con reinicio completo del Par 1 al Par 4
+            let activeColA = null;
+            const linkedPairs = {};
+
+            document.querySelectorAll('.ml-col-a').forEach((btnA) => {
+                btnA.addEventListener('click', () => {
+                    document.querySelectorAll('.ml-col-a').forEach((b) => b.classList.remove('border-purple-700', 'bg-purple-50'));
+                    activeColA = btnA;
+                    btnA.classList.add('border-purple-700', 'bg-purple-50');
+                });
+            });
+
+            document.querySelectorAll('.ml-col-b').forEach((btnB) => {
+                btnB.addEventListener('click', () => {
+                    const fbCols = document.getElementById('ml-cols-fb');
+                    if (!activeColA) {
+                        if (fbCols) {
+                            fbCols.classList.remove('hidden', 'bg-emerald-50', 'text-emerald-900', 'border-emerald-300');
+                            fbCols.classList.add('bg-amber-50', 'text-amber-900', 'border-amber-300');
+                            fbCols.textContent = 'Primero selecciona un concepto de la Columna A.';
+                        }
+                        return;
+                    }
+                    const idA = activeColA.dataset.mlA;
+                    const idB = btnB.dataset.mlB;
+
+                    Object.keys(linkedPairs).forEach((keyA) => {
+                        if (linkedPairs[keyA] === idB) {
+                            delete linkedPairs[keyA];
+                            const prevA = document.querySelector(`.ml-col-a[data-ml-a="${keyA}"]`);
+                            if (prevA) {
+                                prevA.classList.remove('border-emerald-500', 'bg-emerald-50', 'text-emerald-950');
+                                const badge = prevA.querySelector('.pair-badge');
+                                if (badge) { badge.textContent = ''; badge.classList.add('hidden'); }
+                            }
+                        }
+                    });
+
+                    if (linkedPairs[idA]) {
+                        const prevB = document.querySelector(`.ml-col-b[data-ml-b="${linkedPairs[idA]}"]`);
+                        if (prevB) {
+                            prevB.classList.remove('border-emerald-500', 'bg-emerald-50', 'text-emerald-950');
+                            const badge = prevB.querySelector('.pair-badge');
+                            if (badge) { badge.textContent = ''; badge.classList.add('hidden'); }
+                        }
+                    }
+
+                    linkedPairs[idA] = idB;
+                    activeColA.classList.remove('border-purple-700', 'bg-purple-50');
+                    activeColA.classList.add('border-emerald-500', 'bg-emerald-50', 'text-emerald-950');
+                    btnB.classList.add('border-emerald-500', 'bg-emerald-50', 'text-emerald-950');
+
+                    const badgeA = activeColA.querySelector('.pair-badge');
+                    const badgeB = btnB.querySelector('.pair-badge');
+                    if (badgeA) { badgeA.textContent = `Par ${idA}`; badgeA.classList.remove('hidden'); }
+                    if (badgeB) { badgeB.textContent = `Par ${idA}`; badgeB.classList.remove('hidden'); }
+
+                    activeColA = null;
+                    if (fbCols) fbCols.classList.add('hidden');
+                });
+            });
+
+            const btnVerifyCols = document.getElementById('btn-verificar-ml-cols');
+            if (btnVerifyCols) {
+                btnVerifyCols.addEventListener('click', () => {
+                    let okPairs = 0;
+                    document.querySelectorAll('.ml-col-a').forEach((btnA) => {
+                        const idA = btnA.dataset.mlA;
+                        const btnB = linkedPairs[idA] ? document.querySelector(`.ml-col-b[data-ml-b="${linkedPairs[idA]}"]`) : null;
+                        if (btnB && btnA.dataset.pair === btnB.dataset.match) {
+                            okPairs += 1;
+                        }
+                    });
+                    const fbCols = document.getElementById('ml-cols-fb');
+                    if (!fbCols) return;
+                    fbCols.classList.remove('hidden', 'bg-emerald-50', 'text-emerald-900', 'border-emerald-300', 'bg-amber-50', 'text-amber-900', 'border-amber-300');
+                    if (okPairs === 4) {
+                        fbCols.classList.add('bg-emerald-50', 'text-emerald-900', 'border-emerald-300');
+                        fbCols.textContent = '¡Excelente! Uniste correctamente los 4 pares entre ambas columnas.';
+                    } else {
+                        fbCols.classList.add('bg-amber-50', 'text-amber-900', 'border-amber-300');
+                        fbCols.textContent = `Tienes ${okPairs} de 4 pares correctos. Revisa las relaciones e inténtalo de nuevo.`;
+                    }
+                });
+            }
+
+            const btnResetCols = document.getElementById('btn-reiniciar-ml-cols');
+            if (btnResetCols) {
+                btnResetCols.addEventListener('click', () => {
+                    Object.keys(linkedPairs).forEach((k) => delete linkedPairs[k]);
+                    activeColA = null;
+                    document.querySelectorAll('.ml-col-a, .ml-col-b').forEach((btn) => {
+                        btn.classList.remove('border-purple-700', 'bg-purple-50', 'border-emerald-500', 'bg-emerald-50', 'text-emerald-950');
+                        const badge = btn.querySelector('.pair-badge');
+                        if (badge) {
+                            badge.textContent = '';
+                            badge.classList.add('hidden');
+                        }
+                    });
+                    const fbCols = document.getElementById('ml-cols-fb');
+                    if (fbCols) {
+                        fbCols.textContent = '';
+                        fbCols.classList.add('hidden');
+                    }
+                });
+            }
+
+            // Autoevaluación
+            const quizState = { score: 0, answered: {} };
+            document.querySelectorAll('[data-ml-q]').forEach((btn) => {
+                btn.addEventListener('click', () => {
+                    const qNum = Number(btn.dataset.mlQ);
+                    const isOk = btn.dataset.mlOk === 'true';
+                    const msg = btn.dataset.mlMsg;
+                    const fb = document.getElementById(`ml-fb-${qNum}`);
+                    const scoreEl = document.getElementById('ml-quiz-score');
+
+                    document.querySelectorAll(`.ml-opt-${qNum}`).forEach((opt) => {
+                        opt.classList.remove('bg-emerald-50', 'border-emerald-400', 'text-emerald-950', 'bg-rose-50', 'border-rose-400', 'text-rose-950', 'font-bold');
+                    });
+
+                    if (!fb) return;
+                    fb.classList.remove('hidden', 'bg-emerald-50', 'text-emerald-900', 'border-emerald-300', 'bg-rose-50', 'text-rose-900', 'border-rose-300');
+
+                    if (isOk) {
+                        btn.classList.add('bg-emerald-50', 'border-emerald-400', 'text-emerald-950', 'font-bold');
+                        fb.classList.add('bg-emerald-50', 'text-emerald-900', 'border-emerald-300');
+                        fb.textContent = '¡Correcto! ' + msg;
+                        if (!quizState.answered[qNum]) {
+                            quizState.answered[qNum] = true;
+                            quizState.score += 1;
+                        }
+                    } else {
+                        btn.classList.add('bg-rose-50', 'border-rose-400', 'text-rose-950', 'font-bold');
+                        fb.classList.add('bg-rose-50', 'text-rose-900', 'border-rose-300');
+                        fb.textContent = 'Inténtalo de nuevo: ' + msg;
+                    }
+
+                    if (scoreEl) scoreEl.textContent = `Puntaje: ${quizState.score} / 2`;
+                });
+            });
+        })();
+    </script>
+</body>
+</html>
