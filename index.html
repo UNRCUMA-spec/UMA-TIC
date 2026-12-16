@@ -36,11 +36,9 @@
                 </div>
 
                 <!-- NAVEGACIÓN -->
-                <nav class="hidden md:flex space-x-1 lg:space-x-3 items-center text-sm">
+                <nav class="hidden md:flex space-x-2 lg:space-x-4 items-center text-sm">
                     <button data-pagina="inicio" class="px-3 py-1.5 rounded-md font-medium text-white hover:bg-black/20 transition">Inicio</button>
-                    <button data-area="Programación y desarrollo de software" class="px-3 py-1.5 rounded-md font-medium text-vino-100 hover:bg-black/20 transition">Programación</button>
-                    <button data-area="Matemáticas y ciencias básicas" class="px-3 py-1.5 rounded-md font-medium text-vino-100 hover:bg-black/20 transition">Matemáticas</button>
-                    <button data-area="Humanidades, ciencias sociales y formación ética" class="px-3 py-1.5 rounded-md font-medium text-vino-100 hover:bg-black/20 transition">Sociales</button>
+                    <button data-pagina="catalogo" class="px-3 py-1.5 rounded-md font-medium text-vino-100 hover:bg-black/20 transition">Materias</button>
                     <button data-pagina="acerca" class="px-3 py-1.5 rounded-md font-medium text-vino-100 hover:bg-black/20 transition">Acerca del Proyecto</button>
                 </nav>
 
@@ -64,13 +62,7 @@
         <!-- MENÚ MÓVIL DESPLEGABLE -->
         <div id="mobileMenu" class="hidden md:hidden bg-vino-950 border-t border-vino-800 px-4 pt-2 pb-4 space-y-2">
             <button data-pagina="inicio" class="block w-full text-left px-3 py-2 rounded-md text-base font-medium text-white hover:bg-vino-800">Inicio</button>
-            <button data-area="Programación y desarrollo de software" class="block w-full text-left px-3 py-2 rounded-md text-base font-medium text-vino-200 hover:bg-vino-800">Programación</button>
-            <button data-area="Matemáticas y ciencias básicas" class="block w-full text-left px-3 py-2 rounded-md text-base font-medium text-vino-200 hover:bg-vino-800">Matemáticas</button>
-            <button data-area="Infraestructura, arquitectura, redes y ciberseguridad" class="block w-full text-left px-3 py-2 rounded-md text-base font-medium text-vino-200 hover:bg-vino-800">Infraestructura y Redes</button>
-            <button data-area="Datos, sistemas de información e inteligencia artificial" class="block w-full text-left px-3 py-2 rounded-md text-base font-medium text-vino-200 hover:bg-vino-800">Bases de Datos e IA</button>
-            <button data-area="Gestión, innovación y administración tecnológica" class="block w-full text-left px-3 py-2 rounded-md text-base font-medium text-vino-200 hover:bg-vino-800">Gestión Tecnológica</button>
-            <button data-area="Humanidades, ciencias sociales y formación ética" class="block w-full text-left px-3 py-2 rounded-md text-base font-medium text-vino-200 hover:bg-vino-800">Humanidades y Sociales</button>
-            <button data-area="Investigación, integración y práctica profesional" class="block w-full text-left px-3 py-2 rounded-md text-base font-medium text-vino-200 hover:bg-vino-800">Práctica Profesional</button>
+            <button data-pagina="catalogo" class="block w-full text-left px-3 py-2 rounded-md text-base font-medium text-vino-200 hover:bg-vino-800">Materias</button>
             <button data-pagina="acerca" class="block w-full text-left px-3 py-2 rounded-md text-base font-medium text-vino-200 hover:bg-vino-800">Acerca del Proyecto</button>
         </div>
     </header>
@@ -85,7 +77,7 @@
 
                     <div class="text-center space-y-3">
                         <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight leading-tight text-vino-900">
-                            Unidades de <span class="text-dorado-600">Micro aprendizaje</span> TIC
+                            Unidades de <span class="text-dorado-600">Micro aprendizaje</span> en Licenciatura en Tecnologías de la Información y la Comunicación (UMA-LTIC)
                         </h1>
                     </div>
 
@@ -96,7 +88,7 @@
                                 La Universidad Nacional Rosario Castellanos (UNRC), a través de los proyectos de Prácticas Profesionales de la Licenciatura en Tecnologías de la Información y la Comunicación (LTIC), brinda apoyo a la comunidad estudiantil mediante recursos de libre acceso.
                             </p>
                             <p class="text-sm sm:text-base text-slate-700 leading-relaxed">
-                                En este sitio encontrarás recursos educativos denominados <strong>Unidades de Micro aprendizaje en TIC (UMA-TIC)</strong>, diseñados para reforzar conocimientos clave en todas las áreas y UCAs del plan de estudios.
+                                En este sitio encontrarás recursos educativos denominados <strong>Unidades de Micro aprendizaje en LTIC (UMA-LTIC)</strong>, diseñados para reforzar conocimientos clave en todas las áreas y UCAs del plan de estudios.
                             </p>
                         </div>
 
@@ -162,7 +154,7 @@
                     <!-- 3. Infraestructura, arquitectura, redes y ciberseguridad -->
                     <div role="button" tabindex="0" data-area="Infraestructura, arquitectura, redes y ciberseguridad" class="bg-white rounded-2xl shadow-xl overflow-hidden border-2 border-indigo-600 hover:-translate-y-1.5 transition duration-300 cursor-pointer group flex flex-col">
                         <div class="w-full h-36 bg-indigo-50 overflow-hidden border-b border-indigo-100 flex items-center justify-center">
-                            <div class="text-indigo-600 text-4xl"><i class="fas fa-network-wired"></i></div>
+                            <img src="assets/images/portadas/infraestructura.jpg" alt="Infraestructura: Arquitectura, Redes y Ciberseguridad" class="w-full h-full object-cover">
                         </div>
                         <div class="p-6 flex-grow flex flex-col justify-between">
                             <div>
@@ -261,6 +253,49 @@
                 </div>
             </div>
 
+            <!-- ÁREAS Y MATERIAS (UCAs) -->
+            <div class="mb-8">
+                <h3 class="text-sm font-bold uppercase tracking-wider text-vino-900 mb-3">
+                    Materias
+                </h3>
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+                    <button type="button" data-area="Matemáticas y ciencias básicas" class="text-left bg-white p-4 rounded-xl border border-amber-300 hover:border-amber-500 hover:shadow-md transition">
+                        <div class="font-bold text-slate-900 text-sm">📐 Matemáticas y Ciencias Básicas</div>
+                        <div class="text-xs text-slate-600 mt-1">Álgebra, Matemáticas Discretas, Cálculo Diferencial, Integral, Vectorial, Probabilidad, Estadística, Métodos Numéricos.</div>
+                    </button>
+
+                    <button type="button" data-area="Programación y desarrollo de software" class="text-left bg-white p-4 rounded-xl border border-blue-300 hover:border-blue-500 hover:shadow-md transition">
+                        <div class="font-bold text-slate-900 text-sm">🖥️ Programación y Desarrollo de Software</div>
+                        <div class="text-xs text-slate-600 mt-1">Lógica de Programación, Estructura de Datos, Ingeniería de Software, Aplicaciones WEB y Móviles.</div>
+                    </button>
+
+                    <button type="button" data-area="Infraestructura, arquitectura, redes y ciberseguridad" class="text-left bg-white p-4 rounded-xl border border-indigo-300 hover:border-indigo-500 hover:shadow-md transition">
+                        <div class="font-bold text-slate-900 text-sm">🌐 Infraestructura, Redes y Ciberseguridad</div>
+                        <div class="text-xs text-slate-600 mt-1">Introducción a las TIC, Redes, Sistemas Operativos, Ciberseguridad y Sistemas de Cómputo.</div>
+                    </button>
+
+                    <button type="button" data-area="Datos, sistemas de información e inteligencia artificial" class="text-left bg-white p-4 rounded-xl border border-purple-300 hover:border-purple-500 hover:shadow-md transition">
+                        <div class="font-bold text-slate-900 text-sm">💾 Datos, Sistemas de Información e IA</div>
+                        <div class="text-xs text-slate-600 mt-1">Base de Datos, Sistemas de Información e Inteligencia Artificial.</div>
+                    </button>
+
+                    <button type="button" data-area="Gestión, innovación y administración tecnológica" class="text-left bg-white p-4 rounded-xl border border-slate-300 hover:border-slate-500 hover:shadow-md transition">
+                        <div class="font-bold text-slate-900 text-sm">📊 Gestión, Innovación y Administración</div>
+                        <div class="text-xs text-slate-600 mt-1">Gestión Tecnológica, Economía Digital, Administración de Proyectos, Habilidades Gerenciales.</div>
+                    </button>
+
+                    <button type="button" data-area="Humanidades, ciencias sociales y formación ética" class="text-left bg-white p-4 rounded-xl border border-emerald-300 hover:border-emerald-500 hover:shadow-md transition">
+                        <div class="font-bold text-slate-900 text-sm">🌍 Humanidades y Ciencias Sociales</div>
+                        <div class="text-xs text-slate-600 mt-1">Expresión Oral y Escrita, Perspectiva de Género, Desarrollo Sostenible, Ética y APA 7ma.</div>
+                    </button>
+
+                    <button type="button" data-area="Investigación, integración y práctica profesional" class="text-left bg-white p-4 rounded-xl border border-rose-300 hover:border-rose-500 hover:shadow-md transition">
+                        <div class="font-bold text-slate-900 text-sm">🎓 Investigación y Práctica Profesional</div>
+                        <div class="text-xs text-slate-600 mt-1">Seminario de Titulación I, Introducción a la Práctica Profesional y Práctica Profesional I.</div>
+                    </button>
+                </div>
+            </div>
+
             <div id="gridCapsulas" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
         </section>
 
@@ -276,12 +311,12 @@
         <section id="sec-acerca" class="seccion-pagina hidden max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
             <div class="bg-white rounded-2xl shadow-xl p-8 sm:p-10 border border-slate-200 space-y-8">
                 <div class="border-b border-slate-200 pb-4">
-                    <span class="text-xs font-bold text-vino-800 uppercase tracking-widest">Proyecto Institucional UMA-TIC</span>
+                    <span class="text-xs font-bold text-vino-800 uppercase tracking-widest">Proyecto Institucional UMA-LTIC</span>
                     <h2 class="text-3xl font-extrabold text-slate-900 mt-1">Acerca del Proyecto</h2>
                 </div>
 
                 <p class="text-slate-700 leading-relaxed text-sm sm:text-base">
-                    El proyecto <strong>UMA-TIC (Unidades de Microaprendizaje en TIC)</strong> es una iniciativa de la Licenciatura en Tecnologías de la Información y la Comunicación de la <strong>Universidad Nacional Rosario Castellanos (UNRC)</strong>, enfocada en resolver las dificultades de aprendizaje detectadas en asignaturas de alta complejidad.
+                    El proyecto <strong>UMA-LTIC </strong> es una iniciativa de la Licenciatura en Tecnologías de la Información y la Comunicación de la <strong>Universidad Nacional Rosario Castellanos (UNRC)</strong>, enfocada en resolver las dificultades de aprendizaje detectadas en asignaturas de alta complejidad.
                 </p>
 
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
@@ -309,7 +344,7 @@
                         <i class="fas fa-check-circle text-dorado-600 mr-2"></i> Objetivos del Proyecto
                     </h3>
                     <ul class="list-disc list-inside space-y-2 text-xs sm:text-sm text-slate-700 bg-slate-50 p-6 rounded-2xl border border-slate-200">
-                        <li><strong>Objetivo General:</strong> Diseñar, desarrollar, implementar y documentar el sitio web UMA-TIC mediante la aplicación integrada de conocimientos de los estudiantes.</li>
+                        <li><strong>Objetivo General:</strong> Diseñar, desarrollar, implementar y documentar el sitio web UMA-LTIC mediante la aplicación integrada de conocimientos de los estudiantes.</li>
                         <li><strong>Análisis de necesidades:</strong> Identificar áreas de oportunidad en el aprendizaje de estudiantes en todas las líneas formativas.</li>
                         <li><strong>Recursos interactivos:</strong> Desarrollar cápsulas multimedia (videos, infografías y quizzes) alineadas a los programas institucionales.</li>
                     </ul>
@@ -326,7 +361,7 @@
     <!-- FOOTER -->
     <footer class="bg-vino-950 text-white border-t-2 border-dorado-500 mt-auto">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 text-center text-xs text-vino-200/60">
-            &copy; UMA-TIC - Universidad Nacional Rosario Castellanos | Gobierno de México. Todos los derechos reservados.
+            &copy; UMA-LTIC - Universidad Nacional Rosario Castellanos | Gobierno de México. Todos los derechos reservados.
         </div>
     </footer>
 
