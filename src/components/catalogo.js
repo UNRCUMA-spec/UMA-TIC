@@ -31,7 +31,6 @@ export function renderCatalogo(filtradas, area) {
     const esCatalogoSocial = area === AREA_SOCIAL;
 
     const grid = document.getElementById('gridCapsulas');
-    grid.innerHTML = '';
     if(filtradas.length === 0) {
         grid.innerHTML = `<div class="col-span-full text-center py-12 text-slate-500">
             <i class="fas fa-folder-open text-4xl mb-3 text-slate-300"></i>
@@ -40,6 +39,7 @@ export function renderCatalogo(filtradas, area) {
         return;
     }
 
+    const tarjetas = [];
     let materiaActual = null;
     filtradas.forEach(cap => {
         const portadaSocial = cap.area === AREA_SOCIAL ? portadasSociales[cap.materia] : null;
@@ -78,15 +78,15 @@ export function renderCatalogo(filtradas, area) {
         }
 
         if(esCatalogoSocial && cap.materia !== materiaActual) {
-            grid.innerHTML += `
+            tarjetas.push(`
                 <div class="col-span-full border-b border-emerald-200 pb-2 pt-4">
                     <h3 class="text-xl font-bold text-emerald-900">${cap.materia}</h3>
                 </div>
-            `;
+            `);
             materiaActual = cap.materia;
         }
 
-        grid.innerHTML += `
+        tarjetas.push(`
             <div class="bg-white rounded-2xl shadow-md border border-slate-200 hover:shadow-xl transition duration-300 flex flex-col overflow-hidden group ${portadaSocial ? 'social-capsule-card' : ''}">
                 ${portadaSocial ? `
                     <figure class="social-card-cover">
@@ -133,8 +133,10 @@ export function renderCatalogo(filtradas, area) {
                     </div>
                 </div>
             </div>
-        `;
+        `);
     });
+
+    grid.innerHTML = tarjetas.join('');
 
     grid.querySelectorAll('[data-social-cover]').forEach(image => {
         image.addEventListener('error', () => {

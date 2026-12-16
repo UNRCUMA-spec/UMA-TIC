@@ -5,12 +5,12 @@ import { renderRetoPractico, activarRetoPractico } from './reto-practico.js';
 import { activarRetroalimentacionPreguntas } from './preguntas.js';
 import { prepararImagenesCapsula, activarImagenesAmpliables } from './imagenes.js';
 
-export function verDetalleCapsula(id) {
+export function verDetalleCapsula(id, opcionesNavegacion = {}) {
     const cap = obtenerCapsula(id);
-    if(!cap) return;
+    if(!cap) return false;
     if(cap.urlAbrir) {
         window.location.href = cap.urlAbrir;
-        return;
+        return true;
     }
 
     const preguntasEjercicio = cap.quiz?.length ? cap.quiz : [{
@@ -291,7 +291,8 @@ export function verDetalleCapsula(id) {
     });
     activarImagenesAmpliables(contenedor);
     cap.activar?.(contenedor);
-    navegarA('capsula');
+    navegarA('capsula', { capsulaId: id, ...opcionesNavegacion });
+    return true;
 }
 
 function renderDetalleCapsulaAnterior(cap, preguntasEjercicio) {
