@@ -55,6 +55,8 @@ export default {
     recursoHtml: `
         <img src="assets/visuales/programacion/flujo-git-github.png"
          alt="Flujo local y remoto de Git entre el área de trabajo, el commit y GitHub">`,
+    videoId: "cD6uilhy-Yc",
+    videoTitulo: "git clone, push, fetch y pull: trabajar con un repositorio remoto — EduShinpo Tech Videos",
     ejercicioPregunta: "¿Qué comando actualiza las referencias de origin sin integrar esos cambios en tu rama actual?",
     opciones: [
         "A) git fetch origin",
@@ -147,6 +149,10 @@ export default {
         {
             titulo: "GitHub Docs. About remote repositories.",
             url: "https://docs.github.com/en/get-started/git-basics/about-remote-repositories"
+        },
+        {
+            titulo: "EduShinpo Tech Videos. git clone, push, fetch y pull: trabajar con un repositorio remoto (video en español).",
+            url: "https://www.youtube.com/watch?v=cD6uilhy-Yc"
         }
     ]
 };

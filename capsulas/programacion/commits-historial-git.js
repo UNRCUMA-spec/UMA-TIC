@@ -53,6 +53,8 @@ export default {
     recursoHtml: `
         <img src="assets/visuales/programacion/flujo-git-github.png"
          alt="Flujo de Git desde los archivos modificados hasta el área de preparación y el commit local">`,
+    videoId: "h8FrNLDjmgc",
+    videoTitulo: "Curso de Git | Cómo Ver el Historial de Cambios (Commits) con git log — TheHarryCode",
     ejercicioPregunta: "¿Qué comando permite revisar las diferencias que ya están preparadas para el siguiente commit?",
     opciones: [
         "A) git diff --staged",
@@ -145,6 +147,10 @@ export default {
         {
             titulo: "Git. git-revert documentation.",
             url: "https://git-scm.com/docs/git-revert"
+        },
+        {
+            titulo: "TheHarryCode. Curso de Git: Cómo ver el historial de cambios (commits) con git log (video en español).",
+            url: "https://www.youtube.com/watch?v=h8FrNLDjmgc"
         }
     ]
 };

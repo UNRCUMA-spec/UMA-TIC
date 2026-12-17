@@ -64,6 +64,8 @@ export default {
     recursoHtml: `
         <img src="assets/visuales/programacion/git-ramas-merge-imagen.jpg"
          alt="Rama de trabajo que pasa por revisión antes de integrarse en la rama principal">`,
+    videoId: "yc6X1Q4j7PA",
+    videoTitulo: "Cómo hacer Fork y Pull Request en GitHub | Guía práctica Open Source — Condor Coders",
     ejercicioPregunta: "En un flujo basado en forks, ¿qué remoto suele representar tu copia personal donde puedes publicar ramas?",
     opciones: [
         "A) origin",
@@ -157,6 +159,10 @@ export default {
         {
             titulo: "GitHub Docs. About pull requests.",
             url: "https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/about-pull-requests"
+        },
+        {
+            titulo: "Condor Coders. Cómo hacer Fork y Pull Request en GitHub: guía práctica Open Source (video en español).",
+            url: "https://www.youtube.com/watch?v=yc6X1Q4j7PA"
         }
     ]
 };

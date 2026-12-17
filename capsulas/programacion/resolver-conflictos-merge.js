@@ -58,6 +58,8 @@ export default {
     recursoHtml: `
         <img src="assets/visuales/programacion/git-ramas-merge-imagen.jpg"
          alt="Ramas de Git que convergen después de revisar los cambios antes de completar la fusión">`,
+    videoId: "ufN38CUhfVU",
+    videoTitulo: "¿Cómo usar Git Merge y resolver conflictos? — Alpaca Tech",
     ejercicioPregunta: "Ya editaste un archivo en conflicto y eliminaste las marcas, pero Git aún lo muestra como no resuelto. ¿Qué haces después de revisar el resultado?",
     opciones: [
         "A) Ejecutas git add nombre-del-archivo para marcarlo como resuelto.",
@@ -151,6 +153,10 @@ export default {
         {
             titulo: "GitHub Docs. Resolving a merge conflict using the command line.",
             url: "https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/addressing-merge-conflicts/resolving-a-merge-conflict-using-the-command-line"
+        },
+        {
+            titulo: "Alpaca Tech. ¿Cómo usar Git Merge y resolver conflictos? (video en español).",
+            url: "https://www.youtube.com/watch?v=ufN38CUhfVU"
         }
     ]
 };
