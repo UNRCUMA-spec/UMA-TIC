@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>UMA-LTIC | Unidades de Microaprendizaje LTIC - UNRC</title>
+    <title>UMA-TIC | Unidades de Microaprendizaje TIC - UNRC</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link rel="stylesheet" href="assets/css/styles.css">
@@ -30,15 +30,15 @@
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="flex items-center justify-between h-20">
 
-                <!-- LOGOTIPO UMA-LTIC -->
+                <!-- LOGOTIPO UMA-TIC -->
                 <div class="flex items-center space-x-3 cursor-pointer py-1.5" data-pagina="inicio">
-                    <img src="assets/images/LOGOUMATIC2,0.PNG" alt="UMA-LTIC Unidades de Microaprendizaje en LTIC" class="h-12 sm:h-19 w-auto object-contain bg-white/95 px-2.5 py-1 rounded-lg shadow-md border-2 border-dorado-500">
+                    <img src="assets/images/LOGOUMATIC2,0.PNG" alt="UMA-TIC Unidades de Microaprendizaje en TIC" class="h-12 sm:h-19 w-auto object-contain bg-white/95 px-2.5 py-1 rounded-lg shadow-md border-2 border-dorado-500">
                 </div>
 
                 <!-- NAVEGACIÓN -->
                 <nav class="hidden md:flex space-x-2 lg:space-x-4 items-center text-sm">
                     <button data-pagina="inicio" class="px-3 py-1.5 rounded-md font-medium text-white hover:bg-black/20 transition">Inicio</button>
-                    <button data-pagina="inicio" data-scroll="areas-inicio" class="px-3 py-1.5 rounded-md font-medium text-vino-100 hover:bg-black/20 transition">Materias</button>
+                    <button data-pagina="catalogo" class="px-3 py-1.5 rounded-md font-medium text-vino-100 hover:bg-black/20 transition">Materias</button>
                     <button data-pagina="acerca" class="px-3 py-1.5 rounded-md font-medium text-vino-100 hover:bg-black/20 transition">Acerca del Proyecto</button>
                 </nav>
 
@@ -62,7 +62,7 @@
         <!-- MENÚ MÓVIL DESPLEGABLE -->
         <div id="mobileMenu" class="hidden md:hidden bg-vino-950 border-t border-vino-800 px-4 pt-2 pb-4 space-y-2">
             <button data-pagina="inicio" class="block w-full text-left px-3 py-2 rounded-md text-base font-medium text-white hover:bg-vino-800">Inicio</button>
-            <button data-pagina="inicio" data-scroll="areas-inicio" class="block w-full text-left px-3 py-2 rounded-md text-base font-medium text-vino-200 hover:bg-vino-800">Materias</button>
+            <button data-pagina="catalogo" class="block w-full text-left px-3 py-2 rounded-md text-base font-medium text-vino-200 hover:bg-vino-800">Materias</button>
             <button data-pagina="acerca" class="block w-full text-left px-3 py-2 rounded-md text-base font-medium text-vino-200 hover:bg-vino-800">Acerca del Proyecto</button>
         </div>
     </header>
@@ -77,8 +77,7 @@
 
                     <div class="text-center space-y-3">
                         <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight leading-tight text-vino-900">
-                            Unidades de <span class="text-dorado-600">Micro aprendizaje</span><br>
-                            Licenciatura en Tecnologías de la Información y la Comunicación (UMA-LTIC)
+                            Unidades de <span class="text-dorado-600">Micro aprendizaje</span> en Licenciatura en Tecnologías de la Información y la Comunicación (UMA-LTIC)
                         </h1>
                     </div>
 
@@ -121,7 +120,7 @@
             </div>
 
             <!-- TARJETAS DE ACCESO POR ÁREAS OFICIALES -->
-            <div id="areas-inicio" class="scroll-mt-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
                 <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
 
                     <!-- 1. Matemáticas y ciencias básicas -->
@@ -180,7 +179,7 @@
                         </div>
                     </div>
 
-                    <!-- 5. Gestión, innovación y administración tecnológica -->
+                    <!-- 5. Gestión, innovación y administración tecnológica (Tono Gris) -->
                     <div role="button" tabindex="0" data-area="Gestión, innovación y administración tecnológica" class="bg-white rounded-2xl shadow-xl overflow-hidden border-2 border-slate-500 hover:-translate-y-1.5 transition duration-300 cursor-pointer group flex flex-col">
                         <div class="w-full h-36 bg-slate-100 overflow-hidden border-b border-slate-200 flex items-center justify-center">
                             <div class="text-slate-600 text-4xl"><i class="fas fa-chart-line"></i></div>
@@ -254,6 +253,49 @@
                 </div>
             </div>
 
+            <!-- ÁREAS Y MATERIAS (UCAs) -->
+            <div class="mb-8">
+                <h3 class="text-sm font-bold uppercase tracking-wider text-vino-900 mb-3">
+                    Materias
+                </h3>
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+                    <button type="button" data-area="Matemáticas y ciencias básicas" class="text-left bg-white p-4 rounded-xl border border-amber-300 hover:border-amber-500 hover:shadow-md transition">
+                        <div class="font-bold text-slate-900 text-sm">📐 Matemáticas y Ciencias Básicas</div>
+                        <div class="text-xs text-slate-600 mt-1">Álgebra, Matemáticas Discretas, Cálculo Diferencial, Integral, Vectorial, Probabilidad, Estadística, Métodos Numéricos.</div>
+                    </button>
+
+                    <button type="button" data-area="Programación y desarrollo de software" class="text-left bg-white p-4 rounded-xl border border-blue-300 hover:border-blue-500 hover:shadow-md transition">
+                        <div class="font-bold text-slate-900 text-sm">🖥️ Programación y Desarrollo de Software</div>
+                        <div class="text-xs text-slate-600 mt-1">Lógica de Programación, Estructura de Datos, Ingeniería de Software, Aplicaciones WEB y Móviles.</div>
+                    </button>
+
+                    <button type="button" data-area="Infraestructura, arquitectura, redes y ciberseguridad" class="text-left bg-white p-4 rounded-xl border border-indigo-300 hover:border-indigo-500 hover:shadow-md transition">
+                        <div class="font-bold text-slate-900 text-sm">🌐 Infraestructura, Redes y Ciberseguridad</div>
+                        <div class="text-xs text-slate-600 mt-1">Introducción a las TIC, Redes, Sistemas Operativos, Ciberseguridad y Sistemas de Cómputo.</div>
+                    </button>
+
+                    <button type="button" data-area="Datos, sistemas de información e inteligencia artificial" class="text-left bg-white p-4 rounded-xl border border-purple-300 hover:border-purple-500 hover:shadow-md transition">
+                        <div class="font-bold text-slate-900 text-sm">💾 Datos, Sistemas de Información e IA</div>
+                        <div class="text-xs text-slate-600 mt-1">Base de Datos, Sistemas de Información e Inteligencia Artificial.</div>
+                    </button>
+
+                    <button type="button" data-area="Gestión, innovación y administración tecnológica" class="text-left bg-white p-4 rounded-xl border border-slate-300 hover:border-slate-500 hover:shadow-md transition">
+                        <div class="font-bold text-slate-900 text-sm">📊 Gestión, Innovación y Administración</div>
+                        <div class="text-xs text-slate-600 mt-1">Gestión Tecnológica, Economía Digital, Administración de Proyectos, Habilidades Gerenciales.</div>
+                    </button>
+
+                    <button type="button" data-area="Humanidades, ciencias sociales y formación ética" class="text-left bg-white p-4 rounded-xl border border-emerald-300 hover:border-emerald-500 hover:shadow-md transition">
+                        <div class="font-bold text-slate-900 text-sm">🌍 Humanidades y Ciencias Sociales</div>
+                        <div class="text-xs text-slate-600 mt-1">Expresión Oral y Escrita, Perspectiva de Género, Desarrollo Sostenible, Ética y APA 7ma.</div>
+                    </button>
+
+                    <button type="button" data-area="Investigación, integración y práctica profesional" class="text-left bg-white p-4 rounded-xl border border-rose-300 hover:border-rose-500 hover:shadow-md transition">
+                        <div class="font-bold text-slate-900 text-sm">🎓 Investigación y Práctica Profesional</div>
+                        <div class="text-xs text-slate-600 mt-1">Seminario de Titulación I, Introducción a la Práctica Profesional y Práctica Profesional I.</div>
+                    </button>
+                </div>
+            </div>
+
             <div id="gridCapsulas" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
         </section>
 
@@ -274,7 +316,7 @@
                 </div>
 
                 <p class="text-slate-700 leading-relaxed text-sm sm:text-base">
-                    El proyecto <strong>UMA-LTIC</strong> es una iniciativa de la Licenciatura en Tecnologías de la Información y la Comunicación de la <strong>Universidad Nacional Rosario Castellanos (UNRC)</strong>, enfocada en resolver las dificultades de aprendizaje detectadas en asignaturas de alta complejidad.
+                    El proyecto <strong>UMA-LTIC </strong> es una iniciativa de la Licenciatura en Tecnologías de la Información y la Comunicación de la <strong>Universidad Nacional Rosario Castellanos (UNRC)</strong>, enfocada en resolver las dificultades de aprendizaje detectadas en asignaturas de alta complejidad.
                 </p>
 
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
@@ -330,27 +372,8 @@
         <img id="imagenAmpliada" src="" alt="Imagen ampliada de la cápsula">
     </dialog>
 
-    <!-- Script original del proyecto: carga las cápsulas reales -->
+    <!-- La lista de cápsulas se genera automáticamente durante la validación y publicación. -->
     <script type="module" src="src/core/app.js"></script>
-
-    <!-- Scroll directo para el botón "Materias" hacia #areas-inicio -->
-    <script>
-        document.addEventListener('click', (e) => {
-            const btn = e.target.closest('[data-scroll]');
-            if (!btn) return;
-            const targetId = btn.dataset.scroll;
-            const mobileMenu = document.getElementById('mobileMenu');
-            if (mobileMenu) mobileMenu.classList.add('hidden');
-
-            setTimeout(() => {
-                const destino = document.getElementById(targetId);
-                if (destino) {
-                    destino.scrollIntoView({ behavior: 'smooth', block: 'start' });
-                }
-            }, 80);
-        });
-    </script>
-
     <noscript><p class="p-4 text-center">Activa JavaScript para explorar el catálogo y las actividades.</p></noscript>
 </body>
 </html>
