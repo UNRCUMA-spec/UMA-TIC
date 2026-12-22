@@ -12,7 +12,7 @@ export default {
         "Christensen",
         "Gestión"
     ],
-    "explicacion": "Cuando se habla de innovación, casi todo se llama «disruptivo». Sin embargo, la teoría de Clayton Christensen distingue entre dos caminos muy distintos: la innovación sostenida, que mejora lo que ya existe para los clientes principales, y la disruptiva, que empieza en segmentos desatendidos con algo más simple y barato.<br><br>La cápsula explica cada una, ofrece una pregunta práctica para distinguirlas (dónde empieza la innovación) y la ilustra con Netflix, que desplazó a Blockbuster, y con Uber, que según Christensen no es disruptivo. También advierte que el término suele usarse de forma incorrecta.<br><br>El ejercicio final es de arrastrar y soltar: cuatro descripciones y seis fichas, dos de ellas distractores. Se vincula con la materia de Gestión e Innovación Tecnológica y ayuda a analizar con criterio las estrategias de empresas de tecnología.",
+    "explicacion": "Cuando se habla de innovación, casi todo se llama «disruptivo». Sin embargo, la teoría de Clayton Christensen distingue entre dos caminos muy distintos: la innovación sostenida, que mejora lo que ya existe para los clientes principales, y la disruptiva, que empieza en segmentos desatendidos con algo más simple y barato.<br><br>La innovación sostenida (o incremental) mejora los productos actuales para satisfacer a los clientes más exigentes y rentables. Puede ser un cambio pequeño o uno grande; su objetivo es venderles más a quienes ya compran.<br><br>La innovación disruptiva ocurre cuando una empresa pequeña, con menos recursos, empieza atendiendo segmentos que el líder descuida, con una oferta más simple y barata. Con el tiempo mejora, sube en el mercado y termina atrayendo a los clientes principales.<br><br>Pregunta dónde empieza la innovación. Si parte del mercado principal y mejora lo existente, es sostenida. Si parte de un extremo bajo o de clientes desatendidos y luego sube, es disruptiva.<br><br>Ejemplo disruptivo: Netflix pasó del alquiler de DVD por correo al video en streaming y desplazó a Blockbuster. Ejemplo no disruptivo según Christensen: Uber, porque entró directamente al mercado principal de los taxis y su servicio no era inferior.<br><br>Ojo: no toda novedad tecnológica es disruptiva. El término se usa con frecuencia de forma incorrecta.",
     "recursoHtml": "<img src=\"assets/visuales/gestion/innovacion-disruptiva-infografia.png\" alt=\"Infografía: Innovación disruptiva vs. incremental\" class=\"w-full rounded-xl border border-slate-200\">",
     "quiz": [
         {
@@ -92,17 +92,41 @@ export default {
 
     practicaUrl: "assets/visuales/gestion/innovacion-disruptiva.html",
 
-    // Coloca el botón de la práctica interactiva justo después del ejercicio (sección 3).
+    // Sustituye el bloque de preguntas por el acceso a la pantalla de ejercicios:
+    // todas las actividades (preguntas de repaso y práctica interactiva) viven allí.
     activar(contenedor) {
-        const ejercicio = contenedor.querySelector('.practice-question')?.closest('.space-y-3, section');
-        if (!ejercicio || contenedor.querySelector('[data-practica-interactiva]')) return;
+        const bloque = contenedor.querySelector('.practice-question')?.closest('#capsula-preguntas, .space-y-3, section');
+        if (!bloque || contenedor.querySelector('[data-practica-interactiva]')) return;
+        const texto = 'Pon a prueba lo aprendido en la pantalla de ejercicios: ahí están las actividades interactivas y las preguntas de repaso con retroalimentación.';
         const enlace = document.createElement('a');
         enlace.href = this.practicaUrl;
         enlace.target = '_blank';
         enlace.rel = 'noopener';
         enlace.dataset.practicaInteractiva = '';
-        enlace.className = 'mt-4 inline-block rounded-lg px-4 py-2 text-sm font-semibold text-white bg-slate-800 hover:bg-slate-900';
-        enlace.textContent = 'Abrir la práctica interactiva';
-        ejercicio.insertAdjacentElement('afterend', enlace);
+        enlace.textContent = 'Ir a los ejercicios';
+        if (bloque.id === 'capsula-preguntas') {
+            // Vista rediseñada: conserva el encabezado de sección.
+            bloque.innerHTML = `
+                <div class="capsule-section-heading">
+                    <span class="capsule-section-number">03</span>
+                    <div>
+                        <p class="text-xs font-bold uppercase tracking-[0.16em] text-vino-700">Practica lo aprendido</p>
+                        <h2 class="mt-1 text-xl font-bold text-slate-900 sm:text-2xl">Ejercicios</h2>
+                    </div>
+                </div>
+                <div class="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm"><p class="text-sm leading-relaxed text-slate-700">${texto}</p></div>`;
+            enlace.className = 'mt-4 inline-block rounded-lg px-4 py-2 text-sm font-semibold text-white bg-slate-800 hover:bg-slate-900';
+            bloque.querySelector('div.rounded-2xl').appendChild(enlace);
+        } else {
+            // Vista anterior.
+            bloque.innerHTML = `
+                <h3 class="text-base font-bold text-vino-900 flex items-center">
+                    <span class="bg-vino-800 text-white rounded-full w-6 h-6 inline-flex items-center justify-center text-xs mr-2">3</span>
+                    Ejercicios
+                </h3>
+                <div class="pl-8 space-y-3"><p class="text-sm text-slate-700 leading-relaxed">${texto}</p></div>`;
+            enlace.className = 'mt-2 ml-8 inline-block rounded-lg px-4 py-2 text-sm font-semibold text-white bg-slate-800 hover:bg-slate-900';
+            bloque.appendChild(enlace);
+        }
     }
 };
