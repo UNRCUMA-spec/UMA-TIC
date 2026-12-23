@@ -1,7 +1,6 @@
 export default {
     orden: 5,
 
-        id: 105,
         titulo: "Los 3 pilares de la sostenibilidad y los ODS",
         area: "Humanidades, ciencias sociales y formación ética",
         materia: "Desarrollo sostenible",

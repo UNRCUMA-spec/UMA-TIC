@@ -1,6 +1,5 @@
 export default {
 
-    "id": 21,
     "titulo": "La triple restricción: alcance, tiempo y costo",
     "area": "Gestión, innovación y administración tecnológica",
     "duracion": "7 min",
@@ -12,7 +11,7 @@ export default {
         "Tiempo",
         "Costo"
     ],
-    "explicacion": "Todo proyecto trabaja con límites. Cuánto se va a entregar (alcance), en cuánto tiempo y con qué presupuesto (costo) son tres variables conectadas: si una cambia, casi siempre afecta al menos a otra. A esa relación se le llama triple restricción.<br><br>La cápsula explica cada restricción y por qué no se pueden mover de forma independiente. Por ejemplo, adelantar la fecha de entrega sin recortar alcance suele exigir más recursos y, por tanto, más costo. Incluye un simulador para ver qué pasa cuando el tiempo no alcanza.<br><br>Termina con un ejercicio de arrastrar y soltar. Corresponde a Administración de Proyectos y da el vocabulario para negociar cambios con clientes y equipos.",
+    "explicacion": "Todo proyecto trabaja con límites. Cuánto se va a entregar (alcance), en cuánto tiempo y con qué presupuesto (costo) son tres variables conectadas: si una cambia, casi siempre afecta al menos a otra. A esa relación se le llama <b>triple restricción</b>. Desde una app hasta la renovación de una red, quien dirige el proyecto tiene que equilibrarlas.<br><br>El <b>alcance</b> es lo que se va a entregar: las funciones y el trabajo que incluye el proyecto. El <b>tiempo</b> es el plazo de entrega, es decir, el cronograma o la fecha límite. El <b>costo</b> es el dinero que se puede gastar: el presupuesto, que incluye al equipo.<br><br>La <b>calidad</b> va al centro porque depende de cómo se equilibren las tres. Si se aprieta una restricción sin ajustar las otras, la calidad es la que suele pagar. Por ejemplo, adelantar la fecha de entrega sin recortar alcance suele exigir más recursos y, por tanto, más costo.<br><br>Cuando el tiempo no alcanza, solo hay tres caminos y todos tienen un precio. <b>Recortar el alcance</b>: se entregan menos funciones; el costo no sube, pero el cliente recibe menos. <b>Ampliar el plazo</b>: se cumple el alcance, pero se retrasa la entrega y el equipo cuesta más semanas. <b>Agregar recursos</b>: se suma gente y se acorta el tiempo, pero sube el costo y no siempre rinde lo mismo. Si no se ajusta nada, el equipo trabaja con prisa y baja la calidad: más errores y más retrabajo.<br><br>Conocer esta relación da el vocabulario para negociar cambios con clientes y equipos: si cambias uno de los tres elementos, otro (o la calidad) tiene que moverse.",
     "recursoHtml": "<img src=\"assets/visuales/gestion/triplerestriccion.png\" alt=\"Infografía sobre la triple restricción de un proyecto\" class=\"w-full rounded-xl border border-slate-200\">",
     "quiz": [
         {
@@ -91,21 +90,46 @@ export default {
         }
     ],
     "imagenPortada": "assets/images/portadas/portada-triple-restriccion.png",
+    "mostrarPortadaCatalogo": true,
     "imagenAlt": "Triángulo con los tres límites de un proyecto: alcance, tiempo y costo",
 
     practicaUrl: "assets/visuales/gestion/triple-restriccion.html",
 
-    // Coloca el botón de la práctica interactiva justo después del ejercicio (sección 3).
+    // Sustituye el bloque de preguntas por el acceso a la pantalla de ejercicios:
+    // todas las actividades (preguntas de repaso y práctica interactiva) viven allí.
     activar(contenedor) {
-        const ejercicio = contenedor.querySelector('.practice-question')?.closest('.space-y-3, section');
-        if (!ejercicio || contenedor.querySelector('[data-practica-interactiva]')) return;
+        const bloque = contenedor.querySelector('.practice-question')?.closest('#capsula-preguntas, .space-y-3, section');
+        if (!bloque || contenedor.querySelector('[data-practica-interactiva]')) return;
+        const texto = 'Pon a prueba lo aprendido en la pantalla de ejercicios: ahí están las actividades interactivas y las preguntas de repaso con retroalimentación.';
         const enlace = document.createElement('a');
         enlace.href = this.practicaUrl;
         enlace.target = '_blank';
         enlace.rel = 'noopener';
         enlace.dataset.practicaInteractiva = '';
-        enlace.className = 'mt-4 inline-block rounded-lg px-4 py-2 text-sm font-semibold text-white bg-slate-800 hover:bg-slate-900';
-        enlace.textContent = 'Abrir la práctica interactiva';
-        ejercicio.insertAdjacentElement('afterend', enlace);
+        enlace.textContent = 'Ir a los ejercicios';
+        if (bloque.id === 'capsula-preguntas') {
+            // Vista rediseñada: conserva el encabezado de sección.
+            bloque.innerHTML = `
+                <div class="capsule-section-heading">
+                    <span class="capsule-section-number">03</span>
+                    <div>
+                        <p class="text-xs font-bold uppercase tracking-[0.16em] text-vino-700">Practica lo aprendido</p>
+                        <h2 class="mt-1 text-xl font-bold text-slate-900 sm:text-2xl">Ejercicios</h2>
+                    </div>
+                </div>
+                <div class="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm"><p class="text-sm leading-relaxed text-slate-700">${texto}</p></div>`;
+            enlace.className = 'mt-4 inline-block rounded-lg px-4 py-2 text-sm font-semibold text-white bg-slate-800 hover:bg-slate-900';
+            bloque.querySelector('div.rounded-2xl').appendChild(enlace);
+        } else {
+            // Vista anterior.
+            bloque.innerHTML = `
+                <h3 class="text-base font-bold text-vino-900 flex items-center">
+                    <span class="bg-vino-800 text-white rounded-full w-6 h-6 inline-flex items-center justify-center text-xs mr-2">3</span>
+                    Ejercicios
+                </h3>
+                <div class="pl-8 space-y-3"><p class="text-sm text-slate-700 leading-relaxed">${texto}</p></div>`;
+            enlace.className = 'mt-2 ml-8 inline-block rounded-lg px-4 py-2 text-sm font-semibold text-white bg-slate-800 hover:bg-slate-900';
+            bloque.appendChild(enlace);
+        }
     }
 };

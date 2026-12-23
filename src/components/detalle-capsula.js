@@ -5,12 +5,12 @@ import { renderRetoPractico, activarRetoPractico } from './reto-practico.js';
 import { activarRetroalimentacionPreguntas } from './preguntas.js';
 import { prepararImagenesCapsula, activarImagenesAmpliables } from './imagenes.js';
 
-export function verDetalleCapsula(id) {
+export function verDetalleCapsula(id, opcionesNavegacion = {}) {
     const cap = obtenerCapsula(id);
-    if(!cap) return;
+    if(!cap) return false;
     if(cap.urlAbrir) {
         window.location.href = cap.urlAbrir;
-        return;
+        return true;
     }
 
     const preguntasEjercicio = cap.quiz?.length ? cap.quiz : [{
@@ -58,8 +58,8 @@ export function verDetalleCapsula(id) {
                 </div>
             </header>
 
-            <div class="capsule-learning-layout grid gap-8 p-4 sm:p-7 lg:grid-cols-[minmax(0,1fr)_250px] lg:gap-10 lg:p-10">
-                <aside class="capsule-sidebar order-first space-y-4 lg:sticky lg:top-28 lg:order-last lg:self-start">
+            <div class="capsule-learning-layout grid grid-cols-[minmax(0,1fr)] gap-8 p-4 sm:p-7 lg:grid-cols-[minmax(0,1fr)_250px] lg:gap-10 lg:p-10">
+                <aside class="capsule-sidebar order-first min-w-0 space-y-4 lg:sticky lg:top-28 lg:order-last lg:self-start">
                     <nav aria-label="Contenido de la cápsula" class="rounded-2xl border border-slate-200 bg-slate-950 p-4 text-white shadow-lg shadow-slate-900/10">
                         <p class="mb-3 px-2 text-[11px] font-bold uppercase tracking-[0.18em] text-indigo-300">Ruta de aprendizaje</p>
                         <div class="flex gap-2 overflow-x-auto pb-1 lg:block lg:space-y-1 lg:overflow-visible">
@@ -291,7 +291,8 @@ export function verDetalleCapsula(id) {
     });
     activarImagenesAmpliables(contenedor);
     cap.activar?.(contenedor);
-    navegarA('capsula');
+    navegarA('capsula', { capsulaId: id, ...opcionesNavegacion });
+    return true;
 }
 
 function renderDetalleCapsulaAnterior(cap, preguntasEjercicio) {

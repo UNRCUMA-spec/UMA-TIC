@@ -1,7 +1,6 @@
 export default {
     orden: 13,
 
-        id: 113,
         titulo: "Ciudadanía activa y ética comunitaria",
         area: "Humanidades, ciencias sociales y formación ética",
         materia: "Responsabilidad social",

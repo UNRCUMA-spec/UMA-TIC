@@ -1,6 +1,5 @@
 export default {
     orden: 17,
-    id: 117,
     titulo: "Cultura de paz y mediación de conflictos",
     area: "Humanidades, ciencias sociales y formación ética",
     materia: "Responsabilidad social",

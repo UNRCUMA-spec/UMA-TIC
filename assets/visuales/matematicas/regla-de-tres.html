@@ -104,7 +104,13 @@ footer{text-align:center;color:var(--gris);padding:20px 8px}
 @media(max-width:560px){.dd-fila{grid-template-columns:1fr}.dd-cab{flex-direction:column;align-items:flex-start}}
 </style>
 <style>.ref{padding-left:2em;text-indent:-2em;margin:0 0 10px}.ref a{word-break:break-all}</style>
-</head>
+<style>
+.rq{margin-top:18px}.rq h3{font-size:1.05rem;margin:0 0 6px;color:#1e293b}.rq .rqn{display:inline-block;background:#fbf1d4;border:1px solid #b8860b;color:#1e293b;border-radius:999px;padding:2px 10px;font-size:.8rem;font-weight:bold;margin-bottom:8px}
+.rq .rqq{border:2px solid #e2e8f0;border-radius:14px;padding:14px;margin:12px 0;background:#fff}.rq .rqo{display:grid;gap:8px;grid-template-columns:1fr 1fr}
+.rq .rqo button{font:inherit;text-align:left;padding:10px 12px;background:#f1f5f9;color:#1e293b;border:2px solid #cbd5e1;border-radius:10px;cursor:pointer;margin:0;font-weight:normal}
+.rq .rqo button:hover{background:#fbf1d4;border-color:#b8860b}.rq .rqo button.ok{background:#e7f6ec;border-color:#15803d}.rq .rqo button.no{background:#fdecec;border-color:#b91c1c}
+.rq .rqf{margin:10px 0 0;font-size:.95rem}.rq .rqf.ok{color:#166534}.rq .rqf.no{color:#991b1b}@media(max-width:700px){.rq .rqo{grid-template-columns:1fr}}
+</style></head>
 <body>
 <main class="wrap">
 
@@ -114,60 +120,16 @@ footer{text-align:center;color:var(--gris);padding:20px 8px}
   <p>Aprende a resolver problemas de descargas, datos e impresiones con una sola operación.</p>
 </header>
 
-<section class="panel">
-  <h2>1. ¿Qué es la regla de tres?</h2>
-  <p>Es un método para encontrar un valor desconocido <b>(X)</b> cuando conocemos tres datos que se relacionan de forma proporcional.</p>
-  <p>Se llama <b>directa</b> cuando, al aumentar una cantidad, la otra también aumenta en la misma proporción.</p>
-  <div class="formula">Regla de tres directa: <b>X = (B × C) ÷ A</b></div>
-  <p>Ejemplo: si 5 fotos pesan 20 MB, ¿cuánto pesan 12 fotos?</p>
-  <table class="tabla">
-    <thead><tr><th>Fotos</th><th>Peso (MB)</th></tr></thead>
-    <tbody>
-      <tr><td>5 (A)</td><td>20 (B)</td></tr>
-      <tr><td>12 (C)</td><td><b>X</b></td></tr>
-    </tbody>
-  </table>
-  <p>X = (20 × 12) ÷ 5 = 240 ÷ 5 = <b>48 MB</b>.</p>
-</section>
 
-<section class="panel">
-  <h2>2. Regla de tres inversa</h2>
-  <p>Se usa cuando, al aumentar una cantidad, la otra <b>disminuye</b>. Por ejemplo, más velocidad significa menos tiempo de espera.</p>
-  <div class="formula">Regla de tres inversa: <b>X = (A × B) ÷ C</b></div>
-  <p>Ejemplo: con 3 técnicos se configuran los equipos de un laboratorio en 8 horas. ¿Cuánto tardarán 6 técnicos?</p>
-  <p>X = (3 × 8) ÷ 6 = 24 ÷ 6 = <b>4 horas</b>.</p>
-  <p class="consejo"><b>Cómo distinguirla:</b> si más es más, es directa. Si más es menos, es inversa.</p>
-</section>
 
-<section class="panel">
-  <h2>3. Regla de tres aplicada a las TIC</h2>
-  <div class="cards">
-    <article>
-      <span>📶</span>
-      <h3>Consumo de datos</h3>
-      <p>Un plan ofrece 2 GB por $100. ¿Cuánto cuestan 5 GB?</p>
-      <p class="example">(100 × 5) ÷ 2 = $250</p>
-      <b>Costo: $250</b>
-    </article>
-    <article>
-      <span>🖨️</span>
-      <h3>Impresiones</h3>
-      <p>Una impresora hace 30 hojas en 5 minutos. ¿Cuántas hace en 20 minutos?</p>
-      <p class="example">(30 × 20) ÷ 5 = 120</p>
-      <b>Imprime 120 hojas.</b>
-    </article>
-    <article>
-      <span>⬇️</span>
-      <h3>Descarga (inversa)</h3>
-      <p>A 10 Mbps un archivo tarda 60 s. ¿Y a 20 Mbps?</p>
-      <p class="example">(10 × 60) ÷ 20 = 30 s</p>
-      <b>Tarda 30 segundos.</b>
-    </article>
-  </div>
-</section>
 
+
+
+
+
+<section class="panel"><h2>Vamos a practicar</h2><p>Vamos a practicar con los siguientes ejercicios. Resuélvelos en el orden que prefieras y revisa la retroalimentación de cada uno para saber qué reforzar.</p></section>
 <section class="panel">
-  <h2>4. Prueba tu propio cálculo</h2>
+  <h2>Ejercicio 1. Prueba tu propio cálculo</h2>
   <p>Elige el tipo de regla de tres e introduce los tres datos conocidos.</p>
   <form id="calc">
     <label for="tipo">Tipo de regla de tres</label>
@@ -195,7 +157,7 @@ footer{text-align:center;color:var(--gris);padding:20px 8px}
     <div class="dd-cab">
       <div>
         <p class="etiqueta tag">PON A PRUEBA LO APRENDIDO</p>
-        <h2 id="dd-titulo">5. Arrastra la respuesta de cada problema</h2>
+        <h2 id="dd-titulo">Ejercicio 2. Arrastra la respuesta de cada problema</h2>
       </div>
       <span id="dd-progreso" class="dd-progreso">Colocadas 0 de 0</span>
     </div>
@@ -211,8 +173,9 @@ footer{text-align:center;color:var(--gris);padding:20px 8px}
     <div id="dd-estado" class="dd-estado" aria-live="polite"></div>
   </section>
 
-<section class="panel"><h2>Referencias</h2><p class="ref">Builes Grisales, J. D. (s. f.). <i>La magia de la regla de tres</i>. Institución Universitaria Pascual Bravo. <a href="https://prometeo.matem.unam.mx/recursos/VariosNiveles/iCartesiLibri/pdfs/La_Magia_de_la_Regla_de_Tres.pdf" target="_blank" rel="noopener">https://prometeo.matem.unam.mx/recursos/VariosNiveles/iCartesiLibri/pdfs/La_Magia_de_la_Regla_de_Tres.pdf</a></p><p class="ref">Secretaría de Educación Pública. (s. f.). <i>¿Qué es la proporcionalidad directa?</i> [Ficha de 5.º de primaria, campo formativo Saberes y pensamiento científico]. <a href="https://educacionbasica.sep.gob.mx/wp-content/uploads/2024/07/Fichero_5%C2%B0_%C2%BFQue-es-la-proporcionalidad-directa_.pdf" target="_blank" rel="noopener">https://educacionbasica.sep.gob.mx/wp-content/uploads/2024/07/Fichero_5%C2%B0_%C2%BFQue-es-la-proporcionalidad-directa_.pdf</a></p></section>
-<footer><b>Recuerda:</b> primero identifica si la relación es directa o inversa, y después aplica la fórmula que corresponde.</footer>
+
+<section class="panel rq"><h2>Ejercicio 3. Preguntas de repaso</h2><p style="color:#475569">Elige la opción correcta en cada pregunta y lee la retroalimentación.</p><div id="rq-lista"></div></section>
+<footer>Cápsula UMA-TIC · UNRC</footer>
 
 </main>
 
@@ -438,5 +401,14 @@ const DD_FRASES = ["¡Excelente trabajo! Colocaste todas las respuestas correcta
   pintar();
 })();
 </script>
-</body>
+<script>
+(function(){const Q=[{"pregunta": "Si 5 fotos pesan 20 MB, ¿cuánto pesarán 12 fotos del mismo tamaño?", "opciones": ["60 MB", "48 MB", "40 MB", "240 MB"], "respuestaCorrecta": 1, "retroalimentacionCorrecta": "Correcto: 20 ÷ 5 = 4 MB por foto, y 4 × 12 = 48 MB.", "retroalimentacionIncorrecta": "Calcula cuánto pesa una foto (20 ÷ 5 = 4 MB) y multiplica por 12."}, {"pregunta": "Si 3 GB de datos cuestan $90, ¿cuánto cuestan 5 GB al mismo precio?", "opciones": ["$150", "$120", "$180", "$450"], "respuestaCorrecta": 0, "retroalimentacionCorrecta": "Correcto: cada GB cuesta $30, y 30 × 5 = $150.", "retroalimentacionIncorrecta": "Cada GB cuesta 90 ÷ 3 = $30; multiplica por 5 GB."}, {"pregunta": "Si una cantidad aumenta y la otra disminuye en la misma proporción, ¿qué regla de tres se usa?", "opciones": ["Ninguna", "Directa", "Compuesta", "Inversa"], "respuestaCorrecta": 3, "retroalimentacionCorrecta": "Correcto: cuando una sube y la otra baja, la proporción es inversa.", "retroalimentacionIncorrecta": "Si ambas suben juntas es directa; si una sube y la otra baja, es inversa."}, {"pregunta": "Una descarga tarda 10 minutos a 4 MB/s. ¿Cuánto tardaría a 8 MB/s?", "opciones": ["10 minutos", "5 minutos", "20 minutos", "2.5 minutos"], "respuestaCorrecta": 1, "retroalimentacionCorrecta": "Correcto: al doblar la velocidad, el tiempo se reduce a la mitad (regla inversa).", "retroalimentacionIncorrecta": "Más velocidad significa menos tiempo (proporción inversa): si la velocidad se duplica, el tiempo baja a la mitad."}, {"pregunta": "Cuatro impresoras terminan un trabajo en 6 horas. ¿Cuánto tardarían 8 impresoras?", "opciones": ["3 horas", "12 horas", "1.5 horas", "6 horas"], "respuestaCorrecta": 0, "retroalimentacionCorrecta": "Correcto: al duplicar las impresoras, el tiempo se reduce a la mitad.", "retroalimentacionIncorrecta": "Con el doble de impresoras el trabajo tarda la mitad del tiempo (proporción inversa)."}],box=document.getElementById('rq-lista');
+Q.forEach((q,i)=>{const d=document.createElement('div');d.className='rqq';
+ d.innerHTML='<span class="rqn">Pregunta '+(i+1)+' de '+Q.length+'</span><p style="margin:0 0 10px;font-weight:bold"></p><div class="rqo"></div><p class="rqf" role="status" aria-live="polite" hidden></p>';
+ d.querySelector('p').textContent=q.pregunta;const o=d.querySelector('.rqo'),f=d.querySelector('.rqf');
+ q.opciones.forEach((t,j)=>{const b=document.createElement('button');b.type='button';b.textContent=t;
+  b.addEventListener('click',()=>{const ok=j===q.respuestaCorrecta;o.querySelectorAll('button').forEach(x=>x.classList.remove('ok','no'));b.classList.add(ok?'ok':'no');
+   f.textContent=ok?q.retroalimentacionCorrecta:q.retroalimentacionIncorrecta;f.className='rqf '+(ok?'ok':'no');f.hidden=false});o.appendChild(b)});
+ box.appendChild(d)});})();
+</script></body>
 </html>

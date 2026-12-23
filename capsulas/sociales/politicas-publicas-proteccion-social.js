@@ -1,6 +1,5 @@
 export default {
     orden: 20,
-    id: 120,
     titulo: "Políticas públicas y protección social",
     area: "Humanidades, ciencias sociales y formación ética",
     materia: "Desarrollo sostenible",

@@ -1,6 +1,5 @@
 export default {
 
-    "id": 23,
     "titulo": "Matriz de Eisenhower: priorizar lo urgente y lo importante",
     "area": "Gestión, innovación y administración tecnológica",
     "duracion": "9 min",
@@ -11,7 +10,7 @@ export default {
         "Priorización",
         "Productividad"
     ],
-    "explicacion": "Cuando todo parece urgente, es difícil decidir por dónde empezar. La matriz de Eisenhower ayuda a ordenar las tareas con dos preguntas: ¿es urgente? y ¿es importante?<br><br>Las respuestas dejan cuatro cuadrantes: lo urgente e importante se hace primero; lo importante pero no urgente se programa; lo urgente pero poco importante se delega; y lo que no es urgente ni importante se elimina. La cápsula muestra cada cuadrante con ejemplos de la vida académica y laboral.<br><br>Incluye un ejercicio de arrastrar y soltar y una actividad para armar tu propia matriz. Corresponde a Habilidades Gerenciales y sirve para organizar entregas, proyectos y tiempo personal.",
+    "explicacion": "Cuando todo parece urgente, es difícil decidir por dónde empezar. La matriz de Eisenhower ayuda a ordenar las tareas con dos preguntas: ¿es urgente? y ¿es importante?<br><br>Lo <b>urgente</b> exige acción inmediata y tiene consecuencias claras si se espera. Lo <b>importante</b> acerca a tus metas a largo plazo y puede no pedir atención inmediata. La matriz cruza las dos ideas y deja cuatro cuadrantes, cada uno con una acción.<br><br><b>Urgente e importante: hacer primero.</b> Actúa ya; tiene fecha límite cercana y consecuencias claras. <b>Importante, no urgente: programar.</b> Reserva un día y una hora para hacerla; aquí están tus metas a largo plazo. <b>Urgente, no importante: delegar.</b> Pásala a otra persona si se puede, o resuélvela rápido sin dedicarle mucho tiempo. <b>Ni urgente ni importante: eliminar.</b> Quítala de la lista o déjala para el final.<br><br>Un mismo asunto puede cambiar de cuadrante según tu situación, por eso la matriz sirve para decidir, no para memorizar respuestas. Lo urgente llama tu atención; lo importante construye tus metas. Sirve para organizar entregas, proyectos y tiempo personal.",
     "recursoHtml": "<img src=\"assets/visuales/gestion/matrizeisenhower.png\" alt=\"Infografía de la matriz de Eisenhower\" class=\"w-full rounded-xl border border-slate-200\">",
     "quiz": [
         {
@@ -86,21 +85,46 @@ export default {
         }
     ],
     "imagenPortada": "assets/images/portadas/portada-matriz-eisenhower.png",
+    "mostrarPortadaCatalogo": true,
     "imagenAlt": "Matriz de dos por dos con los cuadrantes hacer, programar, delegar y eliminar",
 
     practicaUrl: "assets/visuales/gestion/matriz-eisenhower.html",
 
-    // Coloca el botón de la práctica interactiva justo después del ejercicio (sección 3).
+    // Sustituye el bloque de preguntas por el acceso a la pantalla de ejercicios:
+    // todas las actividades (preguntas de repaso y práctica interactiva) viven allí.
     activar(contenedor) {
-        const ejercicio = contenedor.querySelector('.practice-question')?.closest('.space-y-3, section');
-        if (!ejercicio || contenedor.querySelector('[data-practica-interactiva]')) return;
+        const bloque = contenedor.querySelector('.practice-question')?.closest('#capsula-preguntas, .space-y-3, section');
+        if (!bloque || contenedor.querySelector('[data-practica-interactiva]')) return;
+        const texto = 'Pon a prueba lo aprendido en la pantalla de ejercicios: ahí están las actividades interactivas y las preguntas de repaso con retroalimentación.';
         const enlace = document.createElement('a');
         enlace.href = this.practicaUrl;
         enlace.target = '_blank';
         enlace.rel = 'noopener';
         enlace.dataset.practicaInteractiva = '';
-        enlace.className = 'mt-4 inline-block rounded-lg px-4 py-2 text-sm font-semibold text-white bg-slate-800 hover:bg-slate-900';
-        enlace.textContent = 'Abrir la práctica interactiva';
-        ejercicio.insertAdjacentElement('afterend', enlace);
+        enlace.textContent = 'Ir a los ejercicios';
+        if (bloque.id === 'capsula-preguntas') {
+            // Vista rediseñada: conserva el encabezado de sección.
+            bloque.innerHTML = `
+                <div class="capsule-section-heading">
+                    <span class="capsule-section-number">03</span>
+                    <div>
+                        <p class="text-xs font-bold uppercase tracking-[0.16em] text-vino-700">Practica lo aprendido</p>
+                        <h2 class="mt-1 text-xl font-bold text-slate-900 sm:text-2xl">Ejercicios</h2>
+                    </div>
+                </div>
+                <div class="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm"><p class="text-sm leading-relaxed text-slate-700">${texto}</p></div>`;
+            enlace.className = 'mt-4 inline-block rounded-lg px-4 py-2 text-sm font-semibold text-white bg-slate-800 hover:bg-slate-900';
+            bloque.querySelector('div.rounded-2xl').appendChild(enlace);
+        } else {
+            // Vista anterior.
+            bloque.innerHTML = `
+                <h3 class="text-base font-bold text-vino-900 flex items-center">
+                    <span class="bg-vino-800 text-white rounded-full w-6 h-6 inline-flex items-center justify-center text-xs mr-2">3</span>
+                    Ejercicios
+                </h3>
+                <div class="pl-8 space-y-3"><p class="text-sm text-slate-700 leading-relaxed">${texto}</p></div>`;
+            enlace.className = 'mt-2 ml-8 inline-block rounded-lg px-4 py-2 text-sm font-semibold text-white bg-slate-800 hover:bg-slate-900';
+            bloque.appendChild(enlace);
+        }
     }
 };

@@ -1,6 +1,5 @@
 export default {
     orden: 18,
-    id: 118,
     titulo: "Globalización y derechos humanos",
     area: "Humanidades, ciencias sociales y formación ética",
     materia: "Responsabilidad social",

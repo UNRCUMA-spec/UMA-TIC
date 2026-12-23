@@ -17,6 +17,22 @@ export const AREAS = Object.freeze({
 
 const rutaWeb = ruta => ruta.split(path.sep).join('/');
 
+/**
+ * La ruta del módulo es la única fuente del ID: no requiere reservar números.
+ * capsulas/programacion/git-github.js -> programacion/git-github
+ * Conserva área y subcarpetas para distinguir nombres iguales en otras rutas.
+ * Acepta separadores de Windows, pero publica siempre IDs con barras `/`.
+ * Renombrar o mover el archivo cambia su ID; editar el contenido no lo cambia.
+ */
+export function generarIdCapsula(ruta) {
+    const normalizada = typeof ruta === 'string' ? ruta.replaceAll('\\', '/') : '';
+    // Las mismas convenciones de nombres funcionan en Windows, Linux y data-*.
+    if (!/^capsulas\/(?:[a-z0-9]+(?:-[a-z0-9]+)*\/)+[a-z0-9]+(?:-[a-z0-9]+)*\.js$/.test(normalizada)) {
+        throw new Error('La ruta debe ser capsulas/<area>/<nombre>.js, con segmentos en minúsculas, números y guiones.');
+    }
+    return normalizada.slice('capsulas/'.length, -'.js'.length);
+}
+
 export async function listarArchivos(directorio) {
     const entradas = await readdir(directorio, { withFileTypes: true });
     const grupos = await Promise.all(entradas.map(async entrada => {
@@ -37,7 +53,13 @@ export async function descubrirCapsulas(raiz = RAIZ) {
         const ruta = rutaWeb(path.relative(raiz, archivo));
         try {
             const modulo = await import(`${pathToFileURL(archivo).href}?contenido=${huella}`);
-            return { ruta, capsula: modulo.default };
+            const contenidoCapsula = modulo.default;
+            // Copiamos el objeto sin mutar el módulo ni perder sus funciones.
+            // El ID calculado prevalece incluso si se copió un id manual antiguo.
+            const capsula = contenidoCapsula && typeof contenidoCapsula === 'object' && !Array.isArray(contenidoCapsula)
+                ? { ...contenidoCapsula, id: generarIdCapsula(ruta) }
+                : contenidoCapsula;
+            return { ruta, capsula };
         } catch (error) {
             throw new Error(`${ruta}: no se pudo cargar el módulo: ${error.message}`, { cause: error });
         }
@@ -47,6 +69,7 @@ export async function descubrirCapsulas(raiz = RAIZ) {
         || (a.ruta < b.ruta ? -1 : a.ruta > b.ruta ? 1 : 0));
 }
 
+// Recibe las entradas descubiertas, cuyo ID de ruta ya fue asignado.
 export function validarCapsulas(entradas) {
     const errores = [];
     const ids = new Map();
@@ -58,14 +81,19 @@ export function validarCapsulas(entradas) {
             fallo('el módulo debe exportar por defecto un objeto de cápsula.');
             continue;
         }
-        if (!Number.isSafeInteger(capsula.id) || capsula.id < 1) fallo('id debe ser un entero positivo.');
-        else if (ids.has(capsula.id)) fallo(`id ${capsula.id} duplicado; ya existe en ${ids.get(capsula.id)}.`);
-        else ids.set(capsula.id, ruta);
+        try {
+            const id = generarIdCapsula(ruta);
+            if (capsula.id !== id) fallo(`id debe ser el generado desde la ruta: ${id}. Ejecuta npm run catalogo.`);
+            if (ids.has(id)) fallo(`id ${id} duplicado; ya existe en ${ids.get(id)}.`);
+            else ids.set(id, ruta);
+        } catch (error) {
+            fallo(error.message);
+        }
 
         for (const campo of ['titulo', 'area', 'duracion', 'nivel', 'formato', 'explicacion']) {
             if (typeof capsula[campo] !== 'string' || !capsula[campo].trim()) fallo(`${campo} debe ser un texto no vacío.`);
         }
-        const categoria = ruta.split('/')[1];
+        const categoria = ruta.replaceAll('\\', '/').split('/')[1];
         if (!AREAS[categoria]) fallo(`categoría desconocida: ${categoria}.`);
         else if (capsula.area !== AREAS[categoria]) fallo(`area debe coincidir con la categoría ${categoria}: ${AREAS[categoria]}.`);
         if (!Array.isArray(capsula.tags) || capsula.tags.some(tag => typeof tag !== 'string' || !tag.trim())) fallo('tags debe ser un arreglo de textos no vacíos.');
@@ -106,7 +134,9 @@ export function crearCatalogo(entradas, destino = 'src/services/catalogo-generad
         lineas.push(`import capsula${indice} from ${JSON.stringify(relativa)};`);
     });
     lineas.push('', 'export const listaCapsulas = [');
-    entradas.forEach((_, indice) => lineas.push(`    capsula${indice},`));
+    // El navegador recibe el mismo ID que se validó en Node.js, sin ejecutar
+    // scripts de descubrimiento ni pedir al colaborador que declare el campo.
+    entradas.forEach(({ ruta }, indice) => lineas.push(`    { ...capsula${indice}, id: ${JSON.stringify(generarIdCapsula(ruta))} },`));
     lineas.push('];', '');
     return lineas.join('\n');
 }

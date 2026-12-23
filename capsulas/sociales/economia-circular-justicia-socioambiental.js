@@ -1,6 +1,5 @@
 export default {
     orden: 19,
-    id: 119,
     titulo: "Economía circular y justicia socioambiental",
     area: "Humanidades, ciencias sociales y formación ética",
     materia: "Desarrollo sostenible",

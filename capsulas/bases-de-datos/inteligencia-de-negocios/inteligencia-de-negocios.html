@@ -1,0 +1,833 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Cápsula UMA-TIC: Inteligencia de Negocios (BI) y Data Warehousing</title>
+    <style>
+        /* Reset y estilos base responsivos */
+        * { box-sizing: border-box; }
+        body {
+            margin: 0;
+            font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+            background: #f4f5f9;
+            color: #1e293b;
+            line-height: 1.55;
+        }
+        code, pre {
+            font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+        }
+        /* Barra institucional limpia (sin botones de navegación extra) */
+        .topbar {
+            background: #ffffff;
+            border-bottom: 1px solid #e2e8f0;
+            padding: 12px 20px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+        }
+        .brand { display: flex; align-items: center; gap: 10px; }
+        .brand-badge {
+            width: 38px; height: 38px; border-radius: 10px;
+            background: #6b1d3a; color: #ffffff; font-weight: 800;
+            display: grid; place-items: center; font-size: 13px;
+        }
+        .brand-title { font-weight: 800; font-size: 16px; color: #0f172a; }
+        .brand-sub { font-size: 12px; color: #64748b; }
+        .container { max-width: 1040px; margin: 24px auto; padding: 0 16px 40px; }
+        /* Portada */
+        .hero {
+            background: linear-gradient(135deg, #0f172a 0%, #3b0764 55%, #6b1d3a 100%);
+            color: #ffffff; border-radius: 20px; padding: 28px;
+            display: grid; grid-template-columns: 1.4fr 1fr; gap: 20px;
+            align-items: center; box-shadow: 0 10px 25px rgba(15, 23, 42, 0.15);
+            margin-bottom: 20px;
+        }
+        @media (max-width: 768px) { .hero { grid-template-columns: 1fr; padding: 20px; } }
+        .tag-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; }
+        .chip {
+            font-size: 11px; font-weight: 700; padding: 4px 10px;
+            border-radius: 999px; background: rgba(255,255,255,0.14); color: #f8fafc;
+        }
+        .hero h1 { margin: 0 0 8px; font-size: 23px; line-height: 1.25; }
+        .hero p { margin: 0; font-size: 14px; color: #e2e8f0; }
+        /* Tarjetas y grillas */
+        .card {
+            background: #ffffff; border: 1px solid #e2e8f0; border-radius: 16px;
+            padding: 20px; margin-bottom: 18px; box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+        }
+        .card h2 {
+            margin: 0 0 12px; font-size: 18px; color: #4c1d95;
+            border-bottom: 1px solid #f1f5f9; padding-bottom: 8px;
+        }
+        .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+        @media (max-width: 720px) { .grid-2 { grid-template-columns: 1fr; } }
+        .concept-card {
+            background: #faf5ff; border: 1px solid #e9d5ff;
+            border-left: 4px solid #6b21a8; border-radius: 12px; padding: 14px;
+        }
+        .concept-card h3 { margin: 4px 0 6px; font-size: 14px; color: #0f172a; }
+        /* Tarjetas de los 5 ejemplos reales */
+        .example-list { display: flex; flex-direction: column; gap: 12px; margin-top: 10px; }
+        .example-item {
+            border: 1px solid #e2e8f0;
+            border-left: 4px solid #7e22ce;
+            border-radius: 12px;
+            padding: 14px 16px;
+            background: #ffffff;
+        }
+        .example-header {
+            display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+            gap: 8px; margin-bottom: 6px;
+        }
+        .example-badge {
+            font-size: 11px; font-weight: 800; padding: 3px 10px;
+            border-radius: 999px; background: #f3e8ff; color: #581c87;
+        }
+        .example-impact {
+            font-size: 11px; font-weight: 700; padding: 3px 10px;
+            border-radius: 999px; background: #ecfdf5; color: #065f46; border: 1px solid #a7f3d0;
+        }
+        .table-wrap { overflow-x: auto; border: 1px solid #e2e8f0; border-radius: 12px; margin-top: 14px; }
+        table { width: 100%; border-collapse: collapse; font-size: 12px; background: #ffffff; }
+        th { background: #4c1d95; color: #ffffff; padding: 9px 12px; text-align: left; }
+        td { padding: 9px 12px; border-bottom: 1px solid #f1f5f9; }
+        /* Simulador ETL -> DW -> BI */
+        .sim-btns { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+        .sim-btn {
+            padding: 8px 14px; border-radius: 10px; border: 1px solid #cbd5e1;
+            background: #f8fafc; color: #1e293b; font-size: 12px; font-weight: 700; cursor: pointer;
+        }
+        .sim-btn.active { background: #5b21b6; color: #ffffff; border-color: #5b21b6; }
+        .sim-grid { display: grid; grid-template-columns: 1.25fr 1fr; gap: 14px; }
+        @media (max-width: 768px) { .sim-grid { grid-template-columns: 1fr; } }
+        pre {
+            background: #0f172a; color: #ddd6fe; padding: 14px;
+            border-radius: 12px; font-size: 12px; overflow-x: auto; margin: 6px 0 0;
+        }
+        .metric-box {
+            background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 12px; padding: 14px;
+        }
+        /* Emparejamiento y relacionar columnas */
+        .match-grid { display: grid; grid-template-columns: 1fr 1.15fr; gap: 16px; }
+        @media (max-width: 768px) { .match-grid { grid-template-columns: 1fr; } }
+        .bank-box {
+            border: 1.5px dashed #a855f7; background: #faf5ff; border-radius: 12px;
+            padding: 12px; display: flex; flex-direction: column; gap: 8px; min-height: 180px;
+        }
+        .drag-chip {
+            background: #ffffff; border: 1.5px solid #7e22ce; border-radius: 10px;
+            padding: 10px 12px; font-size: 12px; font-weight: 600; cursor: grab; user-select: none;
+        }
+        .drag-chip.selected { background: #f3e8ff; box-shadow: 0 0 0 3px rgba(126, 34, 206, 0.25); }
+        .slot-card {
+            border: 1.5px dashed #cbd5e1; border-radius: 12px; padding: 10px;
+            margin-bottom: 10px; background: #ffffff;
+        }
+        .slot-card.drag-over { border-color: #7e22ce; background: #faf5ff; }
+        .slot-area { min-height: 38px; background: #f8fafc; border-radius: 8px; padding: 6px; margin-top: 6px; }
+        .col-pair-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 10px; }
+        @media (max-width: 720px) { .col-pair-grid { grid-template-columns: 1fr; } }
+        .col-item {
+            display: flex; align-items: center; justify-content: space-between; gap: 8px;
+            width: 100%; text-align: left; padding: 10px 12px; margin-bottom: 8px;
+            border-radius: 10px; border: 1.5px solid #cbd5e1; background: #ffffff;
+            font-size: 12px; font-weight: 600; cursor: pointer; transition: all 0.15s ease;
+        }
+        .col-item:hover { border-color: #7e22ce; background: #faf5ff; }
+        .col-item.active-left { border-color: #6b21a8; background: #f3e8ff; box-shadow: 0 0 0 3px rgba(107, 33, 168, 0.2); }
+        .col-item.paired { border-color: #059669; background: #ecfdf5; color: #065f46; }
+        .pair-badge {
+            display: inline-block; padding: 2px 8px; border-radius: 999px;
+            background: #6b21a8; color: #ffffff; font-size: 11px; font-weight: 700; flex-shrink: 0;
+        }
+        .pair-badge.hidden { display: none !important; }
+        .btn-main {
+            padding: 9px 16px; border-radius: 10px; border: none;
+            background: #6b21a8; color: #ffffff; font-size: 12px; font-weight: 700; cursor: pointer;
+        }
+        .btn-sec {
+            padding: 9px 16px; border-radius: 10px; border: 1px solid #cbd5e1;
+            background: #ffffff; color: #1e293b; font-size: 12px; font-weight: 700; cursor: pointer;
+        }
+        .quiz-opt {
+            display: block; width: 100%; text-align: left; padding: 10px 14px;
+            margin-bottom: 8px; border-radius: 10px; border: 1px solid #cbd5e1;
+            background: #ffffff; font-size: 13px; cursor: pointer;
+        }
+        .quiz-opt:hover { background: #faf5ff; border-color: #7e22ce; }
+        .cloze-select {
+            padding: 4px 8px;
+            border-radius: 8px;
+            border: 1.5px solid #7e22ce;
+            background: #faf5ff;
+            color: #4c1d95;
+            font-weight: 700;
+            font-size: 12px;
+            margin: 0 4px;
+        }
+        .tf-group { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+        .tf-btn {
+            padding: 7px 14px; border-radius: 9px; border: 1.5px solid #cbd5e1;
+            background: #ffffff; font-size: 12px; font-weight: 700; cursor: pointer;
+        }
+        .tf-btn.selected-tf { border-color: #6b21a8; background: #f3e8ff; color: #4c1d95; }
+        .feedback { padding: 10px 12px; border-radius: 10px; font-size: 12px; font-weight: 600; margin-top: 8px; }
+        .ok { background: #ecfdf5; color: #065f46; border: 1px solid #a7f3d0; }
+        .err { background: #fef2f2; color: #991b1b; border: 1px solid #fecaca; }
+        .hidden { display: none; }
+        .refs { background: #0f172a; color: #e2e8f0; border-radius: 16px; padding: 20px; font-size: 12px; }
+        .refs h3 { margin: 0 0 10px; font-size: 15px; color: #ffffff; }
+        .refs ul { margin: 0; padding-left: 18px; }
+        .refs li { margin-bottom: 6px; }
+    </style>
+</head>
+<body>
+    <header class="topbar">
+        <div class="brand">
+            <div class="brand-badge">UMA</div>
+            <div>
+                <div class="brand-title">UMA-TIC • UNRC</div>
+                <div class="brand-sub">Sistemas de Información • Datos, Sistemas de Información e IA</div>
+            </div>
+        </div>
+    </header>
+
+    <main class="container">
+        <!-- Portada -->
+        <section class="hero">
+            <div>
+                <div class="tag-row">
+                    <span class="chip">Sistemas de Información</span>
+                    <span class="chip">12 min • Intermedio</span>
+                </div>
+                <h1>Inteligencia de Negocios (BI), Data Warehousing y Toma de Decisiones</h1>
+                <p>Descubre cómo las organizaciones transforman datos históricos dispersos mediante procesos <strong>ETL</strong>, almacenes de datos y tableros analíticos (KPIs) para tomar decisiones estratégicas basadas en evidencia.</p>
+            </div>
+            <div style="text-align:center;">
+                <svg viewBox="0 0 280 150" style="width:100%;max-width:280px;height:auto;" role="img" aria-label="Arquitectura ETL hacia Data Warehouse y Tableros BI">
+                    <rect x="10" y="12" width="260" height="126" rx="14" fill="rgba(15,23,42,0.55)" stroke="rgba(255,255,255,0.22)" />
+                    <rect x="22" y="34" width="54" height="24" rx="6" fill="#334155" />
+                    <text x="49" y="50" text-anchor="middle" fill="#e2e8f0" font-size="9" font-weight="bold">ERP / CRM</text>
+                    <rect x="22" y="88" width="54" height="24" rx="6" fill="#334155" />
+                    <text x="49" y="104" text-anchor="middle" fill="#e2e8f0" font-size="9" font-weight="bold">POS / Web</text>
+                    <line x1="76" y1="46" x2="104" y2="72" stroke="#c4b5fd" stroke-width="1.8" />
+                    <line x1="76" y1="100" x2="104" y2="76" stroke="#c4b5fd" stroke-width="1.8" />
+                    <rect x="104" y="58" width="46" height="32" rx="7" fill="#7c3aed" />
+                    <text x="127" y="78" text-anchor="middle" fill="#ffffff" font-size="10" font-weight="bold">ETL</text>
+                    <line x1="150" y1="74" x2="174" y2="74" stroke="#34d399" stroke-width="2" />
+                    <rect x="174" y="42" width="84" height="64" rx="8" fill="#059669" />
+                    <text x="216" y="66" text-anchor="middle" fill="#ffffff" font-size="9" font-weight="bold">DATA</text>
+                    <text x="216" y="79" text-anchor="middle" fill="#ffffff" font-size="9" font-weight="bold">WAREHOUSE</text>
+                    <text x="216" y="95" text-anchor="middle" fill="#ecfdf5" font-size="8">&amp; KPIs BI</text>
+                </svg>
+            </div>
+        </section>
+
+        <!-- 1. Marco Teórico -->
+        <section class="card">
+            <h2>1. Fundamentos de Inteligencia de Negocios (Business Intelligence)</h2>
+            <p style="margin-top:0;">
+                La <strong>Inteligencia de Negocios (BI)</strong> comprende el conjunto de metodologías, arquitecturas de datos, aplicaciones analíticas y prácticas organizacionales que permiten recopilar, integrar, analizar y visualizar información interna y externa para respaldar una mejor toma de decisiones gerenciales y estratégicas (Laudon &amp; Laudon, 2020; Turban et al., 2018).
+            </p>
+            <p>
+                A diferencia de los sistemas operativos diarios (<strong>OLTP</strong>, como cajas registradoras o sistemas de inscripción) que priorizan transacciones rápidas y actuales, los sistemas analíticos (<strong>OLAP</strong> y <em>Data Warehouses</em>) consolidan series históricas de varios años para descubrir tendencias, estacionalidad, causas raíz y oportunidades de mejora.
+            </p>
+
+            <div class="grid-2">
+                <div class="concept-card">
+                    <strong style="font-size:11px;color:#6b21a8;">INTEGRACIÓN DE DATOS</strong>
+                    <h3>Proceso ETL (Extract, Transform, Load)</h3>
+                    <p style="margin:0;font-size:13px;color:#475569;"><strong>Extrae</strong> registros de fuentes heterogéneas (ERP, CRM, hojas de cálculo, APIs), los <strong>Transforma</strong> (limpia duplicados, estandariza monedas/fechas y valida reglas) y los <strong>Carga</strong> en el repositorio analítico.</p>
+                </div>
+                <div class="concept-card">
+                    <strong style="font-size:11px;color:#6b21a8;">REPOSITORIO HISTÓRICO CENTRAL</strong>
+                    <h3>Data Warehouse y Data Marts</h3>
+                    <p style="margin:0;font-size:13px;color:#475569;">Un <strong>Data Warehouse</strong> es un almacén corporativo orientado a temas, integrado, no volátil e histórico. Un <strong>Data Mart</strong> es un subconjunto especializado enfocado en un área específica (ej. Finanzas o Mercadotecnia).</p>
+                </div>
+                <div class="concept-card">
+                    <strong style="font-size:11px;color:#6b21a8;">ANÁLISIS MULTIDIMENSIONAL</strong>
+                    <h3>Procesamiento Analítico en Línea (OLAP)</h3>
+                    <p style="margin:0;font-size:13px;color:#475569;">Permite explorar métricas desde múltiples dimensiones (tiempo, sucursal, categoría, canal) mediante operaciones como <em>Drill-Down</em> (bajar a mayor detalle), <em>Roll-Up</em> (resumir) y <em>Slice &amp; Dice</em> (filtrar cortes).</p>
+                </div>
+                <div class="concept-card">
+                    <strong style="font-size:11px;color:#6b21a8;">VISUALIZACIÓN EJECUTIVA</strong>
+                    <h3>Tableros de Control (Dashboards) y KPIs</h3>
+                    <p style="margin:0;font-size:13px;color:#475569;">Presentan <strong>Indicadores Clave de Desempeño (KPIs)</strong> en tiempo casi real mediante gráficas comparativas, semáforos y alertas tempranas para evaluar el cumplimiento de metas estratégicas.</p>
+                </div>
+            </div>
+
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Dimensión</th>
+                            <th>Sistemas Transaccionales (OLTP)</th>
+                            <th>Sistemas Analíticos (OLAP / BI)</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Propósito principal</strong></td>
+                            <td>Registrar operaciones cotidianas (ventas, pagos, altas)</td>
+                            <td>Analizar patrones históricos y apoyar decisiones estratégicas</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Tipo de datos</strong></td>
+                            <td>Actuales, detallados y en constante actualización</td>
+                            <td>Históricos (3–10 años), consolidados y de solo lectura</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Modelado de datos</strong></td>
+                            <td>Altamente normalizado (3FN) para evitar redundancia</td>
+                            <td>Esquema Estrella o Copo de Nieve (tablas de hechos y dimensiones)</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Usuarios típicos</strong></td>
+                            <td>Cajeros, ejecutivos operativos, estudiantes, clientes</td>
+                            <td>Analistas de datos, gerentes de área y alta dirección</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- 2. 5 Ejemplos Reales Aplicados -->
+        <section class="card">
+            <h2>2. Cinco Ejemplos Reales de Inteligencia de Negocios en Organizaciones</h2>
+            <p style="font-size:13px;color:#475569;margin-top:0;">
+                Observa cómo distintas industrias aplican sistemas de BI sobre sus datos operativos para resolver problemas concretos:
+            </p>
+
+            <div class="example-list">
+                <div class="example-item">
+                    <div class="example-header">
+                        <span class="example-badge">EJEMPLO 1 • EDUCACIÓN SUPERIOR (GESTIÓN UNIVERSITARIA)</span>
+                        <span class="example-impact">Impacto: -24% deserción estudiantil</span>
+                    </div>
+                    <h3 style="margin:0 0 4px;font-size:15px;color:#0f172a;">Alerta temprana de riesgo académico en una universidad pública</h3>
+                    <p style="margin:0;font-size:13px;color:#475569;">
+                        <strong>Problema:</strong> Los coordinadores detectaban la reprobación o abandono escolar hasta finalizar el semestre, cuando ya era tarde para intervenir.<br/>
+                        <strong>Solución BI:</strong> Un proceso ETL cruza datos del LMS (entregas y accesos virtuales), asistencias y calificaciones parciales en un <em>Data Mart</em> estudiantil. Un tablero marca en rojo a alumnos con dos semanas de inactividad, permitiendo asignar tutorías oportunas.
+                    </p>
+                </div>
+
+                <div class="example-item">
+                    <div class="example-header">
+                        <span class="example-badge">EJEMPLO 2 • COMERCIO MINORISTA (RETAIL Y SUPERMERCADOS)</span>
+                        <span class="example-impact">Impacto: +18% margen por optimización de inventario</span>
+                    </div>
+                    <h3 style="margin:0 0 4px;font-size:15px;color:#0f172a;">Análisis de canasta de mercado y reposición estacional</h3>
+                    <p style="margin:0;font-size:13px;color:#475569;">
+                        <strong>Problema:</strong> Exceso de mercancía sin rotación en algunas tiendas y desabasto de productos básicos durante fines de semana.<br/>
+                        <strong>Solución BI:</strong> Mediante cubos OLAP sobre millones de tickets de punto de venta (POS), el área comercial analiza ventas por hora, clima y región, ajustando pedidos automáticos y ubicando juntos productos complementarios.
+                    </p>
+                </div>
+
+                <div class="example-item">
+                    <div class="example-header">
+                        <span class="example-badge">EJEMPLO 3 • SECTOR SALUD Y HOSPITALES</span>
+                        <span class="example-impact">Impacto: -32% tiempo de espera en urgencias</span>
+                    </div>
+                    <h3 style="margin:0 0 4px;font-size:15px;color:#0f172a;">Gestión dinámica de camas y turnos médicos</h3>
+                    <p style="margin:0;font-size:13px;color:#475569;">
+                        <strong>Problema:</strong> Saturación en áreas de urgencias y quirófanos por falta de visibilidad en tiempo real sobre altas hospitalarias.<br/>
+                        <strong>Solución BI:</strong> Un dashboard hospitalario integra el expediente clínico electrónico, admisiones y farmacia, proyectando picos de demanda por día de la semana y reorganizando turnos de enfermería y limpieza de habitaciones.
+                    </p>
+                </div>
+
+                <div class="example-item">
+                    <div class="example-header">
+                        <span class="example-badge">EJEMPLO 4 • BANCA Y SERVICIOS FINANCIEROS</span>
+                        <span class="example-impact">Impacto: Detección de anomalías en &lt; 200 ms</span>
+                    </div>
+                    <h3 style="margin:0 0 4px;font-size:15px;color:#0f172a;">Perfilamiento de riesgo crediticio y prevención de fraude</h3>
+                    <p style="margin:0;font-size:13px;color:#475569;">
+                        <strong>Problema:</strong> Cargos no reconocidos en tarjetas bancarias y mora en microcréditos otorgados sin historial consolidado.<br/>
+                        <strong>Solución BI:</strong> El almacén de datos financiero compara cada transacción con el patrón geográfico y horario habitual del cliente, bloqueando operaciones atípicas y calculando tableros de morosidad por segmento.
+                    </p>
+                </div>
+
+                <div class="example-item">
+                    <div class="example-header">
+                        <span class="example-badge">EJEMPLO 5 • LOGÍSTICA Y TRANSPORTE DE CARGA</span>
+                        <span class="example-impact">Impacto: -15% consumo de combustible</span>
+                    </div>
+                    <h3 style="margin:0 0 4px;font-size:15px;color:#0f172a;">Telemetría de flotillas y cumplimiento de entregas (OTIF)</h3>
+                    <p style="margin:0;font-size:13px;color:#475569;">
+                        <strong>Problema:</strong> Retrasos en entregas a clientes corporativos y altos costos de mantenimiento correctivo en camiones.<br/>
+                        <strong>Solución BI:</strong> Se integran sensores GPS, consumo de diésel y órdenes de entrega en un tablero de indicadores <em>On-Time In-Full (OTIF)</em>, identificando rutas congestionadas y programando mantenimiento preventivo.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. Simulador Interactivo del Flujo BI -->
+        <section class="card">
+            <h2>3. Simulador Interactivo: Del Dato Crudo (OLTP) al Tablero Directivo (BI)</h2>
+            <p style="font-size:13px;color:#475569;margin-top:0;">
+                Recorre las cuatro etapas mediante las cuales una cadena de librerías convierte sus ventas diarias en una decisión estratégica:
+            </p>
+            <div class="sim-btns">
+                <button type="button" id="btn-bi-oltp" class="sim-btn active" onclick="simularFlujoBI('oltp')">1. Fuente OLTP (Ventas)</button>
+                <button type="button" id="btn-bi-etl" class="sim-btn" onclick="simularFlujoBI('etl')">2. Limpieza ETL</button>
+                <button type="button" id="btn-bi-dw" class="sim-btn" onclick="simularFlujoBI('dw')">3. Data Warehouse (Estrella)</button>
+                <button type="button" id="btn-bi-kpi" class="sim-btn" onclick="simularFlujoBI('kpi')">4. Dashboard y Decisión</button>
+            </div>
+            <div class="sim-grid">
+                <div>
+                    <div id="bi-stage-title" style="font-size:13px;font-weight:700;color:#5b21b6;">Etapa 1: Registros operacionales dispersos en puntos de venta</div>
+                    <pre id="bi-stage-code">-- Sucursal Norte (PostgreSQL POS)
+{ ticket: "T-501", fecha: "2026-10-12", isbn: "978-84", total: 480.00 }
+-- Sucursal Sur (Archivo CSV legado)
+"12/10/2026","ISBN:978-84","$480 MXN","venta_mostrador"</pre>
+                </div>
+                <div class="metric-box">
+                    <div style="font-size:12px;font-weight:700;color:#4c1d95;margin-bottom:8px;">Estado del Dato en esta Etapa</div>
+                    <div id="bi-stage-metrics" style="font-size:12px;line-height:1.75;">
+                        <div><strong>Formato:</strong> Heterogéneo (SQL + CSV con formatos de fecha distintos)</div>
+                        <div><strong>Valor analítico:</strong> Bajo (sirve para facturar, pero no para comparar sucursales)</div>
+                        <div><strong>Siguiente paso:</strong> Estandarizar esquemas mediante ETL</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. Ejercicio 1: Emparejamiento por Arrastre / Clic -->
+        <section class="card">
+            <h2>4. Ejercicio 1 (Emparejamiento por Arrastre): Componentes de una Solución BI</h2>
+            <p style="font-size:13px;color:#475569;margin-top:0;">
+                Arrastra cada tarea hacia el componente arquitectónico que la ejecuta (o haz clic en una tarjeta y luego en su recuadro destino):
+            </p>
+            <div class="match-grid">
+                <div>
+                    <div style="font-size:12px;font-weight:700;margin-bottom:6px;">Tareas del flujo analítico</div>
+                    <div id="bi-bank" class="bank-box" ondragover="allowDropBI(event)" ondrop="dropChipBI(event, 'bi-bank')">
+                        <div id="bc1" class="drag-chip" draggable="true" data-tipo="etl" ondragstart="dragChipBI(event)" onclick="selectChipBI(event, this)">
+                            Eliminar registros duplicados, convertir divisas a MXN y unificar formatos de fecha.
+                        </div>
+                        <div id="bc2" class="drag-chip" draggable="true" data-tipo="dw" ondragstart="dragChipBI(event)" onclick="selectChipBI(event, this)">
+                            Almacenar 5 años de historial comercial organizado en tablas de hechos y dimensiones.
+                        </div>
+                        <div id="bc3" class="drag-chip" draggable="true" data-tipo="olap" ondragstart="dragChipBI(event)" onclick="selectChipBI(event, this)">
+                            Aplicar Drill-Down para desglosar las ventas anuales por trimestre, mes y sucursal.
+                        </div>
+                        <div id="bc4" class="drag-chip" draggable="true" data-tipo="kpi" ondragstart="dragChipBI(event)" onclick="selectChipBI(event, this)">
+                            Mostrar en pantalla ejecutiva el porcentaje de retención de clientes con alertas visuales.
+                        </div>
+                    </div>
+                </div>
+                <div>
+                    <div class="slot-card" ondragover="allowDropBI(event)" ondragleave="leaveSlotBI(event)" ondrop="dropChipBI(event, 's-etl')" onclick="assignChipBI('s-etl')">
+                        <strong style="font-size:12px;color:#4c1d95;">Proceso ETL (Extracción, Transformación y Carga)</strong>
+                        <div id="s-etl" class="slot-area" data-accept="etl"></div>
+                    </div>
+                    <div class="slot-card" ondragover="allowDropBI(event)" ondragleave="leaveSlotBI(event)" ondrop="dropChipBI(event, 's-dw')" onclick="assignChipBI('s-dw')">
+                        <strong style="font-size:12px;color:#4c1d95;">Data Warehouse (Almacén Histórico Corporativo)</strong>
+                        <div id="s-dw" class="slot-area" data-accept="dw"></div>
+                    </div>
+                    <div class="slot-card" ondragover="allowDropBI(event)" ondragleave="leaveSlotBI(event)" ondrop="dropChipBI(event, 's-olap')" onclick="assignChipBI('s-olap')">
+                        <strong style="font-size:12px;color:#4c1d95;">Motor OLAP (Exploración Multidimensional)</strong>
+                        <div id="s-olap" class="slot-area" data-accept="olap"></div>
+                    </div>
+                    <div class="slot-card" ondragover="allowDropBI(event)" ondragleave="leaveSlotBI(event)" ondrop="dropChipBI(event, 's-kpi')" onclick="assignChipBI('s-kpi')">
+                        <strong style="font-size:12px;color:#4c1d95;">Dashboard Ejecutivo (Visualización de KPIs)</strong>
+                        <div id="s-kpi" class="slot-area" data-accept="kpi"></div>
+                    </div>
+                </div>
+            </div>
+            <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:12px;">
+                <button type="button" class="btn-main" onclick="verificarEmparejamientoBI()">Comprobar relaciones</button>
+                <button type="button" class="btn-sec" onclick="reiniciarEmparejamientoBI()">Reiniciar ejercicio</button>
+            </div>
+            <div id="match-bi-fb" class="feedback hidden"></div>
+        </section>
+
+        <!-- 5. Ejercicio 2: Relacionar Columnas A <-> B -->
+        <section class="card">
+            <h2>5. Ejercicio 2 (Relacionar Columnas): Modelado y Operaciones Analíticas</h2>
+            <p style="font-size:13px;color:#475569;margin-top:0;">
+                Haz clic en un concepto de la <strong>Columna A</strong> y después en su definición correspondiente de la <strong>Columna B</strong>:
+            </p>
+            <div class="col-pair-grid">
+                <div>
+                    <div style="font-size:12px;font-weight:700;color:#4c1d95;margin-bottom:6px;">Columna A • Concepto BI</div>
+                    <button type="button" id="colA-1" class="col-item" data-pair="p1" onclick="seleccionarColumnaA(this)">
+                        <span>1. Data Mart</span>
+                        <span class="pair-badge hidden"></span>
+                    </button>
+                    <button type="button" id="colA-2" class="col-item" data-pair="p2" onclick="seleccionarColumnaA(this)">
+                        <span>2. Tabla de Hechos (Fact Table)</span>
+                        <span class="pair-badge hidden"></span>
+                    </button>
+                    <button type="button" id="colA-3" class="col-item" data-pair="p3" onclick="seleccionarColumnaA(this)">
+                        <span>3. Operación Drill-Down</span>
+                        <span class="pair-badge hidden"></span>
+                    </button>
+                    <button type="button" id="colA-4" class="col-item" data-pair="p4" onclick="seleccionarColumnaA(this)">
+                        <span>4. Esquema Estrella (Star Schema)</span>
+                        <span class="pair-badge hidden"></span>
+                    </button>
+                </div>
+                <div>
+                    <div style="font-size:12px;font-weight:700;color:#4c1d95;margin-bottom:6px;">Columna B • Definición Técnica</div>
+                    <button type="button" id="colB-a" class="col-item" data-match="p3" onclick="seleccionarColumnaB(this)">
+                        <span>Navegar desde un dato resumido hacia niveles más detallados (ej. de año a día).</span>
+                        <span class="pair-badge hidden"></span>
+                    </button>
+                    <button type="button" id="colB-b" class="col-item" data-match="p1" onclick="seleccionarColumnaB(this)">
+                        <span>Subconjunto de un Data Warehouse diseñado para un departamento específico.</span>
+                        <span class="pair-badge hidden"></span>
+                    </button>
+                    <button type="button" id="colB-c" class="col-item" data-match="p4" onclick="seleccionarColumnaB(this)">
+                        <span>Modelo dimensional con una tabla central conectada a múltiples tablas de contexto.</span>
+                        <span class="pair-badge hidden"></span>
+                    </button>
+                    <button type="button" id="colB-d" class="col-item" data-match="p2" onclick="seleccionarColumnaB(this)">
+                        <span>Almacena métricas cuantitativas del negocio (monto, unidades) y llaves de dimensión.</span>
+                        <span class="pair-badge hidden"></span>
+                    </button>
+                </div>
+            </div>
+            <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:10px;">
+                <button type="button" class="btn-main" onclick="verificarColumnas()">Comprobar columnas</button>
+                <button type="button" class="btn-sec" onclick="reiniciarColumnas()">Reiniciar columnas</button>
+            </div>
+            <div id="col-pair-fb" class="feedback hidden"></div>
+        </section>
+
+        <!-- 6. Ejercicio 3: Completar Frases + Verdadero/Falso + Opción Múltiple -->
+        <section class="card">
+            <h2>6. Autoevaluación Integral (Completar Frases, Verdadero/Falso y Caso)</h2>
+
+            <!-- Completar frases -->
+            <div style="background:#faf5ff;border:1px solid #e9d5ff;border-radius:12px;padding:14px;font-size:13px;line-height:2.1;margin-bottom:16px;">
+                <strong style="color:#4c1d95;display:block;margin-bottom:4px;">A. Completa los enunciados técnicos:</strong>
+                <div>
+                    1. Durante la fase de
+                    <select id="bi-cloze-1" class="cloze-select">
+                        <option value="">-- elegir --</option>
+                        <option value="transformacion">Transformación (ETL)</option>
+                        <option value="borrado">Eliminación física</option>
+                        <option value="indexacion">Fragmentación OLTP</option>
+                    </select>,
+                    se limpian valores nulos y se homologan formatos antes de cargar los datos al Data Warehouse.
+                </div>
+                <div>
+                    2. A diferencia de una base OLTP normalizada, un modelo analítico suele estructurarse mediante un esquema
+                    <select id="bi-cloze-2" class="cloze-select">
+                        <option value="">-- elegir --</option>
+                        <option value="estrella">Estrella o Copo de Nieve</option>
+                        <option value="jerarquico">Jerárquico lineal</option>
+                        <option value="red">En anillo sin llaves</option>
+                    </select>
+                    para acelerar consultas de agregación.
+                </div>
+                <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:8px;">
+                    <button type="button" class="btn-main" onclick="verificarClozeBI()">Comprobar frases</button>
+                    <button type="button" class="btn-sec" onclick="reiniciarClozeBI()">Reiniciar frases</button>
+                </div>
+                <div id="bi-cloze-fb" class="feedback hidden"></div>
+            </div>
+
+            <!-- Verdadero o Falso -->
+            <div style="border:1px solid #e2e8f0;border-radius:12px;padding:12px;margin-bottom:16px;">
+                <div style="font-size:13px;font-weight:700;">
+                    B. Verdadero o Falso: "Un Data Warehouse es no volátil porque los registros históricos cargados se conservan para análisis sin sobrescribirse constantemente como en un sistema transaccional."
+                </div>
+                <div class="tf-group">
+                    <button type="button" class="tf-btn" data-tf="1" onclick="seleccionarTFBI('V', this)">Verdadero</button>
+                    <button type="button" class="tf-btn" data-tf="1" onclick="seleccionarTFBI('F', this)">Falso</button>
+                </div>
+                <div id="bi-tf-fb" class="feedback hidden"></div>
+            </div>
+
+            <!-- Opción múltiple -->
+            <div>
+                <p style="font-weight:700;font-size:14px;margin-bottom:8px;">
+                    C. Una dirección universitaria desea analizar la tasa de titulación comparando campus, carrera y generación de ingreso de los últimos 6 años. ¿Qué arquitectura es la más adecuada?
+                </p>
+                <button type="button" class="quiz-opt" onclick="responderQuizBI(false, 'Un TPS operativo solo gestiona transacciones actuales y se ralentizaría con reportes históricos complejos.')">
+                    a. Ejecutar consultas pesadas directamente sobre el sistema transaccional de cobros en horario pico.
+                </button>
+                <button type="button" class="quiz-opt" onclick="responderQuizBI(true, 'Un proceso ETL hacia un Data Warehouse/Data Mart permite análisis multidimensionales históricos sin afectar el rendimiento operativo.')">
+                    b. Integrar los datos mediante ETL hacia un Data Warehouse académico y visualizarlos en un tablero BI.
+                </button>
+                <button type="button" class="quiz-opt" onclick="responderQuizBI(false, 'Consolidar manualmente hojas de cálculo introduce errores humanos y carece de trazabilidad.')">
+                    c. Pedir a cada campus que envíe hojas de cálculo manuales sin validación cada semestre.
+                </button>
+                <div id="bi-quiz-fb" class="feedback hidden"></div>
+            </div>
+        </section>
+
+        <!-- 7. Referencias APA 7.ª Edición -->
+        <section class="refs">
+            <h3>Referencias Bibliográficas (APA 7.ª edición)</h3>
+            <ul>
+                <li>Inmon, W. H. (2005). <em>Building the data warehouse</em> (4.ª ed.). Wiley Publishing.</li>
+                <li>Kimball, R., &amp; Ross, M. (2013). <em>The data warehouse toolkit: The definitive guide to dimensional modeling</em> (3.ª ed.). Wiley.</li>
+                <li>Laudon, K. C., &amp; Laudon, J. P. (2020). <em>Management information systems: Managing the digital firm</em> (16.ª ed.). Pearson.</li>
+                <li>Turban, E., Sharda, R., &amp; Delen, D. (2018). <em>Business intelligence, analytics, and data science: A managerial perspective</em> (4.ª ed.). Pearson.</li>
+            </ul>
+        </section>
+    </main>
+
+    <script>
+        // 1. Simulador del flujo OLTP -> ETL -> Data Warehouse -> Dashboard BI
+        const etapasBI = {
+            oltp: {
+                titulo: 'Etapa 1: Registros operacionales dispersos en puntos de venta',
+                color: '#5b21b6',
+                code: '-- Sucursal Norte (PostgreSQL POS)\n{ ticket: "T-501", fecha: "2026-10-12", isbn: "978-84", total: 480.00 }\n-- Sucursal Sur (Archivo CSV legado)\n"12/10/2026","ISBN:978-84","$480 MXN","venta_mostrador"',
+                metrics: '<div><strong>Formato:</strong> Heterogéneo (SQL + CSV con formatos de fecha distintos)</div><div><strong>Valor analítico:</strong> Bajo (sirve para facturar, pero no para comparar sucursales)</div><div><strong>Siguiente paso:</strong> Estandarizar esquemas mediante ETL</div>'
+            },
+            etl: {
+                titulo: 'Etapa 2: Extracción, Transformación y Carga (Pipeline ETL)',
+                color: '#0369a1',
+                code: '-- Reglas de limpieza aplicadas automáticamente:\n1. Homologar fecha ISO-8601 -> "2026-10-12"\n2. Normalizar clave de producto -> "978-84"\n3. Validar monto numérico -> 480.00 (Moneda: MXN)\n4. Enriquecer con dimensión Sucursal y Categoría',
+                metrics: '<div><strong>Calidad del dato:</strong> 99.8% registros validados sin duplicados</div><div><strong>Latencia:</strong> Carga incremental nocturna automatizada</div><div><strong>Siguiente paso:</strong> Inserción en modelo dimensional</div>'
+            },
+            dw: {
+                titulo: 'Etapa 3: Almacenamiento Histórico en Esquema Estrella',
+                color: '#047857',
+                code: 'SELECT d_sucursal.region, d_tiempo.trimestre, SUM(f_ventas.monto) AS ingreso\nFROM Fact_Ventas f_ventas\nJOIN Dim_Sucursal d_sucursal ON f_ventas.id_sucursal = d_sucursal.id\nJOIN Dim_Tiempo d_tiempo ON f_ventas.id_fecha = d_tiempo.id\nGROUP BY d_sucursal.region, d_tiempo.trimestre;',
+                metrics: '<div><strong>Modelo:</strong> Tabla de hechos (Fact_Ventas) + Dimensiones (Tiempo, Sucursal, Libro)</div><div><strong>Cobertura:</strong> 5 años de historial listo para consultas OLAP</div><div><strong>Siguiente paso:</strong> Visualización ejecutiva</div>'
+            },
+            kpi: {
+                titulo: 'Etapa 4: Tablero Ejecutivo (KPIs) y Decisión Estratégica',
+                color: '#6b1d3a',
+                code: 'KPI Crecimiento Anual: +14.6% (Meta: +10.0%)\nKPI Rotación Inventario: 42 días (-8 días vs año anterior)\nALERTA: Categoría "Ingeniería y Datos" creció +31% en Zona Norte\nACCIÓN: Ampliar stock de títulos técnicos antes del inicio de semestre.',
+                metrics: '<div><strong>Decisión tomada:</strong> Reasignación de presupuesto de compras basada en evidencia</div><div><strong>Impacto estimado:</strong> Reducción de quiebres de stock en 22%</div><div><strong>Resultado:</strong> Ventaja competitiva sostenida</div>'
+            }
+        };
+
+        function simularFlujoBI(etapa) {
+            const info = etapasBI[etapa] || etapasBI.oltp;
+            document.getElementById('bi-stage-title').textContent = info.titulo;
+            document.getElementById('bi-stage-title').style.color = info.color;
+            document.getElementById('bi-stage-code').textContent = info.code;
+            document.getElementById('bi-stage-metrics').innerHTML = info.metrics;
+            ['oltp', 'etl', 'dw', 'kpi'].forEach((k) => {
+                document.getElementById(`btn-bi-${k}`).classList.toggle('active', k === etapa);
+            });
+        }
+
+        // 2. Ejercicio 1: Emparejamiento por Arrastre / Clic
+        let draggedIdBI = null;
+        let selectedChipBI = null;
+
+        function dragChipBI(ev) {
+            draggedIdBI = ev.currentTarget.id;
+            if (ev.dataTransfer) ev.dataTransfer.setData('text/plain', draggedIdBI);
+        }
+        function allowDropBI(ev) {
+            ev.preventDefault();
+            const card = ev.currentTarget.closest('.slot-card');
+            if (card) card.classList.add('drag-over');
+        }
+        function leaveSlotBI(ev) {
+            const card = ev.currentTarget.closest('.slot-card');
+            if (card) card.classList.remove('drag-over');
+        }
+        function dropChipBI(ev, targetId) {
+            ev.preventDefault();
+            const card = ev.currentTarget.closest('.slot-card');
+            if (card) card.classList.remove('drag-over');
+            const id = draggedIdBI || (ev.dataTransfer && ev.dataTransfer.getData('text/plain'));
+            const chip = id ? document.getElementById(id) : null;
+            const target = document.getElementById(targetId);
+            if (chip && target) {
+                target.appendChild(chip);
+                chip.classList.remove('selected');
+            }
+            draggedIdBI = null;
+            selectedChipBI = null;
+        }
+        function selectChipBI(ev, el) {
+            ev.stopPropagation();
+            if (selectedChipBI === el) {
+                el.classList.remove('selected');
+                selectedChipBI = null;
+                return;
+            }
+            document.querySelectorAll('.drag-chip').forEach((c) => c.classList.remove('selected'));
+            el.classList.add('selected');
+            selectedChipBI = el;
+        }
+        function assignChipBI(slotId) {
+            if (!selectedChipBI) return;
+            const slot = document.getElementById(slotId);
+            if (slot) {
+                slot.appendChild(selectedChipBI);
+                selectedChipBI.classList.remove('selected');
+                selectedChipBI = null;
+            }
+        }
+        function verificarEmparejamientoBI() {
+            let okCount = 0;
+            document.querySelectorAll('.slot-area').forEach((slot) => {
+                const expected = slot.dataset.accept;
+                slot.querySelectorAll('.drag-chip').forEach((chip) => {
+                    if (chip.dataset.tipo === expected) okCount += 1;
+                });
+            });
+            const fb = document.getElementById('match-bi-fb');
+            fb.classList.remove('hidden', 'ok', 'err');
+            if (okCount === 4) {
+                fb.classList.add('ok');
+                fb.textContent = '¡Excelente! Clasificaste correctamente los 4 componentes de la arquitectura BI.';
+            } else {
+                fb.classList.add('err');
+                fb.textContent = `Llevas ${okCount} de 4 relaciones correctas. Revisa cada componente e inténtalo de nuevo.`;
+            }
+        }
+        function reiniciarEmparejamientoBI() {
+            const bank = document.getElementById('bi-bank');
+            ['bc1', 'bc2', 'bc3', 'bc4'].forEach((id) => {
+                const chip = document.getElementById(id);
+                if (chip && bank) {
+                    chip.classList.remove('selected');
+                    bank.appendChild(chip);
+                }
+            });
+            document.getElementById('match-bi-fb').classList.add('hidden');
+            selectedChipBI = null;
+        }
+
+        // 3. Ejercicio 2: Relacionar Columnas A <-> B con reinicio total
+        let colASeleccionada = null;
+        const paresColumnas = {};
+
+        function seleccionarColumnaA(btnA) {
+            document.querySelectorAll('[id^="colA-"]').forEach((b) => b.classList.remove('active-left'));
+            colASeleccionada = btnA;
+            btnA.classList.add('active-left');
+        }
+
+        function seleccionarColumnaB(btnB) {
+            if (!colASeleccionada) {
+                const fb = document.getElementById('col-pair-fb');
+                fb.classList.remove('hidden', 'ok', 'err');
+                fb.classList.add('err');
+                fb.textContent = 'Primero selecciona un concepto de la Columna A.';
+                return;
+            }
+            const idA = colASeleccionada.id;
+            const numLabel = colASeleccionada.querySelector('span').textContent.split('.')[0];
+
+            Object.keys(paresColumnas).forEach((keyA) => {
+                if (paresColumnas[keyA] === btnB.id) {
+                    delete paresColumnas[keyA];
+                    const oldA = document.getElementById(keyA);
+                    if (oldA) {
+                        oldA.classList.remove('paired');
+                        const oldBadgeA = oldA.querySelector('.pair-badge');
+                        if (oldBadgeA) { oldBadgeA.textContent = ''; oldBadgeA.classList.add('hidden'); }
+                    }
+                }
+            });
+
+            if (paresColumnas[idA]) {
+                const prevB = document.getElementById(paresColumnas[idA]);
+                if (prevB) {
+                    prevB.classList.remove('paired');
+                    const prevBadgeB = prevB.querySelector('.pair-badge');
+                    if (prevBadgeB) { prevBadgeB.textContent = ''; prevBadgeB.classList.add('hidden'); }
+                }
+            }
+
+            paresColumnas[idA] = btnB.id;
+            colASeleccionada.classList.remove('active-left');
+            colASeleccionada.classList.add('paired');
+            btnB.classList.add('paired');
+
+            const badgeA = colASeleccionada.querySelector('.pair-badge');
+            const badgeB = btnB.querySelector('.pair-badge');
+            if (badgeA) { badgeA.textContent = `Par ${numLabel}`; badgeA.classList.remove('hidden'); }
+            if (badgeB) { badgeB.textContent = `Par ${numLabel}`; badgeB.classList.remove('hidden'); }
+
+            colASeleccionada = null;
+            document.getElementById('col-pair-fb').classList.add('hidden');
+        }
+
+        function verificarColumnas() {
+            const keysA = ['colA-1', 'colA-2', 'colA-3', 'colA-4'];
+            let correctos = 0;
+            keysA.forEach((idA) => {
+                const elA = document.getElementById(idA);
+                const elB = paresColumnas[idA] ? document.getElementById(paresColumnas[idA]) : null;
+                if (elA && elB && elA.dataset.pair === elB.dataset.match) {
+                    correctos += 1;
+                }
+            });
+            const fb = document.getElementById('col-pair-fb');
+            fb.classList.remove('hidden', 'ok', 'err');
+            if (correctos === 4) {
+                fb.classList.add('ok');
+                fb.textContent = '¡Excelente! Relacionaste correctamente los 4 pares entre ambas columnas.';
+            } else {
+                fb.classList.add('err');
+                fb.textContent = `Tienes ${correctos} de 4 pares correctos. Revisa las relaciones e inténtalo de nuevo.`;
+            }
+        }
+
+        function reiniciarColumnas() {
+            Object.keys(paresColumnas).forEach((k) => delete paresColumnas[k]);
+            colASeleccionada = null;
+            document.querySelectorAll('.col-item').forEach((el) => {
+                el.classList.remove('active-left', 'paired');
+                el.removeAttribute('style');
+            });
+            document.querySelectorAll('.pair-badge').forEach((badge) => {
+                badge.textContent = '';
+                badge.classList.add('hidden');
+            });
+            const fb = document.getElementById('col-pair-fb');
+            if (fb) {
+                fb.textContent = '';
+                fb.classList.remove('ok', 'err');
+                fb.classList.add('hidden');
+            }
+        }
+
+        // 4. Autoevaluación Integral
+        function verificarClozeBI() {
+            const v1 = document.getElementById('bi-cloze-1').value;
+            const v2 = document.getElementById('bi-cloze-2').value;
+            const ok = v1 === 'transformacion' && v2 === 'estrella';
+            const fb = document.getElementById('bi-cloze-fb');
+            fb.classList.remove('hidden', 'ok', 'err');
+            fb.classList.add(ok ? 'ok' : 'err');
+            fb.textContent = ok
+                ? '¡Correcto! La fase de Transformación (ETL) y el esquema Estrella son pilares del Data Warehousing.'
+                : 'Revisa las opciones: selecciona "Transformación (ETL)" y "Estrella o Copo de Nieve".';
+        }
+
+        function reiniciarClozeBI() {
+            document.getElementById('bi-cloze-1').value = '';
+            document.getElementById('bi-cloze-2').value = '';
+            document.getElementById('bi-cloze-fb').classList.add('hidden');
+        }
+
+        function seleccionarTFBI(valor, btnEl) {
+            document.querySelectorAll('.tf-btn').forEach((b) => b.classList.remove('selected-tf'));
+            btnEl.classList.add('selected-tf');
+            const fb = document.getElementById('bi-tf-fb');
+            const esOk = valor === 'V';
+            fb.classList.remove('hidden', 'ok', 'err');
+            fb.classList.add(esOk ? 'ok' : 'err');
+            fb.textContent = esOk
+                ? '¡Correcto! La no volatilidad preserva la serie histórica para comparaciones confiables.'
+                : 'Incorrecto: Es Verdadero; a diferencia de OLTP, en un Data Warehouse no se sobrescriben los registros históricos.';
+        }
+
+        function responderQuizBI(ok, msg) {
+            const fb = document.getElementById('bi-quiz-fb');
+            fb.classList.remove('hidden', 'ok', 'err');
+            fb.classList.add(ok ? 'ok' : 'err');
+            fb.textContent = (ok ? '¡Correcto! ' : 'Inténtalo de nuevo: ') + msg;
+        }
+    </script>
+</body>
+</html>

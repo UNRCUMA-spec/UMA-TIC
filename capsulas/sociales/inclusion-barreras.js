@@ -2,7 +2,6 @@ export default {
     orden: 8,
     vista: 'redisenada',
 
-        id: 108,
         titulo: "Inclusión y eliminación de barreras sociales",
         area: "Humanidades, ciencias sociales y formación ética",
         materia: "Equidad",

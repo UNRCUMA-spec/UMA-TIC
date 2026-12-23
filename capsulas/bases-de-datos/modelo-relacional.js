@@ -2,8 +2,10 @@ export default {
     orden: 24,
     vista: 'redisenada',
 
-    id: 11,
     titulo: "Fundamentos de Bases de Datos: El Modelo Relacional",
+    imagenPortada: "assets/images/portadas/portada-modelo-relacional.svg",
+    mostrarPortadaCatalogo: true,
+    imagenAlt: "Tablas Clientes y Pedidos conectadas en una relación de uno a muchos mediante llaves primaria y foránea.",
     area: "Datos, sistemas de información e inteligencia artificial",
     duracion: "5 a 7 minutos",
     nivel: "Inicial",

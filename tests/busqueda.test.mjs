@@ -33,3 +33,14 @@ test('la agrupación social conserva el catálogo original y acepta materias nue
     assert.deepEqual(filtrarCatalogo(muestras).map(c => c.id), ordenOriginal);
     assert.notEqual(filtrarCatalogo(muestras), muestras);
 });
+
+test('los IDs de ruta no cambian el orden editorial dentro de una materia social', () => {
+    const capsulas = [
+        { ...muestras[2], id: 'sociales/a', orden: 2 },
+        { ...muestras[2], id: 'sociales/z', orden: 1 },
+        { ...muestras[2], id: 'sociales/b', orden: 2 }
+    ];
+    assert.deepEqual(filtrarCatalogo(capsulas, { area: areaSocial }).map(capsula => capsula.id), [
+        'sociales/z', 'sociales/a', 'sociales/b'
+    ]);
+});

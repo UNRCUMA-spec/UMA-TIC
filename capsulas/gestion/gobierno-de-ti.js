@@ -1,6 +1,5 @@
 export default {
 
-    "id": 27,
     "titulo": "Gobierno de TI: quién decide sobre la tecnología",
     "area": "Gestión, innovación y administración tecnológica",
     "duracion": "6 min",
@@ -13,7 +12,7 @@ export default {
         "Alineación estratégica",
         "Gestión"
     ],
-    "explicacion": "Una organización puede comprar mucha tecnología y aun así no obtener beneficios si nadie define quién decide, con qué criterios y quién responde por los resultados. El gobierno de TI resuelve ese problema: es el sistema que asigna decisiones y responsabilidades para que la tecnología apoye los objetivos del negocio.<br><br>La cápsula distingue entre gobierno (dirigir y supervisar) y gestión (ejecutar y operar), y presenta tres marcos de referencia: COBIT, de ISACA, que alinea los objetivos de TI con los del negocio; ITIL, enfocado en servicios; e ISO/IEC 38500, un estándar de gobierno. Incluye un ejemplo de una decisión de inversión en un sistema nuevo.<br><br>Al final hay un ejercicio de arrastrar y soltar con cuatro descripciones y seis fichas, dos de ellas distractores. Corresponde al Seminario de Gobierno de Tecnologías de la Información y da el vocabulario básico para leer documentos de políticas y auditorías de TI.",
+    "explicacion": "Una organización puede comprar mucha tecnología y aun así no obtener beneficios si nadie define quién decide, con qué criterios y quién responde por los resultados. El gobierno de TI resuelve ese problema: es el sistema que asigna decisiones y responsabilidades para que la tecnología apoye los objetivos del negocio.<br><br>El gobierno de TI (también llamado gobernanza) es el sistema que define quién toma las decisiones tecnológicas, qué procesos se siguen y quién responde por los resultados.<br><br>Su propósito es que la tecnología contribuya a los objetivos de la organización: alinear las inversiones con las prioridades del negocio, controlar riesgos y cumplir con la normatividad.<br><br>El gobierno fija la dirección y supervisa. La gestión se encarga de la ejecución y la operación diaria de los servicios de TI.<br><br>Para apoyarse, las organizaciones usan marcos. COBIT (de ISACA) alinea los objetivos de TI con los del negocio y ayuda a gestionar riesgos. ITIL reúne buenas prácticas para gestionar servicios de TI. ISO/IEC 38500 es un estándar internacional de gobierno de TI.<br><br>Ejemplo: el comité de dirección decide invertir en un sistema nuevo solo si apoya una meta del negocio (gobierno); el área de TI lo implementa y lo mantiene funcionando (gestión).",
     "recursoHtml": "<img src=\"assets/visuales/gestion/gobierno-de-ti-infografia.png\" alt=\"Infografía: Gobierno de TI: quién decide sobre la tecnología\" class=\"w-full rounded-xl border border-slate-200\">",
     "quiz": [
         {
@@ -88,21 +87,46 @@ export default {
         }
     ],
     "imagenPortada": "assets/images/portadas/portada-gobierno-de-ti.png",
+    "mostrarPortadaCatalogo": true,
     "imagenAlt": "Esquema con el gobierno de TI y la gestión de TI conectados con los objetivos del negocio",
 
     practicaUrl: "assets/visuales/gestion/gobierno-de-ti.html",
 
-    // Coloca el botón de la práctica interactiva justo después del ejercicio (sección 3).
+    // Sustituye el bloque de preguntas por el acceso a la pantalla de ejercicios:
+    // todas las actividades (preguntas de repaso y práctica interactiva) viven allí.
     activar(contenedor) {
-        const ejercicio = contenedor.querySelector('.practice-question')?.closest('.space-y-3, section');
-        if (!ejercicio || contenedor.querySelector('[data-practica-interactiva]')) return;
+        const bloque = contenedor.querySelector('.practice-question')?.closest('#capsula-preguntas, .space-y-3, section');
+        if (!bloque || contenedor.querySelector('[data-practica-interactiva]')) return;
+        const texto = 'Pon a prueba lo aprendido en la pantalla de ejercicios: ahí están las actividades interactivas y las preguntas de repaso con retroalimentación.';
         const enlace = document.createElement('a');
         enlace.href = this.practicaUrl;
         enlace.target = '_blank';
         enlace.rel = 'noopener';
         enlace.dataset.practicaInteractiva = '';
-        enlace.className = 'mt-4 inline-block rounded-lg px-4 py-2 text-sm font-semibold text-white bg-slate-800 hover:bg-slate-900';
-        enlace.textContent = 'Abrir la práctica interactiva';
-        ejercicio.insertAdjacentElement('afterend', enlace);
+        enlace.textContent = 'Ir a los ejercicios';
+        if (bloque.id === 'capsula-preguntas') {
+            // Vista rediseñada: conserva el encabezado de sección.
+            bloque.innerHTML = `
+                <div class="capsule-section-heading">
+                    <span class="capsule-section-number">03</span>
+                    <div>
+                        <p class="text-xs font-bold uppercase tracking-[0.16em] text-vino-700">Practica lo aprendido</p>
+                        <h2 class="mt-1 text-xl font-bold text-slate-900 sm:text-2xl">Ejercicios</h2>
+                    </div>
+                </div>
+                <div class="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm"><p class="text-sm leading-relaxed text-slate-700">${texto}</p></div>`;
+            enlace.className = 'mt-4 inline-block rounded-lg px-4 py-2 text-sm font-semibold text-white bg-slate-800 hover:bg-slate-900';
+            bloque.querySelector('div.rounded-2xl').appendChild(enlace);
+        } else {
+            // Vista anterior.
+            bloque.innerHTML = `
+                <h3 class="text-base font-bold text-vino-900 flex items-center">
+                    <span class="bg-vino-800 text-white rounded-full w-6 h-6 inline-flex items-center justify-center text-xs mr-2">3</span>
+                    Ejercicios
+                </h3>
+                <div class="pl-8 space-y-3"><p class="text-sm text-slate-700 leading-relaxed">${texto}</p></div>`;
+            enlace.className = 'mt-2 ml-8 inline-block rounded-lg px-4 py-2 text-sm font-semibold text-white bg-slate-800 hover:bg-slate-900';
+            bloque.appendChild(enlace);
+        }
     }
 };

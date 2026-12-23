@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SQL CRUD | UMA-TIC</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet">
+  <style>body{font-family:Inter,sans-serif;background:#F4F6FA;color:#1E293B}h1,h2,h3,h4{font-family:"Plus Jakarta Sans",sans-serif}</style>
+</head>
+<body class="min-h-screen flex flex-col">
+  <header class="bg-white border-b border-slate-200">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 py-3 flex items-center justify-between">
+      <a href="../../../index.html" class="font-bold text-purple-800">UMA-TIC</a>
+      <span class="text-sm font-semibold text-slate-600">Bases de datos ? SQL CRUD</span>
+    </div>
+  </header>
+  <main class="flex-1 max-w-5xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-8 space-y-6">
+<!-- HERO BANNER SQL CRUD -->
+            <section class="relative overflow-hidden rounded-3xl bg-gradient-to-br from-[#130824] via-[#311042] to-[#0B172A] text-white p-6 sm:p-10 shadow-xl">
+                <div class="absolute -top-24 -right-24 w-72 h-72 rounded-full bg-emerald-400/20 blur-3xl pointer-events-none"></div>
+                <div class="absolute -bottom-24 -left-24 w-72 h-72 rounded-full bg-fuchsia-500/20 blur-3xl pointer-events-none"></div>
+
+                <div class="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                    <div class="lg:col-span-7 space-y-4">
+                        <div class="inline-flex flex-wrap items-center gap-2">
+                            <span class="px-3 py-1 rounded-full text-xs font-bold bg-emerald-400/20 text-emerald-300 border border-emerald-400/30">
+                                Base de Datos
+                            </span>
+                            <span class="px-3 py-1 rounded-full text-xs font-semibold bg-white/10 text-amber-200 border border-white/15">
+                                Quiz Interactivo • 10 min
+                            </span>
+                        </div>
+
+                        <h1 class="text-2xl sm:text-4xl font-extrabold leading-tight tracking-tight">
+                            El lenguaje de los datos: <span class="text-transparent bg-clip-text bg-gradient-to-r from-emerald-300 via-fuchsia-300 to-amber-200">Consultas básicas en SQL (CRUD)</span>
+                        </h1>
+
+                        <p class="text-slate-300 text-sm sm:text-base leading-relaxed">
+                            Aplica las operaciones básicas CRUD en SQL (<strong>INSERT INTO</strong>, <strong>SELECT</strong>, <strong>UPDATE</strong> y <strong>DELETE</strong>) e identifica el papel crítico de la cláusula <strong>WHERE</strong> para delimitar el alcance de cada consulta.
+                        </p>
+
+                        <div class="bg-white/10 backdrop-blur-sm border border-white/15 rounded-2xl p-4 flex items-start gap-3">
+                            <div class="w-8 h-8 rounded-lg bg-[#D4AF37]/20 text-[#FDE047] flex items-center justify-center shrink-0 mt-0.5 font-bold">
+                                🎯
+                            </div>
+                            <div class="text-xs sm:text-sm text-slate-200">
+                                <strong class="text-white block mb-0.5">Objetivo de Aprendizaje:</strong>
+                                Dialogar con una base de datos relacional mediante instrucciones declarativas precisas sin alterar registros fuera del alcance esperado.
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="lg:col-span-5">
+                        <div class="bg-slate-900/80 border border-white/15 rounded-2xl p-4 shadow-inner">
+                            <svg viewBox="0 0 360 220" class="w-full h-auto" role="img" aria-label="Diagrama visual de operaciones SQL CRUD sobre una tabla relacional">
+                                <rect x="18" y="24" width="112" height="40" rx="10" fill="#064E3B" stroke="#34D399" stroke-width="2"/>
+                                <text x="74" y="48" fill="#A7F3D0" font-size="11" font-weight="bold" text-anchor="middle">CREATE · INSERT</text>
+
+                                <rect x="18" y="72" width="112" height="40" rx="10" fill="#0C4A6E" stroke="#38BDF8" stroke-width="2"/>
+                                <text x="74" y="96" fill="#BAE6FD" font-size="11" font-weight="bold" text-anchor="middle">READ · SELECT</text>
+
+                                <rect x="18" y="120" width="112" height="40" rx="10" fill="#78350F" stroke="#FBBF24" stroke-width="2"/>
+                                <text x="74" y="144" fill="#FDE68A" font-size="11" font-weight="bold" text-anchor="middle">UPDATE · SET</text>
+
+                                <rect x="18" y="168" width="112" height="40" rx="10" fill="#881337" stroke="#FB7185" stroke-width="2"/>
+                                <text x="74" y="192" fill="#FECDD3" font-size="11" font-weight="bold" text-anchor="middle">DELETE · FROM</text>
+
+                                <path d="M130 44 L172 95 M130 92 L172 105 M130 140 L172 115 M130 188 L172 125" stroke="#C084FC" stroke-width="2" stroke-dasharray="4 3"/>
+
+                                <rect x="172" y="42" width="170" height="148" rx="14" fill="#1E1B4B" stroke="#A855F7" stroke-width="2"/>
+                                <text x="257" y="66" fill="#E9D5FF" font-size="12" font-weight="bold" text-anchor="middle">TABLA: Estudiantes</text>
+                                <line x1="186" y1="76" x2="328" y2="76" stroke="#4C1D95" stroke-width="1.5"/>
+                                <text x="190" y="96" fill="#93C5FD" font-size="10" font-family="monospace">Matricula | Nombre | Carrera</text>
+                                <text x="190" y="118" fill="#E2E8F0" font-size="10" font-family="monospace">20260101  | C. Pérez | TIC</text>
+                                <text x="190" y="138" fill="#E2E8F0" font-size="10" font-family="monospace">20260118  | S. Ruiz  | Redes</text>
+                                <rect x="184" y="148" width="146" height="26" rx="6" fill="#6B1D3A" stroke="#F472B6" stroke-width="1.2"/>
+                                <text x="257" y="165" fill="#FCE7F3" font-size="10" font-weight="bold" text-anchor="middle">WHERE Matricula = '20260145'</text>
+                            </svg>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- CONTENIDO SQL CRUD EN ESTILO DE CÁPSULA -->
+            <div id="unidad-uapa-sql-crud" class="bg-gradient-to-br from-purple-50 via-fuchsia-50/60 to-amber-50/60 p-5 sm:p-7 rounded-3xl border-2 border-purple-200 space-y-6 text-slate-800 shadow-sm">
+                <!-- CASO PRÁCTICO DE APERTURA -->
+                <div class="bg-white p-5 rounded-2xl border-l-4 border-purple-600 shadow-sm space-y-2">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <span class="text-[11px] font-bold uppercase tracking-wider bg-purple-100 text-purple-800 px-2.5 py-0.5 rounded-full">
+                            🎓 Caso práctico de apertura
+                        </span>
+                        <span class="text-[11px] font-semibold text-fuchsia-700">Escenario real: Control Escolar</span>
+                    </div>
+                    <h2 class="font-bold text-slate-900 text-sm sm:text-base">El día de publicación de calificaciones en control escolar</h2>
+                    <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                        A principios de los años 70, Donald Chamberlin y Raymond Boyce desarrollaron en IBM el lenguaje declarativo <strong>SQL (Structured Query Language)</strong>. En el día de publicación de calificaciones, miles de estudiantes consultan notas, un profesor corrige una captura errónea y servicios escolares registra un ingreso: el motor ejecuta sentencias breves y exactas sobre la fila indicada sin bloquear al resto de los usuarios.
+                    </p>
+                </div>
+
+                <!-- SELECTOR INTERACTIVO + TABLA EN VIVO -->
+                <div class="bg-white p-5 rounded-2xl border border-purple-200 shadow-sm space-y-4">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-100 pb-3">
+                        <div>
+                            <span class="text-[11px] font-bold uppercase tracking-wider text-purple-700">Explorador interactivo CRUD</span>
+                            <h2 class="font-bold text-slate-900 text-sm sm:text-base">Haz clic en cada operación para inspeccionar su consulta y efecto en tabla</h2>
+                        </div>
+                        <div class="flex flex-wrap gap-1.5">
+                            <button type="button" onclick="mostrarComandoCRUD('create')" id="btn-crud-create" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-emerald-600 text-white shadow transition cursor-pointer">
+                                C · INSERT
+                            </button>
+                            <button type="button" onclick="mostrarComandoCRUD('read')" id="btn-crud-read" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-sky-100 text-sky-800 hover:bg-sky-200 transition cursor-pointer">
+                                R · SELECT
+                            </button>
+                            <button type="button" onclick="mostrarComandoCRUD('update')" id="btn-crud-update" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-amber-100 text-amber-900 hover:bg-amber-200 transition cursor-pointer">
+                                U · UPDATE
+                            </button>
+                            <button type="button" onclick="mostrarComandoCRUD('delete')" id="btn-crud-delete" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-rose-100 text-rose-800 hover:bg-rose-200 transition cursor-pointer">
+                                D · DELETE
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
+                        <div id="visor-crud-interactivo" class="lg:col-span-7 space-y-2.5">
+                            <div class="flex flex-wrap items-center justify-between gap-2">
+                                <span class="text-xs font-bold text-emerald-700">Create (INSERT INTO) — Crear / Insertar</span>
+                                <span class="text-[11px] bg-emerald-50 text-emerald-800 border border-emerald-200 px-2.5 py-0.5 rounded-full font-semibold">Agrega filas nuevas</span>
+                            </div>
+                            <p class="text-xs text-slate-600 leading-relaxed">
+                                Agrega nuevos registros (filas) a una tabla existente. Los valores deben coincidir en orden y tipo de dato con las columnas indicadas.
+                            </p>
+                            <pre class="bg-slate-900 text-emerald-300 p-3.5 rounded-xl font-mono text-xs overflow-x-auto border border-slate-700"><code>INSERT INTO Estudiantes (Matricula, Nombre, Carrera)
+VALUES ('20260145', 'Ana López', 'TIC');</code></pre>
+                            <p class="text-[11px] font-medium text-slate-700 bg-slate-50 border border-slate-200 rounded-lg px-3 py-2">
+                                Se agrega la fila de Ana López (20260145) a la tabla Estudiantes.
+                            </p>
+                        </div>
+
+                        <div class="lg:col-span-5 bg-slate-50 rounded-xl border border-slate-200 overflow-hidden">
+                            <div class="px-3 py-2 bg-purple-900 text-white text-xs font-bold flex items-center justify-between">
+                                <span>Vista de Tabla: Estudiantes</span>
+                                <span class="text-[10px] font-mono text-purple-200">SIMULACIÓN</span>
+                            </div>
+                            <div class="overflow-x-auto">
+                                <table class="w-full text-left border-collapse text-xs">
+                                    <thead>
+                                        <tr class="bg-purple-100/70 text-purple-950">
+                                            <th class="px-3 py-2 font-bold">Matricula</th>
+                                            <th class="px-3 py-2 font-bold">Nombre</th>
+                                            <th class="px-3 py-2 font-bold">Carrera</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="sql-live-table-body" class="bg-white">
+                                        <tr class="border-t border-slate-100">
+                                            <td class="px-3 py-2 font-mono text-xs">20260101</td>
+                                            <td class="px-3 py-2 text-xs">Carlos Pérez</td>
+                                            <td class="px-3 py-2 text-xs">TIC</td>
+                                        </tr>
+                                        <tr class="border-t border-slate-100">
+                                            <td class="px-3 py-2 font-mono text-xs">20260118</td>
+                                            <td class="px-3 py-2 text-xs">Sofía Ruiz</td>
+                                            <td class="px-3 py-2 text-xs">Redes</td>
+                                        </tr>
+                                        <tr class="border-t border-slate-100 bg-emerald-50 font-semibold text-emerald-950">
+                                            <td class="px-3 py-2 font-mono text-xs">20260145</td>
+                                            <td class="px-3 py-2 text-xs">Ana López</td>
+                                            <td class="px-3 py-2 text-xs">TIC</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- DESARROLLO CONCEPTUAL: 4 OPERACIONES CRUD -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div class="bg-white p-4 rounded-2xl border-t-4 border-emerald-500 border border-slate-200 shadow-sm space-y-2">
+                        <div class="flex items-center justify-between">
+                            <span class="text-[11px] font-bold uppercase tracking-wider text-emerald-700">Create • Crear / Insertar</span>
+                            <span class="text-[10px] font-bold bg-emerald-100 text-emerald-800 px-2 py-0.5 rounded">C</span>
+                        </div>
+                        <h3 class="font-bold text-slate-900 text-sm">INSERT INTO</h3>
+                        <p class="text-xs text-slate-600 leading-relaxed">
+                            Agrega nuevos registros (filas) a una tabla existente. Los valores deben coincidir en orden y tipo de dato con las columnas definidas.
+                        </p>
+                        <pre class="bg-slate-900 text-emerald-300 p-3 rounded-xl font-mono text-[11px] overflow-x-auto"><code>INSERT INTO Estudiantes (Matricula, Nombre, Carrera)
+VALUES ('20260145', 'Ana López', 'TIC');</code></pre>
+                    </div>
+
+                    <div class="bg-white p-4 rounded-2xl border-t-4 border-sky-500 border border-slate-200 shadow-sm space-y-2">
+                        <div class="flex items-center justify-between">
+                            <span class="text-[11px] font-bold uppercase tracking-wider text-sky-700">Read • Leer / Consultar</span>
+                            <span class="text-[10px] font-bold bg-sky-100 text-sky-800 px-2 py-0.5 rounded">R</span>
+                        </div>
+                        <h3 class="font-bold text-slate-900 text-sm">SELECT</h3>
+                        <p class="text-xs text-slate-600 leading-relaxed">
+                            Extrae información de una o varias tablas sin alterarla. Se combina con <code>FROM</code> para indicar la tabla y con <code>WHERE</code> para filtrar filas.
+                        </p>
+                        <pre class="bg-slate-900 text-sky-300 p-3 rounded-xl font-mono text-[11px] overflow-x-auto"><code>SELECT Nombre, Carrera
+FROM Estudiantes
+WHERE Matricula = '20260145';</code></pre>
+                    </div>
+
+                    <div class="bg-white p-4 rounded-2xl border-t-4 border-amber-500 border border-slate-200 shadow-sm space-y-2">
+                        <div class="flex items-center justify-between">
+                            <span class="text-[11px] font-bold uppercase tracking-wider text-amber-700">Update • Actualizar / Modificar</span>
+                            <span class="text-[10px] font-bold bg-amber-100 text-amber-900 px-2 py-0.5 rounded">U</span>
+                        </div>
+                        <h3 class="font-bold text-slate-900 text-sm">UPDATE</h3>
+                        <p class="text-xs text-slate-600 leading-relaxed">
+                            Cambia valores de registros existentes. La cláusula <code>WHERE</code> actúa como cinturón de seguridad para evitar modificar todas las filas.
+                        </p>
+                        <pre class="bg-slate-900 text-amber-300 p-3 rounded-xl font-mono text-[11px] overflow-x-auto"><code>UPDATE Estudiantes
+SET Carrera = 'Ingeniería de Software'
+WHERE Matricula = '20260145';</code></pre>
+                    </div>
+
+                    <div class="bg-white p-4 rounded-2xl border-t-4 border-rose-500 border border-slate-200 shadow-sm space-y-2">
+                        <div class="flex items-center justify-between">
+                            <span class="text-[11px] font-bold uppercase tracking-wider text-rose-700">Delete • Eliminar</span>
+                            <span class="text-[10px] font-bold bg-rose-100 text-rose-800 px-2 py-0.5 rounded">D</span>
+                        </div>
+                        <h3 class="font-bold text-slate-900 text-sm">DELETE FROM</h3>
+                        <p class="text-xs text-slate-600 leading-relaxed">
+                            Borra registros específicos de una tabla. Usar <code>WHERE</code> es crítico para evitar vaciar la tabla por completo.
+                        </p>
+                        <pre class="bg-slate-900 text-rose-300 p-3 rounded-xl font-mono text-[11px] overflow-x-auto"><code>DELETE FROM Estudiantes
+WHERE Matricula = '20260145';</code></pre>
+                    </div>
+                </div>
+
+                <!-- PARA REFLEXIONAR -->
+                <div class="bg-gradient-to-r from-amber-100 via-amber-50 to-orange-50 p-5 rounded-2xl border-l-4 border-amber-500 shadow-sm space-y-1.5">
+                    <h3 class="font-bold text-amber-950 text-sm">🛡️ Para reflexionar</h3>
+                    <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">
+                        En entornos reales de desarrollo, un <code>UPDATE</code> o un <code>DELETE</code> sin la cláusula <code>WHERE</code> es uno de los errores más críticos en bases de datos. Dominar SQL significa delimitar siempre el alcance de cada instrucción.
+                    </p>
+                </div>
+
+                <!-- AUTOEVALUACIÓN (3 PREGUNTAS) -->
+                <div class="bg-white p-5 rounded-2xl border border-purple-200 shadow-sm space-y-5">
+                    <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-2.5">
+                        <h3 class="font-bold text-purple-950 text-sm sm:text-base">✅ Autoevaluación SQL CRUD</h3>
+                        <span id="sql-quiz-score" class="text-[11px] bg-purple-100 text-purple-800 font-bold px-3 py-1 rounded-full">Puntaje: 0 / 3</span>
+                    </div>
+
+                    <div class="space-y-2 text-xs">
+                        <p class="font-semibold text-slate-800">1. ¿Qué comando de SQL se utiliza únicamente para extraer y visualizar datos sin modificar el contenido de la tabla?</p>
+                        <div class="space-y-1.5">
+                            <button type="button" onclick="responderAutoevaluacionSQL(1, false, 'UPDATE modifica registros existentes; no es el comando de consulta de lectura.', this)" class="sql-opt-1 w-full text-left px-3 py-2 rounded-lg border border-slate-200 hover:bg-purple-50 hover:border-purple-300 transition cursor-pointer">
+                                a. UPDATE
+                            </button>
+                            <button type="button" onclick="responderAutoevaluacionSQL(1, true, 'SELECT extrae y muestra información sin alterar los datos almacenados.', this)" class="sql-opt-1 w-full text-left px-3 py-2 rounded-lg border border-slate-200 hover:bg-purple-50 hover:border-purple-300 transition cursor-pointer">
+                                b. SELECT
+                            </button>
+                            <button type="button" onclick="responderAutoevaluacionSQL(1, false, 'INSERT INTO agrega nuevas filas a una tabla.', this)" class="sql-opt-1 w-full text-left px-3 py-2 rounded-lg border border-slate-200 hover:bg-purple-50 hover:border-purple-300 transition cursor-pointer">
+                                c. INSERT INTO
+                            </button>
+                        </div>
+                        <div id="feedback-sql-1" class="hidden p-2.5 rounded-lg text-xs border"></div>
+                    </div>
+
+                    <div class="space-y-2 text-xs pt-3 border-t border-slate-100">
+                        <p class="font-semibold text-slate-800">2. ¿Qué ocurre si ejecutas DELETE FROM Productos; sin incluir una cláusula WHERE?</p>
+                        <div class="space-y-1.5">
+                            <button type="button" onclick="responderAutoevaluacionSQL(2, false, 'En SQL estándar es sintácticamente válido omitir WHERE en DELETE, por lo que no se cancela automáticamente por sintaxis.', this)" class="sql-opt-2 w-full text-left px-3 py-2 rounded-lg border border-slate-200 hover:bg-purple-50 hover:border-purple-300 transition cursor-pointer">
+                                a. El sistema marca un error de sintaxis y cancela la operación automáticamente.
+                            </button>
+                            <button type="button" onclick="responderAutoevaluacionSQL(2, false, 'Sin condición WHERE, la instrucción no se limita a un solo registro o al último agregado.', this)" class="sql-opt-2 w-full text-left px-3 py-2 rounded-lg border border-slate-200 hover:bg-purple-50 hover:border-purple-300 transition cursor-pointer">
+                                b. Se elimina únicamente el último registro que fue agregado a la tabla.
+                            </button>
+                            <button type="button" onclick="responderAutoevaluacionSQL(2, true, 'Sin una cláusula WHERE que filtre filas, se eliminan todos los registros de la tabla Productos.', this)" class="sql-opt-2 w-full text-left px-3 py-2 rounded-lg border border-slate-200 hover:bg-purple-50 hover:border-purple-300 transition cursor-pointer">
+                                c. Se eliminan todos los registros almacenados dentro de la tabla Productos.
+                            </button>
+                        </div>
+                        <div id="feedback-sql-2" class="hidden p-2.5 rounded-lg text-xs border"></div>
+                    </div>
+
+                    <div class="space-y-2 text-xs pt-3 border-t border-slate-100">
+                        <p class="font-semibold text-slate-800">3. Si necesitas corregir el número telefónico de un cliente registrado, ¿qué instrucción debes utilizar?</p>
+                        <div class="space-y-1.5">
+                            <button type="button" onclick="responderAutoevaluacionSQL(3, true, 'UPDATE con SET y WHERE actualiza el teléfono únicamente del cliente con ID_Cliente = 10.', this)" class="sql-opt-3 w-full text-left px-3 py-2 rounded-lg border border-slate-200 hover:bg-purple-50 hover:border-purple-300 transition cursor-pointer">
+                                a. UPDATE Clientes SET Telefono = '5512345678' WHERE ID_Cliente = 10;
+                            </button>
+                            <button type="button" onclick="responderAutoevaluacionSQL(3, false, 'INSERT INTO se usa para crear nuevos registros, no para modificar un dato existente con WHERE.', this)" class="sql-opt-3 w-full text-left px-3 py-2 rounded-lg border border-slate-200 hover:bg-purple-50 hover:border-purple-300 transition cursor-pointer">
+                                b. INSERT INTO Clientes (Telefono) VALUES ('5512345678') WHERE ID_Cliente = 10;
+                            </button>
+                            <button type="button" onclick="responderAutoevaluacionSQL(3, false, 'SELECT solo consulta el dato, no lo actualiza.', this)" class="sql-opt-3 w-full text-left px-3 py-2 rounded-lg border border-slate-200 hover:bg-purple-50 hover:border-purple-300 transition cursor-pointer">
+                                c. SELECT Telefono FROM Clientes WHERE ID_Cliente = 10;
+                            </button>
+                        </div>
+                        <div id="feedback-sql-3" class="hidden p-2.5 rounded-lg text-xs border"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- REFERENCIAS APA SQL -->
+            <div class="bg-slate-900 text-purple-100 rounded-3xl p-6 border border-purple-900/40">
+                <h2 class="text-sm sm:text-base font-bold text-white mb-2">Referencias Bibliográficas (APA 7.ª edición)</h2>
+                <ul class="space-y-1.5 text-xs text-purple-100/90 leading-relaxed pl-5 -indent-5">
+                    <li>Chamberlin, D. D., &amp; Boyce, R. F. (1974). SEQUEL: A structured English query language. <em>Proceedings of the 1974 ACM SIGFIDET Workshop on Data Description, Access and Control</em>, 249–264.</li>
+                    <li>Elmasri, R., &amp; Navathe, S. B. (2016). <em>Fundamentals of database systems</em> (7.ª ed.). Pearson.</li>
+                    <li>Silberschatz, A., Korth, H. F., &amp; Sudarshan, S. (2020). <em>Database system concepts</em> (7.ª ed.). McGraw-Hill Education.</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- ========================================================= -->
+  </main>
+  <script>
+const sqlCrudDemos = {
+                create: {
+                    sql: "INSERT INTO Estudiantes (Matricula, Nombre, Carrera)\nVALUES ('20260145', 'Ana López', 'TIC');",
+                    nota: "Se agrega la fila de Ana López (20260145) a la tabla Estudiantes.",
+                    rows: [
+                        { matricula: '20260101', nombre: 'Carlos Pérez', carrera: 'TIC', highlight: '' },
+                        { matricula: '20260118', nombre: 'Sofía Ruiz', carrera: 'Redes', highlight: '' },
+                        { matricula: '20260145', nombre: 'Ana López', carrera: 'TIC', highlight: 'bg-emerald-50 font-semibold text-emerald-950' }
+                    ]
+                },
+                read: {
+                    sql: "SELECT Nombre, Carrera\nFROM Estudiantes\nWHERE Matricula = '20260145';",
+                    nota: "Consulta de lectura: filtra únicamente la fila cuya Matricula es '20260145' sin modificar datos.",
+                    rows: [
+                        { matricula: '20260101', nombre: 'Carlos Pérez', carrera: 'TIC', highlight: 'opacity-45' },
+                        { matricula: '20260118', nombre: 'Sofía Ruiz', carrera: 'Redes', highlight: 'opacity-45' },
+                        { matricula: '20260145', nombre: 'Ana López', carrera: 'TIC', highlight: 'bg-sky-50 font-bold text-sky-950 ring-1 ring-sky-300' }
+                    ]
+                },
+                update: {
+                    sql: "UPDATE Estudiantes\nSET Carrera = 'Ingeniería de Software'\nWHERE Matricula = '20260145';",
+                    nota: "La cláusula WHERE delimita el cambio solo a la matrícula '20260145'.",
+                    rows: [
+                        { matricula: '20260101', nombre: 'Carlos Pérez', carrera: 'TIC', highlight: '' },
+                        { matricula: '20260118', nombre: 'Sofía Ruiz', carrera: 'Redes', highlight: '' },
+                        { matricula: '20260145', nombre: 'Ana López', carrera: 'Ingeniería de Software', highlight: 'bg-amber-50 font-bold text-amber-950' }
+                    ]
+                },
+                delete: {
+                    sql: "DELETE FROM Estudiantes\nWHERE Matricula = '20260145';",
+                    nota: "Se elimina únicamente el registro de '20260145'; el resto de la tabla permanece intacto.",
+                    rows: [
+                        { matricula: '20260101', nombre: 'Carlos Pérez', carrera: 'TIC', highlight: '' },
+                        { matricula: '20260118', nombre: 'Sofía Ruiz', carrera: 'Redes', highlight: '' },
+                        { matricula: '20260145', nombre: 'Ana López', carrera: 'TIC', highlight: 'bg-rose-50 line-through text-rose-700' }
+                    ]
+                }
+            };
+
+            const sqlAnswered = {};
+            let sqlScore = 0;
+
+            function mostrarComandoCRUD(tipo) {
+                const visor = document.getElementById('visor-crud-interactivo');
+                const demo = sqlCrudDemos[tipo] || sqlCrudDemos.create;
+
+                const config = {
+                    create: {
+                        tituloClass: 'text-emerald-700',
+                        etiqueta: 'Create (INSERT INTO) — Crear / Insertar',
+                        badgeClass: 'bg-emerald-50 text-emerald-800 border-emerald-200',
+                        badgeTexto: 'Agrega filas nuevas',
+                        desc: 'Agrega nuevos registros (filas) a una tabla existente. Los valores deben coincidir en orden y tipo de dato con las columnas indicadas.',
+                        codeClass: 'text-emerald-300'
+                    },
+                    read: {
+                        tituloClass: 'text-sky-700',
+                        etiqueta: 'Read (SELECT) — Leer / Consultar',
+                        badgeClass: 'bg-sky-50 text-sky-800 border-sky-200',
+                        badgeTexto: 'Consulta sin modificar',
+                        desc: 'Extrae información de una o varias tablas sin alterarla. Se combina con FROM para indicar la tabla y con WHERE para filtrar filas.',
+                        codeClass: 'text-sky-300'
+                    },
+                    update: {
+                        tituloClass: 'text-amber-700',
+                        etiqueta: 'Update (UPDATE) — Actualizar / Modificar',
+                        badgeClass: 'bg-amber-50 text-amber-900 border-amber-200',
+                        badgeTexto: 'Usa WHERE como cinturón de seguridad',
+                        desc: 'Cambia valores de registros existentes. Omitir WHERE modificará todas las filas de la tabla.',
+                        codeClass: 'text-amber-300'
+                    },
+                    delete: {
+                        tituloClass: 'text-rose-700',
+                        etiqueta: 'Delete (DELETE FROM) — Eliminar',
+                        badgeClass: 'bg-rose-50 text-rose-800 border-rose-200',
+                        badgeTexto: 'Delimita el borrado con WHERE',
+                        desc: 'Borra registros específicos de una tabla. Usar WHERE evita vaciar la tabla completa.',
+                        codeClass: 'text-rose-300'
+                    }
+                };
+
+                const actual = config[tipo] || config.create;
+
+                if (visor) {
+                    visor.innerHTML = `
+                        <div class="flex flex-wrap items-center justify-between gap-2">
+                            <span class="text-xs font-bold ${actual.tituloClass}">${actual.etiqueta}</span>
+                            <span class="text-[11px] ${actual.badgeClass} border px-2.5 py-0.5 rounded-full font-semibold">${actual.badgeTexto}</span>
+                        </div>
+                        <p class="text-xs text-slate-600 leading-relaxed">${actual.desc}</p>
+                        <pre class="bg-slate-900 ${actual.codeClass} p-3.5 rounded-xl font-mono text-xs overflow-x-auto border border-slate-700"><code>${demo.sql}</code></pre>
+                        <p class="text-[11px] font-medium text-slate-700 bg-slate-50 border border-slate-200 rounded-lg px-3 py-2">${demo.nota}</p>
+                    `;
+                }
+
+                const tbody = document.getElementById('sql-live-table-body');
+                if (tbody) {
+                    tbody.innerHTML = demo.rows.map((r) => `
+                        <tr class="border-t border-slate-100 transition ${r.highlight}">
+                            <td class="px-3 py-2 font-mono text-xs">${r.matricula}</td>
+                            <td class="px-3 py-2 text-xs">${r.nombre}</td>
+                            <td class="px-3 py-2 text-xs">${r.carrera}</td>
+                        </tr>
+                    `).join('');
+                }
+
+                const estilosBotones = {
+                    create: { activa: 'bg-emerald-600 text-white shadow', inactiva: 'bg-emerald-100 text-emerald-800 hover:bg-emerald-200' },
+                    read: { activa: 'bg-sky-600 text-white shadow', inactiva: 'bg-sky-100 text-sky-800 hover:bg-sky-200' },
+                    update: { activa: 'bg-amber-600 text-white shadow', inactiva: 'bg-amber-100 text-amber-900 hover:bg-amber-200' },
+                    delete: { activa: 'bg-rose-600 text-white shadow', inactiva: 'bg-rose-100 text-rose-800 hover:bg-rose-200' }
+                };
+
+                Object.keys(estilosBotones).forEach((clave) => {
+                    const btn = document.getElementById(`btn-crud-${clave}`);
+                    if (!btn) return;
+                    btn.className = `px-3 py-1.5 rounded-lg text-xs font-bold transition cursor-pointer ${clave === tipo ? estilosBotones[clave].activa : estilosBotones[clave].inactiva}`;
+                });
+            }
+
+            function responderAutoevaluacionSQL(numeroPregunta, esCorrecta, mensaje, btnEl) {
+                const caja = document.getElementById(`feedback-sql-${numeroPregunta}`);
+                const badge = document.getElementById('sql-quiz-score');
+                if (!caja) return;
+
+                document.querySelectorAll(`.sql-opt-${numeroPregunta}`).forEach((b) => {
+                    b.classList.remove('bg-emerald-50', 'border-emerald-400', 'text-emerald-950', 'bg-rose-50', 'border-rose-400', 'text-rose-950', 'font-bold');
+                });
+
+                caja.classList.remove('hidden', 'bg-emerald-50', 'border-emerald-300', 'text-emerald-900', 'bg-rose-50', 'border-rose-300', 'text-rose-900');
+
+                if (esCorrecta) {
+                    if (btnEl) btnEl.classList.add('bg-emerald-50', 'border-emerald-400', 'text-emerald-950', 'font-bold');
+                    caja.classList.add('bg-emerald-50', 'border-emerald-300', 'text-emerald-900');
+                    caja.innerHTML = `<span class="font-bold">¡Correcto!</span> ${mensaje}`;
+                    if (!sqlAnswered[numeroPregunta]) {
+                        sqlAnswered[numeroPregunta] = true;
+                        sqlScore += 1;
+                    }
+                } else {
+                    if (btnEl) btnEl.classList.add('bg-rose-50', 'border-rose-400', 'text-rose-950', 'font-bold');
+                    caja.classList.add('bg-rose-50', 'border-rose-300', 'text-rose-900');
+                    caja.innerHTML = `<span class="font-bold">Inténtalo de nuevo:</span> ${mensaje}`;
+                }
+
+                if (badge) {
+                    badge.textContent = `Puntaje: ${sqlScore} / 3`;
+                }
+            }
+    mostrarComandoCRUD('create');
+  </script>
+</body>
+</html>

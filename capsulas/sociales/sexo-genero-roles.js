@@ -1,7 +1,6 @@
 export default {
     orden: 11,
 
-        id: 111,
         titulo: "Conceptos clave: Sexo, género y roles sociales",
         area: "Humanidades, ciencias sociales y formación ética",
         materia: "Perspectiva de género",

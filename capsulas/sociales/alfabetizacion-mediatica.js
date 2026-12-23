@@ -1,6 +1,5 @@
 export default {
     orden: 15,
-    id: 115,
     titulo: "Alfabetización mediática: verificación de fuentes y detección de desinformación",
     area: "Humanidades, ciencias sociales y formación ética",
     materia: "APA 7",

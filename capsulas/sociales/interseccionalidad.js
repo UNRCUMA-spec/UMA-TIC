@@ -1,6 +1,5 @@
 export default {
     orden: 16,
-    id: 116,
     titulo: "Interseccionalidad: cruces de desigualdades sociales",
     area: "Humanidades, ciencias sociales y formación ética",
     materia: "Perspectiva de género",

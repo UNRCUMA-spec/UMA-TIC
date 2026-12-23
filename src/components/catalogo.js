@@ -31,7 +31,6 @@ export function renderCatalogo(filtradas, area) {
     const esCatalogoSocial = area === AREA_SOCIAL;
 
     const grid = document.getElementById('gridCapsulas');
-    grid.innerHTML = '';
     if(filtradas.length === 0) {
         grid.innerHTML = `<div class="col-span-full text-center py-12 text-slate-500">
             <i class="fas fa-folder-open text-4xl mb-3 text-slate-300"></i>
@@ -40,6 +39,7 @@ export function renderCatalogo(filtradas, area) {
         return;
     }
 
+    const tarjetas = [];
     let materiaActual = null;
     filtradas.forEach(cap => {
         const portadaSocial = cap.area === AREA_SOCIAL ? portadasSociales[cap.materia] : null;
@@ -78,15 +78,15 @@ export function renderCatalogo(filtradas, area) {
         }
 
         if(esCatalogoSocial && cap.materia !== materiaActual) {
-            grid.innerHTML += `
+            tarjetas.push(`
                 <div class="col-span-full border-b border-emerald-200 pb-2 pt-4">
                     <h3 class="text-xl font-bold text-emerald-900">${cap.materia}</h3>
                 </div>
-            `;
+            `);
             materiaActual = cap.materia;
         }
 
-        grid.innerHTML += `
+        tarjetas.push(`
             <div class="bg-white rounded-2xl shadow-md border border-slate-200 hover:shadow-xl transition duration-300 flex flex-col overflow-hidden group ${portadaSocial ? 'social-capsule-card' : ''}">
                 ${portadaSocial ? `
                     <figure class="social-card-cover">
@@ -97,6 +97,15 @@ export function renderCatalogo(filtradas, area) {
                         </span>
                     </figure>
                 ` : `
+                    ${cap.mostrarPortadaCatalogo && cap.imagenPortada ? `
+                        <figure class="capsule-card-cover">
+                            <img data-capsule-cover src="${cap.imagenPortada}" alt="${cap.imagenAlt || cap.titulo}" width="960" height="540" loading="lazy" decoding="async">
+                            <span class="capsule-card-cover-fallback" role="img" aria-label="Carátula no disponible. ${cap.imagenAlt || cap.titulo}">
+                                <i class="fas fa-image" aria-hidden="true"></i>
+                                <span>Carátula no disponible</span>
+                            </span>
+                        </figure>
+                    ` : ''}
                     <div class="${colorHeader} p-4 flex justify-between items-center border-b">
                         <span class="text-[11px] font-semibold uppercase tracking-wider bg-black/20 px-2.5 py-0.5 rounded">${cap.area}</span>
                         <span class="text-xs text-slate-200"><i class="far fa-clock mr-1"></i>${cap.duracion}</span>
@@ -124,8 +133,10 @@ export function renderCatalogo(filtradas, area) {
                     </div>
                 </div>
             </div>
-        `;
+        `);
     });
+
+    grid.innerHTML = tarjetas.join('');
 
     grid.querySelectorAll('[data-social-cover]').forEach(image => {
         image.addEventListener('error', () => {
@@ -133,4 +144,14 @@ export function renderCatalogo(filtradas, area) {
             image.closest('.social-card-cover').classList.add('is-fallback');
         }, { once: true });
     });
+
+    grid.querySelectorAll('[data-capsule-cover]').forEach(image => {
+        const mostrarAviso = () => {
+            image.hidden = true;
+            image.closest('.capsule-card-cover').classList.add('is-fallback');
+        };
+        image.addEventListener('error', mostrarAviso, { once: true });
+        if (image.complete && image.naturalWidth === 0) mostrarAviso();
+    });
+
 }
