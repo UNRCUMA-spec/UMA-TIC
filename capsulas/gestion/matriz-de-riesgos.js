@@ -12,7 +12,7 @@ export default {
         "Impacto",
         "Gestión"
     ],
-    "explicacion": "Todo proyecto enfrenta eventos inciertos que pueden afectar su costo, su calendario o su calidad. Como casi nunca se puede atender todo a la vez, hace falta una forma ordenada de decidir qué riesgos vigilar primero.<br><br>La matriz de riesgos resuelve esa necesidad. En esta cápsula se explica qué es, cómo se califica cada riesgo multiplicando su probabilidad por su impacto, cómo se interpretan las zonas de color y cuáles son las cuatro respuestas más comunes: evitar, mitigar, transferir y aceptar.<br><br>Incluye un ejercicio para relacionar conceptos, cinco preguntas de repaso con retroalimentación y las referencias consultadas. Está dirigida a estudiantes que ya conocen lo básico de administración de proyectos.",
+    "explicacion": "Todo proyecto enfrenta eventos inciertos que pueden afectar su costo, su calendario o su calidad. Como casi nunca se puede atender todo a la vez, hace falta una forma ordenada de decidir qué riesgos vigilar primero.<br><br>Un riesgo es un evento incierto que, si ocurre, afecta los objetivos de un proyecto. La matriz de riesgos es una herramienta visual para categorizarlos y evaluar qué tan graves son.<br><br>Es una cuadrícula con dos ejes: la probabilidad de que el riesgo ocurra y el impacto que tendría. El riesgo con probabilidad alta e impacto alto se considera crítico y es el primero que se atiende.<br><br>Una escala común va de 1 a 5 en cada eje, y la calificación del riesgo es el producto de ambos. Con esa escala el puntaje va de 1 a 25: de 1 a 6 es bajo, de 7 a 12 es medio y de 13 a 25 es alto. Ejemplo: una filtración de datos con impacto 4 y probabilidad 4 obtiene 16, es decir, riesgo alto.<br><br>Después se elige una respuesta. Mitigar reduce la probabilidad o el impacto. Transferir pasa el riesgo a un tercero, por ejemplo con un seguro. Aceptar consiste en vigilarlo sin actuar todavía, y suele aplicarse a riesgos de baja probabilidad y bajo impacto. Evitar cambia el plan para eliminar el riesgo.<br><br>La matriz no predice el futuro: ordena las prioridades y debe revisarse durante el proyecto.",
     "recursoHtml": "<img src=\"assets/visuales/gestion/matriz-de-riesgos-infografia.png\" alt=\"Infografía: Matriz de riesgos: qué atender primero\" class=\"w-full rounded-xl border border-slate-200\">",
     "quiz": [
         {
@@ -92,17 +92,41 @@ export default {
 
     practicaUrl: "assets/visuales/gestion/matriz-de-riesgos.html",
 
-    // Coloca el botón de la práctica interactiva justo después del ejercicio (sección 3).
+    // Sustituye el bloque de preguntas por el acceso a la pantalla de ejercicios:
+    // todas las actividades (preguntas de repaso y práctica interactiva) viven allí.
     activar(contenedor) {
-        const ejercicio = contenedor.querySelector('.practice-question')?.closest('.space-y-3, section');
-        if (!ejercicio || contenedor.querySelector('[data-practica-interactiva]')) return;
+        const bloque = contenedor.querySelector('.practice-question')?.closest('#capsula-preguntas, .space-y-3, section');
+        if (!bloque || contenedor.querySelector('[data-practica-interactiva]')) return;
+        const texto = 'Pon a prueba lo aprendido en la pantalla de ejercicios: ahí están las actividades interactivas y las preguntas de repaso con retroalimentación.';
         const enlace = document.createElement('a');
         enlace.href = this.practicaUrl;
         enlace.target = '_blank';
         enlace.rel = 'noopener';
         enlace.dataset.practicaInteractiva = '';
-        enlace.className = 'mt-4 inline-block rounded-lg px-4 py-2 text-sm font-semibold text-white bg-slate-800 hover:bg-slate-900';
-        enlace.textContent = 'Abrir la práctica interactiva';
-        ejercicio.insertAdjacentElement('afterend', enlace);
+        enlace.textContent = 'Ir a los ejercicios';
+        if (bloque.id === 'capsula-preguntas') {
+            // Vista rediseñada: conserva el encabezado de sección.
+            bloque.innerHTML = `
+                <div class="capsule-section-heading">
+                    <span class="capsule-section-number">03</span>
+                    <div>
+                        <p class="text-xs font-bold uppercase tracking-[0.16em] text-vino-700">Practica lo aprendido</p>
+                        <h2 class="mt-1 text-xl font-bold text-slate-900 sm:text-2xl">Ejercicios</h2>
+                    </div>
+                </div>
+                <div class="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm"><p class="text-sm leading-relaxed text-slate-700">${texto}</p></div>`;
+            enlace.className = 'mt-4 inline-block rounded-lg px-4 py-2 text-sm font-semibold text-white bg-slate-800 hover:bg-slate-900';
+            bloque.querySelector('div.rounded-2xl').appendChild(enlace);
+        } else {
+            // Vista anterior.
+            bloque.innerHTML = `
+                <h3 class="text-base font-bold text-vino-900 flex items-center">
+                    <span class="bg-vino-800 text-white rounded-full w-6 h-6 inline-flex items-center justify-center text-xs mr-2">3</span>
+                    Ejercicios
+                </h3>
+                <div class="pl-8 space-y-3"><p class="text-sm text-slate-700 leading-relaxed">${texto}</p></div>`;
+            enlace.className = 'mt-2 ml-8 inline-block rounded-lg px-4 py-2 text-sm font-semibold text-white bg-slate-800 hover:bg-slate-900';
+            bloque.appendChild(enlace);
+        }
     }
 };
