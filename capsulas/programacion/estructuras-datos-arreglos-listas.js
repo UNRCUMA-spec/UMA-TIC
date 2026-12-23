@@ -2,6 +2,9 @@ export default {
     orden: 21,
     vista: 'redisenada',
     titulo: "Arreglos y listas: almacenar datos en secuencia",
+    imagenPortada: "assets/images/portadas/portada-estructuras-arreglos-listas.svg",
+    mostrarPortadaCatalogo: true,
+    imagenAlt: "Comparación entre un arreglo con posiciones consecutivas y una lista enlazada formada por nodos.",
     area: "Programación y desarrollo de software",
     duracion: "8 a 12 minutos",
     nivel: "Inicial",
@@ -41,6 +44,12 @@ export default {
     },
     descripcionRecurso: "Comparación visual de índices de arreglo y nodos enlazados.",
     recursoHtml: `
+        <figure class="overflow-hidden rounded-xl border border-slate-200 bg-white">
+            <img src="assets/images/portadas/portada-estructuras-arreglos-listas.svg"
+             alt="Ilustración de un arreglo con índices consecutivos y una lista enlazada"
+             class="w-full">
+            <figcaption class="px-4 pb-4 text-sm text-slate-600">Los arreglos permiten direccionar por índice; las listas enlazadas conectan nodos mediante referencias.</figcaption>
+        </figure>
         <div class="grid gap-4 md:grid-cols-2">
             <section class="rounded-xl border border-indigo-200 bg-indigo-50 p-4">
                 <h4 class="font-bold text-indigo-950">Arreglo</h4>
@@ -59,8 +68,8 @@ export default {
             </section>
         </div>
     `,
-    videoId: "RBSGKlAvoiM",
-    videoTitulo: "Data Structures Easy to Advanced Course — freeCodeCamp",
+    videoId: "gdcIFj6fR5Q",
+    videoTitulo: "Arrays vs Listas en Java | ArrayList y LinkedList — Cegrisaes (aprox. 8 min)",
     ejercicioPregunta: "¿Por qué un arreglo suele ofrecer acceso rápido a la posición i?",
     opciones: [
         "A) Porque siempre recorre todos los elementos.",
@@ -117,6 +126,7 @@ export default {
     referencias: [
         { titulo: "Cormen, Leiserson, Rivest & Stein. Introduction to Algorithms.", url: "https://mitpress.mit.edu/9780262046305/introduction-to-algorithms/" },
         { titulo: "MDN Web Docs. Array.", url: "https://developer.mozilla.org/es/docs/Web/JavaScript/Reference/Global_Objects/Array" },
-        { titulo: "freeCodeCamp. Data Structures Easy to Advanced Course (video).", url: "https://www.youtube.com/watch?v=RBSGKlAvoiM" }
+        { titulo: "Cegrisaes. Arrays vs Listas en Java | ArrayList y LinkedList (video en español, aprox. 8 min).", url: "https://www.youtube.com/watch?v=gdcIFj6fR5Q" },
+        { titulo: "Arnau Gómez. LISTAS ENLAZADAS: explicación con DIBUJOS (video complementario en español, aprox. 10 min).", url: "https://www.youtube.com/watch?v=XLAlSZCBRIQ" }
     ]
 };
