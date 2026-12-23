@@ -1,0 +1,667 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Cápsula UMA-TIC | Sistemas de Información: ERP, CRM, SCM y BI</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet" />
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #F4F6FA;
+            color: #1E293B;
+        }
+        h1, h2, h3, .font-heading {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+        }
+        code, pre {
+            font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+        }
+        .si-chip {
+            cursor: grab;
+            user-select: none;
+            touch-action: manipulation;
+            transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
+        }
+        .si-chip:active { cursor: grabbing; }
+        .si-chip.selected-chip {
+            transform: scale(1.02);
+            box-shadow: 0 0 0 3px #4338ca;
+            border-color: #4338ca !important;
+            background-color: #eef2ff !important;
+        }
+        .si-slot {
+            min-height: 54px;
+            transition: background-color 0.2s ease, border-color 0.2s ease;
+        }
+        .si-slot.drag-over {
+            background-color: #e0e7ff !important;
+            border-color: #4338ca !important;
+            border-style: solid !important;
+        }
+        .pair-badge.hidden {
+            display: none !important;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+    <!-- Barra Superior Institucional UMA-TIC -->
+    <header class="sticky top-0 z-50 bg-white/95 backdrop-blur-md border-b border-slate-200 shadow-sm">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
+            <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-[#6B1D3A] to-[#4A1227] flex items-center justify-center text-white font-bold shadow-sm">
+                    <svg class="w-5 h-5 text-[#D4AF37]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                        <rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/>
+                        <rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/>
+                    </svg>
+                </div>
+                <div>
+                    <div class="flex items-center gap-2">
+                        <span class="font-heading font-extrabold text-slate-900 tracking-tight text-base sm:text-lg">UMA-TIC</span>
+                        <span class="hidden sm:inline-block text-[11px] font-semibold px-2 py-0.5 rounded-full bg-[#6B1D3A]/10 text-[#6B1D3A]">UNRC • LTIC</span>
+                    </div>
+                    <p class="text-[11px] text-slate-500 hidden sm:block">Unidades de Microaprendizaje en TIC</p>
+                </div>
+            </div>
+
+            <div class="flex items-center gap-2 bg-slate-100 px-3 py-1.5 rounded-full text-xs font-semibold text-slate-700">
+                <svg class="w-3.5 h-3.5 text-indigo-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                    <circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/>
+                </svg>
+                <span>14 min</span>
+            </div>
+        </div>
+        <div class="w-full h-1 bg-slate-100">
+            <div id="reading-progress" class="h-full bg-gradient-to-r from-[#6B1D3A] via-indigo-600 to-sky-500 w-0 transition-all duration-150"></div>
+        </div>
+    </header>
+
+    <main class="flex-1 max-w-5xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-8 space-y-8">
+
+        <!-- HERO BANNER -->
+        <section class="relative overflow-hidden rounded-3xl bg-gradient-to-br from-[#120714] via-[#1E1B4B] to-[#0B172A] text-white p-6 sm:p-10 shadow-xl">
+            <div class="absolute -top-24 -right-24 w-72 h-72 rounded-full bg-indigo-400/20 blur-3xl pointer-events-none"></div>
+            <div class="absolute -bottom-24 -left-24 w-72 h-72 rounded-full bg-[#6B1D3A]/30 blur-3xl pointer-events-none"></div>
+
+            <div class="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                <div class="lg:col-span-7 space-y-4">
+                    <div class="inline-flex flex-wrap items-center gap-2">
+                        <span class="px-3 py-1 rounded-full text-xs font-bold bg-indigo-500/20 text-indigo-200 border border-indigo-400/30">
+                            UCA: Datos, Sistemas de Información e IA
+                        </span>
+                        <span class="px-3 py-1 rounded-full text-xs font-bold bg-white/10 text-slate-200">
+                            Nivel Intermedio • 14 min
+                        </span>
+                    </div>
+
+                    <h1 class="text-2xl sm:text-4xl font-extrabold leading-tight tracking-tight">
+                        Sistemas de Información: <span class="text-transparent bg-clip-text bg-gradient-to-r from-indigo-300 via-sky-200 to-[#FDE047]">ERP, CRM, SCM y BI</span>
+                    </h1>
+
+                    <p class="text-slate-200 text-sm sm:text-base leading-relaxed">
+                        Comprende cómo se articulan los sistemas transaccionales, las plataformas empresariales y la analítica para eliminar silos, mejorar la trazabilidad y respaldar decisiones.
+                    </p>
+
+                    <div class="bg-white/10 backdrop-blur-sm border border-white/15 rounded-2xl p-4 flex items-start gap-3">
+                        <div class="w-8 h-8 rounded-lg bg-[#D4AF37]/20 text-[#FDE047] flex items-center justify-center shrink-0 mt-0.5 font-bold">
+                            🎯
+                        </div>
+                        <div class="text-xs sm:text-sm text-slate-200">
+                            <strong class="text-white block mb-0.5">Objetivo de Aprendizaje:</strong>
+                            Diferenciar TPS, MIS, DSS, ERP, CRM, SCM y BI, y elegir patrones de integración (APIs, ETL/ELT, MDM) según el problema operativo.
+                        </div>
+                    </div>
+                </div>
+
+                <div class="lg:col-span-5 flex justify-center">
+                    <div class="w-full max-w-sm bg-slate-900/60 border border-white/15 rounded-2xl overflow-hidden shadow-inner">
+                        <img
+                            src="../../../assets/visuales/bases-de-datos/sistemas-informacion-erp-crm-bi.png"
+                            alt="Portada UMA-TIC UNRC: Sistemas de Información, ERP, CRM y BI"
+                            class="w-full h-44 object-cover block"
+                        />
+                        <div class="p-3 text-xs text-indigo-100 space-y-1">
+                            <div class="font-bold text-white">Arquitectura Conectada</div>
+                            <p class="text-slate-300">Captura (TPS/POS) → Orquestación (ERP/CRM/SCM) → Analítica (Data Warehouse / BI).</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECCIÓN 1: MARCO TEÓRICO AMPLIADO -->
+        <section class="bg-white rounded-3xl p-6 sm:p-8 shadow-sm border border-slate-200/80 space-y-6">
+            <div class="flex items-center gap-3">
+                <span class="w-8 h-8 rounded-xl bg-indigo-600/15 text-indigo-700 font-extrabold flex items-center justify-center text-sm">1</span>
+                <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900">Arquitectura y Niveles de los Sistemas de Información</h2>
+            </div>
+
+            <div class="space-y-3 text-slate-600 text-sm sm:text-base leading-relaxed">
+                <p>
+                    Un <strong class="text-slate-900">Sistema de Información (SI)</strong> integra hardware, software, datos, procesos y personas para recolectar, validar, almacenar, transformar y distribuir información útil (Laudon &amp; Laudon, 2022). Su valor no depende solo de la tecnología, sino de la alineación con los flujos de trabajo y la calidad de los datos maestros.
+                </p>
+                <p>
+                    Cuando las áreas operan con aplicaciones aisladas o planillas manuales, surgen <strong class="text-[#6B1D3A]">silos de información</strong>: inventarios desfasados, clientes duplicados y KPIs contradictorios entre finanzas, logística y ventas.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                <div class="bg-indigo-50/60 border border-indigo-200 border-l-4 border-l-indigo-700 rounded-2xl p-4">
+                    <span class="text-[11px] font-extrabold uppercase text-indigo-800">Nivel Operativo</span>
+                    <h3 class="font-bold text-slate-900 text-sm mt-1">TPS (Procesamiento de Transacciones)</h3>
+                    <p class="text-xs text-slate-600 mt-1 leading-relaxed">Registra ventas, cobros, pedidos y movimientos de almacén con alta integridad (ACID) y baja latencia.</p>
+                </div>
+                <div class="bg-sky-50/60 border border-sky-200 border-l-4 border-l-sky-700 rounded-2xl p-4">
+                    <span class="text-[11px] font-extrabold uppercase text-sky-800">Nivel Táctico</span>
+                    <h3 class="font-bold text-slate-900 text-sm mt-1">MIS (Información Gerencial)</h3>
+                    <p class="text-xs text-slate-600 mt-1 leading-relaxed">Resume operaciones diarias en reportes periódicos, comparativos de metas y alertas por desviación.</p>
+                </div>
+                <div class="bg-violet-50/60 border border-violet-200 border-l-4 border-l-violet-700 rounded-2xl p-4">
+                    <span class="text-[11px] font-extrabold uppercase text-violet-800">Nivel Estratégico</span>
+                    <h3 class="font-bold text-slate-900 text-sm mt-1">DSS / EIS / BI</h3>
+                    <p class="text-xs text-slate-600 mt-1 leading-relaxed">Cruza series históricas, pronósticos y dimensiones múltiples para apoyar decisiones de expansión o precios.</p>
+                </div>
+            </div>
+
+            <div class="overflow-x-auto rounded-2xl border border-slate-200">
+                <table class="w-full text-xs text-left border-collapse">
+                    <thead>
+                        <tr class="bg-slate-900 text-white">
+                            <th class="p-3 font-semibold">Plataforma</th>
+                            <th class="p-3 font-semibold">Núcleo de Negocio</th>
+                            <th class="p-3 font-semibold">Dato Principal</th>
+                            <th class="p-3 font-semibold">Riesgo Típico si Falla</th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-slate-200 bg-white">
+                        <tr>
+                            <td class="p-2.5 font-bold text-slate-900">ERP</td>
+                            <td class="p-2.5">Contabilidad, compras, finanzas, RR. HH. y recursos</td>
+                            <td class="p-2.5">Plan de cuentas, asientos, pólizas, activos</td>
+                            <td class="p-2.5">Cierres contables tardíos y sobrecostos</td>
+                        </tr>
+                        <tr class="bg-slate-50/70">
+                            <td class="p-2.5 font-bold text-slate-900">CRM</td>
+                            <td class="p-2.5">Prospección, ventas, seguimiento y posventa</td>
+                            <td class="p-2.5">Leads, embudos, interacciones, NPS/CSAT</td>
+                            <td class="p-2.5">Pérdida de oportunidades y atención fragmentada</td>
+                        </tr>
+                        <tr>
+                            <td class="p-2.5 font-bold text-slate-900">SCM</td>
+                            <td class="p-2.5">Abastecimiento, manufactura, rutas y distribución</td>
+                            <td class="p-2.5">Órdenes de compra, lead time, stock de seguridad</td>
+                            <td class="p-2.5">Quiebres de stock o exceso de merma</td>
+                        </tr>
+                        <tr class="bg-slate-50/70">
+                            <td class="p-2.5 font-bold text-slate-900">BI / Data Warehouse</td>
+                            <td class="p-2.5">Consolidación analítica y tableros ejecutivos</td>
+                            <td class="p-2.5">Tablas de hechos, dimensiones, KPIs históricos</td>
+                            <td class="p-2.5">Decisiones basadas en métricas inconsistentes</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- SECCIÓN 2: SIMULADOR DE INTEGRACIÓN -->
+        <section class="bg-white rounded-3xl p-6 sm:p-8 shadow-sm border border-slate-200/80 space-y-4">
+            <div class="flex items-center gap-3">
+                <span class="w-8 h-8 rounded-xl bg-emerald-600/15 text-emerald-700 font-extrabold flex items-center justify-center text-sm">2</span>
+                <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900">Simulador: Patrones de Integración Empresarial</h2>
+            </div>
+            <p class="text-slate-600 text-sm">Elige un escenario para inspeccionar el patrón recomendado:</p>
+
+            <div class="flex flex-wrap gap-2">
+                <button type="button" id="btn-si-api" onclick="simularIntegracionSI('api')" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-indigo-700 text-white transition">Tiempo Real (APIs / Eventos)</button>
+                <button type="button" id="btn-si-etl" onclick="simularIntegracionSI('etl')" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-slate-100 text-slate-700 hover:bg-indigo-50 border border-slate-200 transition">Analítica Histórica (ETL/ELT)</button>
+                <button type="button" id="btn-si-mdm" onclick="simularIntegracionSI('mdm')" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-slate-100 text-slate-700 hover:bg-indigo-50 border border-slate-200 transition">Datos Maestros (MDM)</button>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-4 items-start">
+                <div class="md:col-span-7 space-y-1.5">
+                    <div id="si-sim-titulo" class="text-xs sm:text-sm font-bold text-indigo-950">Patrón: APIs REST / Webhooks y Colas de Eventos</div>
+                    <pre id="si-sim-code" class="bg-slate-900 text-indigo-200 p-4 rounded-2xl text-xs overflow-x-auto border border-slate-800">Caso: Confirmar pedido en CRM -> Reservar stock en ERP
+Latencia: Baja (segundos)
+Resiliencia: Reintentos idempotentes + Dead-Letter Queue</pre>
+                </div>
+                <div class="md:col-span-5 bg-indigo-50/50 border border-indigo-100 rounded-2xl p-4 text-xs sm:text-sm space-y-1.5">
+                    <div class="font-bold text-indigo-950">Criterio de Diseño</div>
+                    <div id="si-sim-meta" class="text-slate-700 space-y-1">
+                        <div><strong>Ventaja:</strong> Ayuda a prevenir sobreventas si la reserva de stock se controla de forma transaccional.</div>
+                        <div><strong>Precaución:</strong> Controlar timeouts y duplicados.</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ORDEN NUEVO DE PREGUNTAS: 1. V/F -> 2. Completar -> 3. Columnas -> 4. Emparejamiento -> 5. Quiz (5 preguntas) -->
+
+        <!-- DINÁMICA 1: VERDADERO O FALSO -->
+        <section class="bg-white rounded-3xl p-6 sm:p-8 shadow-sm border border-slate-200/80 space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+                <div class="flex items-center gap-3">
+                    <span class="w-8 h-8 rounded-xl bg-amber-600/15 text-amber-700 font-extrabold flex items-center justify-center text-sm">3</span>
+                    <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900">Dinámica 1 • Verdadero o Falso</h2>
+                </div>
+                <span class="text-xs font-bold bg-amber-50 text-amber-900 border border-amber-200 px-3 py-1 rounded-full">Diagnóstico Inicial</span>
+            </div>
+
+            <div class="border border-slate-200 rounded-2xl p-4 space-y-2">
+                <p class="text-xs sm:text-sm font-bold text-slate-900">1. "Un CRM es suficiente por sí solo para gestionar la contabilidad fiscal y la nómina de toda la empresa."</p>
+                <div class="flex gap-2">
+                    <button type="button" data-si-tf="1" data-val="V" class="si-tf-btn px-4 py-1.5 rounded-lg border border-slate-300 text-xs font-bold">Verdadero</button>
+                    <button type="button" data-si-tf="1" data-val="F" class="si-tf-btn px-4 py-1.5 rounded-lg border border-slate-300 text-xs font-bold">Falso</button>
+                </div>
+                <div id="si-tf-fb-1" class="hidden p-2.5 rounded-lg text-xs font-semibold border"></div>
+            </div>
+
+            <div class="border border-slate-200 rounded-2xl p-4 space-y-2">
+                <p class="text-xs sm:text-sm font-bold text-slate-900">2. "Ejecutar consultas analíticas pesadas directamente sobre la base TPS de ventas puede degradar el cobro en caja."</p>
+                <div class="flex gap-2">
+                    <button type="button" data-si-tf="2" data-val="V" class="si-tf-btn px-4 py-1.5 rounded-lg border border-slate-300 text-xs font-bold">Verdadero</button>
+                    <button type="button" data-si-tf="2" data-val="F" class="si-tf-btn px-4 py-1.5 rounded-lg border border-slate-300 text-xs font-bold">Falso</button>
+                </div>
+                <div id="si-tf-fb-2" class="hidden p-2.5 rounded-lg text-xs font-semibold border"></div>
+            </div>
+        </section>
+
+        <!-- DINÁMICA 2: COMPLETAR FRASES -->
+        <section class="bg-white rounded-3xl p-6 sm:p-8 shadow-sm border border-slate-200/80 space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+                <div class="flex items-center gap-3">
+                    <span class="w-8 h-8 rounded-xl bg-emerald-600/15 text-emerald-700 font-extrabold flex items-center justify-center text-sm">4</span>
+                    <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900">Dinámica 2 • Completar Frases Técnicas</h2>
+                </div>
+                <span class="text-xs font-bold bg-emerald-50 text-emerald-900 border border-emerald-200 px-3 py-1 rounded-full">Contexto Operativo</span>
+            </div>
+
+            <div class="bg-indigo-50/40 border border-indigo-100 rounded-2xl p-4 space-y-3 text-xs sm:text-sm text-slate-800">
+                <div>
+                    1. Para consolidar métricas de varias fuentes en un modelo dimensional se emplean flujos
+                    <select id="si-cloze-1" class="mx-1 px-2.5 py-1 rounded-lg border border-indigo-300 bg-white font-semibold">
+                        <option value="">-- elegir --</option>
+                        <option value="etl">ETL / ELT</option>
+                        <option value="dns">DNS recursivo</option>
+                        <option value="css">CSS Grid</option>
+                    </select>.
+                </div>
+                <div>
+                    2. La disciplina que unifica identificadores de clientes o productos entre sistemas se conoce como
+                    <select id="si-cloze-2" class="mx-1 px-2.5 py-1 rounded-lg border border-indigo-300 bg-white font-semibold">
+                        <option value="">-- elegir --</option>
+                        <option value="mdm">MDM (Master Data Management)</option>
+                        <option value="raid">RAID 0 sin respaldo</option>
+                        <option value="ftp">FTP anónimo</option>
+                    </select>.
+                </div>
+            </div>
+            <div class="flex flex-wrap gap-2">
+                <button type="button" id="btn-verificar-si-cloze" class="px-4 py-2 rounded-xl bg-indigo-700 hover:bg-indigo-800 text-white text-xs font-bold">Comprobar frases</button>
+                <button type="button" id="btn-reiniciar-si-cloze" class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 border border-slate-300 text-xs font-semibold">Reiniciar</button>
+            </div>
+            <div id="si-cloze-fb" class="hidden p-3 rounded-xl text-xs font-semibold border"></div>
+        </section>
+
+        <!-- DINÁMICA 3: RELACIONAR COLUMNAS -->
+        <section class="bg-white rounded-3xl p-6 sm:p-8 shadow-sm border border-slate-200/80 space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+                <div class="flex items-center gap-3">
+                    <span class="w-8 h-8 rounded-xl bg-sky-600/15 text-sky-700 font-extrabold flex items-center justify-center text-sm">5</span>
+                    <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900">Dinámica 3 • Relacionar Columnas A ↔ B</h2>
+                </div>
+                <span class="text-xs font-bold bg-sky-50 text-sky-900 border border-sky-200 px-3 py-1 rounded-full">Correspondencia</span>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div class="space-y-2">
+                    <button type="button" data-si-a="1" data-pair="p1" class="si-col-a w-full flex items-center justify-between gap-2 text-left px-3.5 py-2.5 rounded-xl border-2 border-slate-200 bg-white hover:border-indigo-500 text-xs font-semibold">
+                        <span>1. SCM</span>
+                        <span class="pair-badge hidden px-2 py-0.5 rounded-full bg-indigo-700 text-white text-[10px] font-bold"></span>
+                    </button>
+                    <button type="button" data-si-a="2" data-pair="p2" class="si-col-a w-full flex items-center justify-between gap-2 text-left px-3.5 py-2.5 rounded-xl border-2 border-slate-200 bg-white hover:border-indigo-500 text-xs font-semibold">
+                        <span>2. DSS</span>
+                        <span class="pair-badge hidden px-2 py-0.5 rounded-full bg-indigo-700 text-white text-[10px] font-bold"></span>
+                    </button>
+                    <button type="button" data-si-a="3" data-pair="p3" class="si-col-a w-full flex items-center justify-between gap-2 text-left px-3.5 py-2.5 rounded-xl border-2 border-slate-200 bg-white hover:border-indigo-500 text-xs font-semibold">
+                        <span>3. Silo de datos</span>
+                        <span class="pair-badge hidden px-2 py-0.5 rounded-full bg-indigo-700 text-white text-[10px] font-bold"></span>
+                    </button>
+                </div>
+                <div class="space-y-2">
+                    <button type="button" data-si-b="a" data-match="p3" class="si-col-b w-full flex items-center justify-between gap-2 text-left px-3.5 py-2.5 rounded-xl border-2 border-slate-200 bg-white hover:border-indigo-500 text-xs font-semibold">
+                        <span>Repositorio aislado que impide compartir información consistente entre áreas.</span>
+                        <span class="pair-badge hidden px-2 py-0.5 rounded-full bg-indigo-700 text-white text-[10px] font-bold"></span>
+                    </button>
+                    <button type="button" data-si-b="b" data-match="p1" class="si-col-b w-full flex items-center justify-between gap-2 text-left px-3.5 py-2.5 rounded-xl border-2 border-slate-200 bg-white hover:border-indigo-500 text-xs font-semibold">
+                        <span>Coordinación de proveedores, fabricación, inventarios y distribución.</span>
+                        <span class="pair-badge hidden px-2 py-0.5 rounded-full bg-indigo-700 text-white text-[10px] font-bold"></span>
+                    </button>
+                    <button type="button" data-si-b="c" data-match="p2" class="si-col-b w-full flex items-center justify-between gap-2 text-left px-3.5 py-2.5 rounded-xl border-2 border-slate-200 bg-white hover:border-indigo-500 text-xs font-semibold">
+                        <span>Modelado analítico para simular escenarios y respaldar decisiones complejas.</span>
+                        <span class="pair-badge hidden px-2 py-0.5 rounded-full bg-indigo-700 text-white text-[10px] font-bold"></span>
+                    </button>
+                </div>
+            </div>
+            <div class="flex flex-wrap gap-2">
+                <button type="button" id="btn-verificar-si-cols" class="px-4 py-2 rounded-xl bg-indigo-700 hover:bg-indigo-800 text-white text-xs font-bold">Comprobar columnas</button>
+                <button type="button" id="btn-reiniciar-si-cols" class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 border border-slate-300 text-xs font-semibold">Reiniciar</button>
+            </div>
+            <div id="si-cols-fb" class="hidden p-3 rounded-xl text-xs font-semibold border"></div>
+        </section>
+
+        <!-- DINÁMICA 4: EMPAREJAMIENTO -->
+        <section class="bg-white rounded-3xl p-6 sm:p-8 shadow-sm border border-slate-200/80 space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+                <div class="flex items-center gap-3">
+                    <span class="w-8 h-8 rounded-xl bg-violet-600/15 text-violet-700 font-extrabold flex items-center justify-center text-sm">6</span>
+                    <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900">Dinámica 4 • Emparejamiento (Arrastrar o Clic)</h2>
+                </div>
+                <span class="text-xs font-bold bg-violet-50 text-violet-900 border border-violet-200 px-3 py-1 rounded-full">Clasificación</span>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-4">
+                <div class="md:col-span-5">
+                    <div id="si-bank" class="p-3 rounded-2xl bg-indigo-50/50 border-2 border-dashed border-indigo-300 space-y-2 min-h-[170px]">
+                        <div id="s-c1" draggable="true" data-cat="erp" class="si-chip bg-white border-2 border-indigo-200 rounded-xl p-2.5 text-xs font-semibold">Conciliar facturas de proveedores con órdenes de compra.</div>
+                        <div id="s-c2" draggable="true" data-cat="crm" class="si-chip bg-white border-2 border-indigo-200 rounded-xl p-2.5 text-xs font-semibold">Registrar seguimiento de cotizaciones y renovación de clientes.</div>
+                        <div id="s-c3" draggable="true" data-cat="bi" class="si-chip bg-white border-2 border-indigo-200 rounded-xl p-2.5 text-xs font-semibold">Comparar margen bruto trimestral por región y canal.</div>
+                    </div>
+                </div>
+                <div class="md:col-span-7 space-y-2">
+                    <div class="border-2 border-dashed border-indigo-300 rounded-xl p-2.5 bg-indigo-50/20">
+                        <span class="text-xs font-bold text-indigo-950 block mb-1">ERP</span>
+                        <div id="si-slot-erp" data-accept="erp" class="si-slot rounded-lg bg-white p-2 space-y-1.5 border border-slate-200"></div>
+                    </div>
+                    <div class="border-2 border-dashed border-indigo-300 rounded-xl p-2.5 bg-indigo-50/20">
+                        <span class="text-xs font-bold text-indigo-950 block mb-1">CRM</span>
+                        <div id="si-slot-crm" data-accept="crm" class="si-slot rounded-lg bg-white p-2 space-y-1.5 border border-slate-200"></div>
+                    </div>
+                    <div class="border-2 border-dashed border-indigo-300 rounded-xl p-2.5 bg-indigo-50/20">
+                        <span class="text-xs font-bold text-indigo-950 block mb-1">BI / Analítica</span>
+                        <div id="si-slot-bi" data-accept="bi" class="si-slot rounded-lg bg-white p-2 space-y-1.5 border border-slate-200"></div>
+                    </div>
+                </div>
+            </div>
+            <div class="flex flex-wrap gap-2">
+                <button type="button" id="btn-verificar-si-match" class="px-4 py-2 rounded-xl bg-indigo-700 hover:bg-indigo-800 text-white text-xs font-bold">Comprobar relaciones</button>
+                <button type="button" id="btn-reiniciar-si-match" class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 border border-slate-300 text-xs font-semibold">Reiniciar</button>
+            </div>
+            <div id="si-match-fb" class="hidden p-3 rounded-xl text-xs font-semibold border"></div>
+        </section>
+
+        <!-- DINÁMICA 5: AUTOEVALUACIÓN FINAL (5 PREGUNTAS) -->
+        <section class="bg-gradient-to-br from-slate-900 to-[#1E1024] text-white rounded-3xl p-6 sm:p-8 shadow-lg space-y-5">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+                <div>
+                    <span class="text-xs font-bold uppercase tracking-wider text-indigo-300">Cierre de cápsula</span>
+                    <h2 class="text-xl sm:text-2xl font-extrabold mt-1">Dinámica 5 • Autoevaluación Final</h2>
+                </div>
+                <span id="quiz-score-badge" class="px-3.5 py-1.5 rounded-full text-xs font-bold bg-white/10 border border-white/15">Puntaje: 0 / 5</span>
+            </div>
+
+            <div class="bg-white/5 border border-white/10 rounded-2xl p-4">
+                <p class="font-semibold text-sm mb-2.5">1. ¿Qué combinación resuelve mejor la falta de sincronización entre ventas, inventario y reportes?</p>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                    <button type="button" onclick="checkAnswer(1, false, this)" class="quiz-opt-1 text-left px-3.5 py-2 rounded-xl text-xs bg-white/10 hover:bg-white/20">A) Hojas de cálculo por correo</button>
+                    <button type="button" onclick="checkAnswer(1, true, this)" class="quiz-opt-1 text-left px-3.5 py-2 rounded-xl text-xs bg-white/10 hover:bg-white/20">B) APIs + ETL/ELT hacia almacén analítico</button>
+                </div>
+                <p id="feedback-1" class="hidden mt-2 text-xs px-3 py-1.5 rounded-lg"></p>
+            </div>
+
+            <div class="bg-white/5 border border-white/10 rounded-2xl p-4">
+                <p class="font-semibold text-sm mb-2.5">2. ¿Cuál es el foco principal de un sistema TPS?</p>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                    <button type="button" onclick="checkAnswer(2, true, this)" class="quiz-opt-2 text-left px-3.5 py-2 rounded-xl text-xs bg-white/10 hover:bg-white/20">A) Capturar transacciones diarias con integridad</button>
+                    <button type="button" onclick="checkAnswer(2, false, this)" class="quiz-opt-2 text-left px-3.5 py-2 rounded-xl text-xs bg-white/10 hover:bg-white/20">B) Diseñar campañas gráficas</button>
+                </div>
+                <p id="feedback-2" class="hidden mt-2 text-xs px-3 py-1.5 rounded-lg"></p>
+            </div>
+
+            <div class="bg-white/5 border border-white/10 rounded-2xl p-4">
+                <p class="font-semibold text-sm mb-2.5">3. ¿Qué mecanismo ayuda a evitar duplicados al reintentar un webhook de pago?</p>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                    <button type="button" onclick="checkAnswer(3, false, this)" class="quiz-opt-3 text-left px-3.5 py-2 rounded-xl text-xs bg-white/10 hover:bg-white/20">A) Borrar la tabla de pedidos</button>
+                    <button type="button" onclick="checkAnswer(3, true, this)" class="quiz-opt-3 text-left px-3.5 py-2 rounded-xl text-xs bg-white/10 hover:bg-white/20">B) Claves de idempotencia y colas con reintento</button>
+                </div>
+                <p id="feedback-3" class="hidden mt-2 text-xs px-3 py-1.5 rounded-lg"></p>
+            </div>
+
+            <div class="bg-white/5 border border-white/10 rounded-2xl p-4">
+                <p class="font-semibold text-sm mb-2.5">4. ¿Qué sistema concentra el embudo comercial y el historial de relación con el cliente?</p>
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+                    <button type="button" onclick="checkAnswer(4, false, this)" class="quiz-opt-4 text-left px-3.5 py-2 rounded-xl text-xs bg-white/10 hover:bg-white/20">A) BIOS</button>
+                    <button type="button" onclick="checkAnswer(4, true, this)" class="quiz-opt-4 text-left px-3.5 py-2 rounded-xl text-xs bg-white/10 hover:bg-white/20">B) CRM</button>
+                    <button type="button" onclick="checkAnswer(4, false, this)" class="quiz-opt-4 text-left px-3.5 py-2 rounded-xl text-xs bg-white/10 hover:bg-white/20">C) FTP</button>
+                </div>
+                <p id="feedback-4" class="hidden mt-2 text-xs px-3 py-1.5 rounded-lg"></p>
+            </div>
+
+            <div class="bg-white/5 border border-white/10 rounded-2xl p-4">
+                <p class="font-semibold text-sm mb-2.5">5. ¿Por qué se usa un modelo dimensional (hechos y dimensiones) en BI?</p>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                    <button type="button" onclick="checkAnswer(5, true, this)" class="quiz-opt-5 text-left px-3.5 py-2 rounded-xl text-xs bg-white/10 hover:bg-white/20">A) Facilita agregaciones rápidas y comparables</button>
+                    <button type="button" onclick="checkAnswer(5, false, this)" class="quiz-opt-5 text-left px-3.5 py-2 rounded-xl text-xs bg-white/10 hover:bg-white/20">B) Sustituye el control de accesos</button>
+                </div>
+                <p id="feedback-5" class="hidden mt-2 text-xs px-3 py-1.5 rounded-lg"></p>
+            </div>
+        </section>
+
+        <!-- REFERENCIAS APA 7.ª -->
+        <section class="bg-white rounded-3xl p-6 sm:p-8 shadow-sm border border-slate-200/80">
+            <h2 class="text-lg sm:text-xl font-extrabold text-slate-900 mb-3">📚 Referencias Bibliográficas (APA 7.ª ed.)</h2>
+            <ul class="space-y-2 text-xs sm:text-sm text-slate-600 pl-6 -indent-6">
+                <li>Kimball, R., &amp; Ross, M. (2013). <em>The data warehouse toolkit</em> (3.ª ed.). Wiley.</li>
+                <li>Laudon, K. C., &amp; Laudon, J. P. (2022). <em>Management information systems: Managing the digital firm</em> (17.ª ed.). Pearson.</li>
+                <li>Valacich, J., &amp; Schneider, C. (2020). <em>Information systems today: Managing in the digital world</em> (8.ª ed.). Pearson.</li>
+            </ul>
+        </section>
+    </main>
+
+    <footer class="bg-white border-t border-slate-200 py-6 mt-auto">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-500">
+            <p>© UMA-TIC - Universidad Nacional Rosario Castellanos (UNRC) | Licenciatura en TIC</p>
+            <p>Recurso Educativo Abierto • Microaprendizaje Interactivo</p>
+        </div>
+    </footer>
+
+    <script>
+        window.addEventListener("scroll", () => {
+            const bar = document.getElementById("reading-progress");
+            if (!bar) return;
+            const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+            bar.style.width = `${Math.min(100, Math.max(0, docHeight > 0 ? (window.scrollY / docHeight) * 100 : 0))}%`;
+        });
+
+        const patronesSI = {
+            api: {
+                titulo: "Patrón: APIs REST / Webhooks y Colas de Eventos",
+                code: "Caso: Confirmar pedido en CRM -> Reservar stock en ERP\nLatencia: Baja (segundos)\nResiliencia: Reintentos idempotentes + Dead-Letter Queue",
+                meta: "<div><strong>Ventaja:</strong> Ayuda a prevenir sobreventas si la reserva de stock se controla de forma transaccional.</div><div><strong>Precaución:</strong> Controlar timeouts y duplicados.</div>"
+            },
+            etl: {
+                titulo: "Patrón: Pipelines ETL / ELT hacia Data Warehouse",
+                code: "Caso: Consolidar ERP + CRM + POS para tablero mensual\nLatencia: Programada (horaria o diaria)\nResiliencia: Cargas incrementales y validación de esquema",
+                meta: "<div><strong>Ventaja:</strong> No satura bases transaccionales.</div><div><strong>Precaución:</strong> Versionar reglas de KPI.</div>"
+            },
+            mdm: {
+                titulo: "Patrón: MDM (Master Data Management) y Catálogo",
+                code: "Caso: Unificar SKU y cliente único entre sucursales\nLatencia: Sincronización gobernada por custodios\nResiliencia: Reglas de supervivencia y auditoría",
+               meta: "<div><strong>Ventaja:</strong> Ayuda a identificar y conciliar duplicados mediante reglas de calidad y supervivencia.</div><div><strong>Precaución:</strong> Requiere gobernanza activa.</div>"
+            }
+        };
+
+        function simularIntegracionSI(clave) {
+            const info = patronesSI[clave] || patronesSI.api;
+            document.getElementById("si-sim-titulo").textContent = info.titulo;
+            document.getElementById("si-sim-code").textContent = info.code;
+            document.getElementById("si-sim-meta").innerHTML = info.meta;
+            ["api", "etl", "mdm"].forEach((k) => {
+                const btn = document.getElementById(`btn-si-${k}`);
+                if (!btn) return;
+                btn.className = k === clave
+                    ? "px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-indigo-700 text-white transition"
+                    : "px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-slate-100 text-slate-700 hover:bg-indigo-50 border border-slate-200 transition";
+            });
+        }
+
+        // Dinámica 1: V/F
+        const tfResp = {
+            1: { ok: "F", msgOk: "¡Correcto! Es Falso: la contabilidad y nómina corresponden al ERP.", msgErr: "Incorrecto: Es Falso; el CRM se enfoca en clientes y ventas." },
+            2: { ok: "V", msgOk: "¡Correcto! Es Verdadero: conviene aislar analítica en réplicas o DW.", msgErr: "Incorrecto: Es Verdadero; las cargas analíticas compiten por recursos." }
+        };
+        document.querySelectorAll(".si-tf-btn").forEach((btn) => {
+            btn.addEventListener("click", () => {
+                const n = Number(btn.dataset.siTf);
+                const val = btn.dataset.val;
+                const fb = document.getElementById(`si-tf-fb-${n}`);
+                document.querySelectorAll(`.si-tf-btn[data-si-tf="${n}"]`).forEach((b) => b.classList.remove("bg-indigo-700", "text-white", "border-indigo-700"));
+                btn.classList.add("bg-indigo-700", "text-white", "border-indigo-700");
+                const esOk = val === tfResp[n].ok;
+                fb.className = `p-2.5 rounded-lg text-xs font-semibold border ${esOk ? "bg-emerald-50 text-emerald-900 border-emerald-300" : "bg-rose-50 text-rose-900 border-rose-300"}`;
+                fb.textContent = esOk ? tfResp[n].msgOk : tfResp[n].msgErr;
+            });
+        });
+
+        // Dinámica 2: Completar
+        document.getElementById("btn-verificar-si-cloze").addEventListener("click", () => {
+            const c1 = document.getElementById("si-cloze-1").value;
+            const c2 = document.getElementById("si-cloze-2").value;
+            const ok = (c1 === "etl" ? 1 : 0) + (c2 === "mdm" ? 1 : 0);
+            const fb = document.getElementById("si-cloze-fb");
+            fb.className = `p-3 rounded-xl text-xs font-semibold border ${ok === 2 ? "bg-emerald-50 text-emerald-900 border-emerald-300" : "bg-amber-50 text-amber-900 border-amber-300"}`;
+            fb.textContent = ok === 2 ? "¡Excelente! Completaste ambos espacios (2 / 2)." : `Llevas ${ok} de 2 espacios correctos.`;
+        });
+        document.getElementById("btn-reiniciar-si-cloze").addEventListener("click", () => {
+            document.getElementById("si-cloze-1").value = "";
+            document.getElementById("si-cloze-2").value = "";
+            document.getElementById("si-cloze-fb").classList.add("hidden");
+        });
+
+        // Dinámica 3: Columnas
+        let activeA = null;
+        const pairs = {};
+        document.querySelectorAll(".si-col-a").forEach((b) => b.addEventListener("click", () => {
+            document.querySelectorAll(".si-col-a").forEach((x) => x.classList.remove("border-indigo-700", "bg-indigo-50"));
+            activeA = b;
+            b.classList.add("border-indigo-700", "bg-indigo-50");
+        }));
+        document.querySelectorAll(".si-col-b").forEach((b) => b.addEventListener("click", () => {
+            const fb = document.getElementById("si-cols-fb");
+            if (!activeA) {
+                fb.className = "p-3 rounded-xl text-xs font-semibold border bg-amber-50 text-amber-900 border-amber-300";
+                fb.textContent = "Primero selecciona un concepto de la izquierda.";
+                return;
+            }
+            const idA = activeA.dataset.siA;
+            const idB = b.dataset.siB;
+            Object.keys(pairs).forEach((k) => { if (pairs[k] === idB) delete pairs[k]; });
+            pairs[idA] = idB;
+            document.querySelectorAll(".si-col-a, .si-col-b").forEach((x) => {
+                x.classList.remove("border-indigo-700", "bg-indigo-50", "border-emerald-500", "bg-emerald-50");
+                const badge = x.querySelector(".pair-badge");
+                if (badge) { badge.textContent = ""; badge.classList.add("hidden"); }
+            });
+            Object.entries(pairs).forEach(([k, v]) => {
+                const aEl = document.querySelector(`.si-col-a[data-si-a="${k}"]`);
+                const bEl = document.querySelector(`.si-col-b[data-si-b="${v}"]`);
+                [aEl, bEl].forEach((el) => {
+                    if (!el) return;
+                    el.classList.add("border-emerald-500", "bg-emerald-50");
+                    const badge = el.querySelector(".pair-badge");
+                    if (badge) { badge.textContent = `Par ${k}`; badge.classList.remove("hidden"); }
+                });
+            });
+            activeA = null;
+            fb.classList.add("hidden");
+        }));
+        document.getElementById("btn-verificar-si-cols").addEventListener("click", () => {
+            let ok = 0;
+            document.querySelectorAll(".si-col-a").forEach((aEl) => {
+                const bEl = pairs[aEl.dataset.siA] ? document.querySelector(`.si-col-b[data-si-b="${pairs[aEl.dataset.siA]}"]`) : null;
+                if (bEl && aEl.dataset.pair === bEl.dataset.match) ok += 1;
+            });
+            const fb = document.getElementById("si-cols-fb");
+            fb.className = `p-3 rounded-xl text-xs font-semibold border ${ok === 3 ? "bg-emerald-50 text-emerald-900 border-emerald-300" : "bg-amber-50 text-amber-900 border-amber-300"}`;
+            fb.textContent = ok === 3 ? "¡Excelente! 3 de 3 pares correctos." : `Tienes ${ok} de 3 pares correctos.`;
+        });
+        document.getElementById("btn-reiniciar-si-cols").addEventListener("click", () => {
+            Object.keys(pairs).forEach((k) => delete pairs[k]);
+            activeA = null;
+            document.querySelectorAll(".si-col-a, .si-col-b").forEach((x) => {
+                x.classList.remove("border-indigo-700", "bg-indigo-50", "border-emerald-500", "bg-emerald-50");
+                const badge = x.querySelector(".pair-badge");
+                if (badge) { badge.textContent = ""; badge.classList.add("hidden"); }
+            });
+            document.getElementById("si-cols-fb").classList.add("hidden");
+        });
+
+        // Dinámica 4: Emparejamiento
+        let dragged = null;
+        let selected = null;
+        document.querySelectorAll(".si-chip").forEach((chip) => {
+            chip.addEventListener("dragstart", (e) => { dragged = chip; e.dataTransfer?.setData("text/plain", chip.id); });
+            chip.addEventListener("click", (e) => {
+                e.stopPropagation();
+                document.querySelectorAll(".si-chip").forEach((c) => c.classList.remove("selected-chip"));
+                selected = selected === chip ? null : chip;
+                if (selected) selected.classList.add("selected-chip");
+            });
+        });
+        document.querySelectorAll(".si-slot").forEach((slot) => {
+            slot.addEventListener("dragover", (e) => { e.preventDefault(); slot.classList.add("drag-over"); });
+            slot.addEventListener("dragleave", () => slot.classList.remove("drag-over"));
+            slot.addEventListener("drop", (e) => {
+                e.preventDefault();
+                slot.classList.remove("drag-over");
+                const chip = dragged || (e.dataTransfer && document.getElementById(e.dataTransfer.getData("text/plain")));
+                if (chip) { slot.appendChild(chip); chip.classList.remove("selected-chip"); }
+                dragged = null; selected = null;
+            });
+            slot.addEventListener("click", () => {
+                if (!selected) return;
+                slot.appendChild(selected);
+                selected.classList.remove("selected-chip");
+                selected = null;
+            });
+        });
+        document.getElementById("btn-verificar-si-match").addEventListener("click", () => {
+            let ok = 0;
+            document.querySelectorAll(".si-slot").forEach((slot) => {
+                slot.querySelectorAll(".si-chip").forEach((c) => { if (c.dataset.cat === slot.dataset.accept) ok += 1; });
+            });
+            const fb = document.getElementById("si-match-fb");
+            fb.className = `p-3 rounded-xl text-xs font-semibold border ${ok === 3 ? "bg-emerald-50 text-emerald-900 border-emerald-300" : "bg-amber-50 text-amber-900 border-amber-300"}`;
+            fb.textContent = ok === 3 ? "¡Excelente! 3 de 3 tarjetas asignadas." : `Llevas ${ok} de 3 tarjetas correctas.`;
+        });
+        document.getElementById("btn-reiniciar-si-match").addEventListener("click", () => {
+            const bank = document.getElementById("si-bank");
+            ["s-c1", "s-c2", "s-c3"].forEach((id) => {
+                const el = document.getElementById(id);
+                if (el && bank) { el.classList.remove("selected-chip"); bank.appendChild(el); }
+            });
+            document.getElementById("si-match-fb").classList.add("hidden");
+        });
+
+        // Dinámica 5: Quiz 5 preguntas
+        const correctQuestions = new Set();
+        function checkAnswer(questionNum, isCorrect, btnEl) {
+            const buttons = document.querySelectorAll(`.quiz-opt-${questionNum}`);
+            const feedback = document.getElementById(`feedback-${questionNum}`);
+            const scoreBadge = document.getElementById("quiz-score-badge");
+            buttons.forEach((b) => b.classList.remove("ring-2", "ring-emerald-400", "ring-rose-400", "bg-emerald-500/20", "bg-rose-500/20"));
+            if (btnEl) btnEl.classList.add("ring-2", isCorrect ? "ring-emerald-400" : "ring-rose-400", isCorrect ? "bg-emerald-500/20" : "bg-rose-500/20");
+            if (isCorrect) correctQuestions.add(questionNum);
+            else correctQuestions.delete(questionNum);
+            if (feedback) {
+                feedback.className = `mt-2 text-xs px-3 py-1.5 rounded-lg ${isCorrect ? "bg-emerald-500/20 text-emerald-200" : "bg-rose-500/20 text-rose-200"}`;
+                feedback.textContent = isCorrect ? "¡Correcto!" : "Revisa el marco teórico e inténtalo de nuevo.";
+            }
+            if (scoreBadge) scoreBadge.textContent = `Puntaje: ${correctQuestions.size} / 5`;
+        }
+    </script>
+</body>
+</html>
