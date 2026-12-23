@@ -12,7 +12,7 @@ export default {
         "Mercados de dos lados",
         "Gestión"
     ],
-    "explicacion": "Servicios como las redes sociales, los viajes compartidos o las plataformas de hospedaje tienen algo en común: valen más cuanta más gente los usa. A ese fenómeno se le llama efecto de red y explica por qué muchas empresas digitales buscan crecer rápido.<br><br>Esta cápsula define el efecto de red, distingue entre el efecto directo y el indirecto o de dos lados con ejemplos conocidos, y explica por qué las plataformas suelen cobrar poco al inicio y monetizar después. También señala el riesgo de que un lado crezca más que el otro.<br><br>Incluye un ejercicio para relacionar conceptos, cinco preguntas de repaso con retroalimentación y las referencias consultadas. Está pensada para estudiantes que inician en economía digital.",
+    "explicacion": "Servicios como las redes sociales, los viajes compartidos o las plataformas de hospedaje tienen algo en común: valen más cuanta más gente los usa. A ese fenómeno se le llama efecto de red y explica por qué muchas empresas digitales buscan crecer rápido.<br><br>Un efecto de red ocurre cuando un producto o servicio se vuelve más valioso a medida que más personas lo usan. Una app de mensajes sirve poco si nadie de tus contactos la tiene, y mucho si todos la usan.<br><br>Por eso muchas empresas digitales buscan crecer rápido: cada usuario nuevo aumenta el valor para los demás y atrae a más usuarios.<br><br>El efecto directo (de un solo lado) ocurre dentro de un mismo grupo: en Instagram, cada persona nueva suma conexiones y contenido para el resto. El efecto indirecto (de dos lados) ocurre entre dos grupos que se necesitan: en Airbnb, más anfitriones atraen a más viajeros y más viajeros atraen a más anfitriones. Uber funciona igual con conductores y pasajeros.<br><br>Las plataformas suelen cobrar poco al principio para construir su base de usuarios y, cuando la red ya es grande, monetizan con comisiones, anuncios o planes de pago.<br><br>También hay riesgos: si un lado crece más que el otro (por ejemplo, muchos buscadores de alojamiento y pocos alojamientos), los usuarios se van. Un servicio lento o que falla por el crecimiento produce el mismo efecto.",
     "recursoHtml": "<img src=\"assets/visuales/gestion/efectos-de-red-infografia.png\" alt=\"Infografía: Efectos de red: por qué una plataforma vale más con más usuarios\" class=\"w-full rounded-xl border border-slate-200\">",
     "quiz": [
         {
@@ -92,17 +92,41 @@ export default {
 
     practicaUrl: "assets/visuales/gestion/efectos-de-red.html",
 
-    // Coloca el botón de la práctica interactiva justo después del ejercicio (sección 3).
+    // Sustituye el bloque de preguntas por el acceso a la pantalla de ejercicios:
+    // todas las actividades (preguntas de repaso y práctica interactiva) viven allí.
     activar(contenedor) {
-        const ejercicio = contenedor.querySelector('.practice-question')?.closest('.space-y-3, section');
-        if (!ejercicio || contenedor.querySelector('[data-practica-interactiva]')) return;
+        const bloque = contenedor.querySelector('.practice-question')?.closest('#capsula-preguntas, .space-y-3, section');
+        if (!bloque || contenedor.querySelector('[data-practica-interactiva]')) return;
+        const texto = 'Pon a prueba lo aprendido en la pantalla de ejercicios: ahí están las actividades interactivas y las preguntas de repaso con retroalimentación.';
         const enlace = document.createElement('a');
         enlace.href = this.practicaUrl;
         enlace.target = '_blank';
         enlace.rel = 'noopener';
         enlace.dataset.practicaInteractiva = '';
-        enlace.className = 'mt-4 inline-block rounded-lg px-4 py-2 text-sm font-semibold text-white bg-slate-800 hover:bg-slate-900';
-        enlace.textContent = 'Abrir la práctica interactiva';
-        ejercicio.insertAdjacentElement('afterend', enlace);
+        enlace.textContent = 'Ir a los ejercicios';
+        if (bloque.id === 'capsula-preguntas') {
+            // Vista rediseñada: conserva el encabezado de sección.
+            bloque.innerHTML = `
+                <div class="capsule-section-heading">
+                    <span class="capsule-section-number">03</span>
+                    <div>
+                        <p class="text-xs font-bold uppercase tracking-[0.16em] text-vino-700">Practica lo aprendido</p>
+                        <h2 class="mt-1 text-xl font-bold text-slate-900 sm:text-2xl">Ejercicios</h2>
+                    </div>
+                </div>
+                <div class="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm"><p class="text-sm leading-relaxed text-slate-700">${texto}</p></div>`;
+            enlace.className = 'mt-4 inline-block rounded-lg px-4 py-2 text-sm font-semibold text-white bg-slate-800 hover:bg-slate-900';
+            bloque.querySelector('div.rounded-2xl').appendChild(enlace);
+        } else {
+            // Vista anterior.
+            bloque.innerHTML = `
+                <h3 class="text-base font-bold text-vino-900 flex items-center">
+                    <span class="bg-vino-800 text-white rounded-full w-6 h-6 inline-flex items-center justify-center text-xs mr-2">3</span>
+                    Ejercicios
+                </h3>
+                <div class="pl-8 space-y-3"><p class="text-sm text-slate-700 leading-relaxed">${texto}</p></div>`;
+            enlace.className = 'mt-2 ml-8 inline-block rounded-lg px-4 py-2 text-sm font-semibold text-white bg-slate-800 hover:bg-slate-900';
+            bloque.appendChild(enlace);
+        }
     }
 };

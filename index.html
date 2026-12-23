@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>UMA-TIC | Unidades de Microaprendizaje TIC - UNRC</title>
+    <title>UMA-LTIC | Unidades de Microaprendizaje LTIC - UNRC</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link rel="stylesheet" href="assets/css/styles.css">
@@ -38,7 +38,7 @@
                 <!-- NAVEGACIÓN -->
                 <nav class="hidden md:flex space-x-2 lg:space-x-4 items-center text-sm">
                     <button data-pagina="inicio" class="px-3 py-1.5 rounded-md font-medium text-white hover:bg-black/20 transition">Inicio</button>
-                    <button data-pagina="catalogo" class="px-3 py-1.5 rounded-md font-medium text-vino-100 hover:bg-black/20 transition">Materias</button>
+                    <button data-pagina="inicio" data-scroll="areas-inicio" class="px-3 py-1.5 rounded-md font-medium text-vino-100 hover:bg-black/20 transition">Materias</button>
                     <button data-pagina="acerca" class="px-3 py-1.5 rounded-md font-medium text-vino-100 hover:bg-black/20 transition">Acerca del Proyecto</button>
                 </nav>
 
@@ -62,7 +62,7 @@
         <!-- MENÚ MÓVIL DESPLEGABLE -->
         <div id="mobileMenu" class="hidden md:hidden bg-vino-950 border-t border-vino-800 px-4 pt-2 pb-4 space-y-2">
             <button data-pagina="inicio" class="block w-full text-left px-3 py-2 rounded-md text-base font-medium text-white hover:bg-vino-800">Inicio</button>
-            <button data-pagina="catalogo" class="block w-full text-left px-3 py-2 rounded-md text-base font-medium text-vino-200 hover:bg-vino-800">Materias</button>
+            <button data-pagina="inicio" data-scroll="areas-inicio" class="block w-full text-left px-3 py-2 rounded-md text-base font-medium text-white hover:bg-vino-800">Materias</button>
             <button data-pagina="acerca" class="block w-full text-left px-3 py-2 rounded-md text-base font-medium text-vino-200 hover:bg-vino-800">Acerca del Proyecto</button>
         </div>
     </header>
@@ -120,7 +120,7 @@
             </div>
 
             <!-- TARJETAS DE ACCESO POR ÁREAS OFICIALES -->
-            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+            <div id="areas-inicio" class="scroll-mt-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
                 <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
 
                     <!-- 1. Matemáticas y ciencias básicas -->
@@ -377,5 +377,20 @@
     <!-- La lista de cápsulas se genera automáticamente durante la validación y publicación. -->
     <script type="module" src="src/core/app.js"></script>
     <noscript><p class="p-4 text-center">Activa JavaScript para explorar el catálogo y las actividades.</p></noscript>
+
+    <script>
+    document.addEventListener('click', (event) => {
+        const boton = event.target.closest('[data-scroll]');
+        if (!boton) return;
+
+        const destino = document.getElementById(boton.dataset.scroll);
+        if (destino) {
+            requestAnimationFrame(() =>
+                destino.scrollIntoView({ behavior: 'smooth', block: 'start' })
+            );
+        }
+    });
+</script>
+
 </body>
 </html>

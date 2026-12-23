@@ -134,7 +134,13 @@ footer p { margin: 0; }
 @media(max-width:560px){.dd-fila{grid-template-columns:1fr}.dd-cab{flex-direction:column;align-items:flex-start}}
 </style>
 <style>.ref{padding-left:2em;text-indent:-2em;margin:0 0 10px}.ref a{word-break:break-all}</style>
-</head>
+<style>
+.rq{margin-top:18px}.rq h3{font-size:1.05rem;margin:0 0 6px;color:#1e293b}.rq .rqn{display:inline-block;background:#fbf1d4;border:1px solid #b8860b;color:#1e293b;border-radius:999px;padding:2px 10px;font-size:.8rem;font-weight:bold;margin-bottom:8px}
+.rq .rqq{border:2px solid #e2e8f0;border-radius:14px;padding:14px;margin:12px 0;background:#fff}.rq .rqo{display:grid;gap:8px;grid-template-columns:1fr 1fr}
+.rq .rqo button{font:inherit;text-align:left;padding:10px 12px;background:#f1f5f9;color:#1e293b;border:2px solid #cbd5e1;border-radius:10px;cursor:pointer;margin:0;font-weight:normal}
+.rq .rqo button:hover{background:#fbf1d4;border-color:#b8860b}.rq .rqo button.ok{background:#e7f6ec;border-color:#15803d}.rq .rqo button.no{background:#fdecec;border-color:#b91c1c}
+.rq .rqf{margin:10px 0 0;font-size:.95rem}.rq .rqf.ok{color:#166534}.rq .rqf.no{color:#991b1b}@media(max-width:700px){.rq .rqo{grid-template-columns:1fr}}
+</style></head>
 <body>
 <main class="capsula">
 
@@ -144,57 +150,12 @@ footer p { margin: 0; }
     <p>Aprende cómo una variable guarda información y descubre cuatro tipos de datos básicos.</p>
   </header>
 
-  <section class="panel" aria-labelledby="idea-titulo">
-    <div class="texto-intro">
-      <h2 id="idea-titulo">1. Imagina una caja</h2>
-      <p>Una <strong>variable</strong> es como una caja con nombre. En ella guardamos un dato para utilizarlo después en un programa.</p>
-      <div class="codigo" aria-label="Ejemplo de código"><code>edad = 20</code></div>
-      <p><strong>¿Cómo leerlo?</strong> La variable se llama <code>edad</code> y guarda el número <code>20</code>.</p>
-    </div>
-    <figure class="imagen-caja">
-      <svg viewBox="0 0 400 300" role="img" aria-label="Ilustración de una caja etiquetada edad igual a 20 y un módulo de memoria RAM">
-        <!-- destellos -->
-        <g stroke="#c8a46a" stroke-width="5" stroke-linecap="round">
-          <line x1="48" y1="120" x2="68" y2="132"/>
-          <line x1="40" y1="165" x2="64" y2="165"/>
-          <line x1="48" y1="210" x2="68" y2="198"/>
-          <line x1="352" y1="120" x2="332" y2="132"/>
-          <line x1="360" y1="165" x2="336" y2="165"/>
-          <line x1="352" y1="210" x2="332" y2="198"/>
-        </g>
-        <!-- sombra -->
-        <ellipse cx="200" cy="228" rx="120" ry="12" fill="#1e40af" opacity=".12"/>
-        <!-- caja -->
-        <rect x="90" y="124" width="220" height="102" rx="4" fill="#e0b072" stroke="#a8742f" stroke-width="3"/>
-        <rect x="76" y="92" width="248" height="36" rx="5" fill="#c58f4d" stroke="#a8742f" stroke-width="3"/>
-        <!-- etiqueta -->
-        <rect x="120" y="148" width="160" height="54" rx="7" fill="#ffffff" stroke="#bfdbfe" stroke-width="2"/>
-        <text x="200" y="185" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="28" font-weight="700" fill="#1e3a8a">edad = 20</text>
-        <!-- RAM -->
-        <rect x="40" y="248" width="170" height="34" rx="4" fill="#3f8a5a" stroke="#2d6a43" stroke-width="2"/>
-        <g fill="#2d3b36">
-          <rect x="52" y="254" width="22" height="16" rx="2"/>
-          <rect x="82" y="254" width="22" height="16" rx="2"/>
-          <rect x="112" y="254" width="22" height="16" rx="2"/>
-          <rect x="142" y="254" width="22" height="16" rx="2"/>
-          <rect x="172" y="254" width="22" height="16" rx="2"/>
-        </g>
-        <g fill="#c8a46a">
-          <rect x="46" y="275" width="6" height="7"/><rect x="58" y="275" width="6" height="7"/><rect x="70" y="275" width="6" height="7"/>
-          <rect x="82" y="275" width="6" height="7"/><rect x="94" y="275" width="6" height="7"/><rect x="106" y="275" width="6" height="7"/>
-          <rect x="118" y="275" width="6" height="7"/><rect x="130" y="275" width="6" height="7"/><rect x="142" y="275" width="6" height="7"/>
-          <rect x="154" y="275" width="6" height="7"/><rect x="166" y="275" width="6" height="7"/><rect x="178" y="275" width="6" height="7"/>
-          <rect x="190" y="275" width="6" height="7"/>
-        </g>
-        <rect x="224" y="251" width="132" height="28" rx="14" fill="#1e40af"/>
-        <text x="290" y="270" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="700" fill="#ffffff">Memoria RAM</text>
-      </svg>
-      <figcaption>En la memoria RAM, cada dato se guarda en un espacio llamado «caja». La caja tiene un nombre (la variable) y un valor.</figcaption>
-    </figure>
-  </section>
+  
 
-  <section class="panel" aria-labelledby="tipos-titulo">
-    <h2 id="tipos-titulo">2. Conoce los tipos de datos</h2>
+  
+<section class="panel"><h2>Vamos a practicar</h2><p>Vamos a practicar con los siguientes ejercicios. Resuélvelos en el orden que prefieras y revisa la retroalimentación de cada uno para saber qué reforzar.</p></section>
+<section class="panel" aria-labelledby="tipos-titulo">
+    <h2 id="tipos-titulo">Ejercicio 1. Conoce los tipos de datos</h2>
     <p class="ayuda">Selecciona una tarjeta para ver una explicación y un ejemplo.</p>
     <div class="tarjetas" role="group" aria-label="Tipos de datos">
       <button class="tarjeta texto" type="button" data-tipo="texto" aria-pressed="false">
@@ -220,7 +181,7 @@ footer p { margin: 0; }
     <div class="dd-cab">
       <div>
         <p class="etiqueta tag">PON A PRUEBA LO APRENDIDO</p>
-        <h2 id="dd-titulo">3. Arrastra cada tipo de dato a su ejemplo</h2>
+        <h2 id="dd-titulo">Ejercicio 2. Arrastra cada tipo de dato a su ejemplo</h2>
       </div>
       <span id="dd-progreso" class="dd-progreso">Colocadas 0 de 0</span>
     </div>
@@ -236,10 +197,9 @@ footer p { margin: 0; }
     <div id="dd-estado" class="dd-estado" aria-live="polite"></div>
   </section>
 
-  <section class="panel"><h2>Referencias</h2><p class="ref">Python Software Foundation. (s. f.). <i>3. An informal introduction to Python</i>. En <i>The Python tutorial</i> (Python 3.15.2 documentation). <a href="https://docs.python.org/3/tutorial/introduction.html" target="_blank" rel="noopener">https://docs.python.org/3/tutorial/introduction.html</a></p><p class="ref">van Rossum, G. (2002). <i>PEP 285 – Adding a bool type</i>. Python Software Foundation. <a href="https://peps.python.org/pep-0285/" target="_blank" rel="noopener">https://peps.python.org/pep-0285/</a></p></section>
-<footer>
-    <p><strong>Recuerda:</strong> una variable tiene un nombre y almacena un valor. El tipo de dato describe qué clase de valor es.</p>
-  </footer>
+  
+<section class="panel rq"><h2>Ejercicio 3. Preguntas de repaso</h2><p style="color:#475569">Elige la opción correcta en cada pregunta y lee la retroalimentación.</p><div id="rq-lista"></div></section>
+<footer>Cápsula UMA-TIC · UNRC</footer>
 
 </main>
 
@@ -458,5 +418,14 @@ const DD_FRASES = ["¡Excelente! Colocaste todas las respuestas correctamente.",
   pintar();
 })();
 </script>
-</body>
+<script>
+(function(){const Q=[{"pregunta": "¿Qué tipo de dato es 3.14?", "opciones": ["Texto (str)", "Entero (int)", "Booleano (bool)", "Decimal (float)"], "respuestaCorrecta": 3, "retroalimentacionCorrecta": "Correcto: los números con punto decimal son de tipo float.", "retroalimentacionIncorrecta": "Si el número tiene parte decimal, el tipo es float; un entero no lleva punto."}, {"pregunta": "¿Qué tipo de dato es \"Hola\"?", "opciones": ["Texto (str)", "Decimal (float)", "Booleano (bool)", "Entero (int)"], "respuestaCorrecta": 0, "retroalimentacionCorrecta": "Correcto: lo que va entre comillas es texto (str).", "retroalimentacionIncorrecta": "Todo lo que va entre comillas es texto (str), aunque parezca otra cosa."}, {"pregunta": "¿Cuál de estos valores es booleano?", "opciones": ["'verdadero'", "True", "\"True\"", "1.0"], "respuestaCorrecta": 1, "retroalimentacionCorrecta": "Correcto: True, sin comillas, es un valor booleano.", "retroalimentacionIncorrecta": "Con comillas, \"True\" es texto. El booleano se escribe True o False, sin comillas."}, {"pregunta": "¿Qué es una variable?", "opciones": ["Un error del programa", "Un tipo de dato numérico", "Un nombre que guarda un dato para usarlo después", "Una función que imprime datos"], "respuestaCorrecta": 2, "retroalimentacionCorrecta": "Correcto: una variable es un nombre asociado a un dato guardado.", "retroalimentacionIncorrecta": "Una variable no es un tipo ni una función: es un nombre que guarda un dato."}, {"pregunta": "¿Qué resultado da \"5\" + \"3\" en Python?", "opciones": ["8", "Da error", "\"8\"", "\"53\""], "respuestaCorrecta": 3, "retroalimentacionCorrecta": "Correcto: con textos, + los une (concatena): \"5\" + \"3\" da \"53\".", "retroalimentacionIncorrecta": "Como \"5\" y \"3\" son texto, + los une en lugar de sumarlos. Para sumar tendrían que ser números."}],box=document.getElementById('rq-lista');
+Q.forEach((q,i)=>{const d=document.createElement('div');d.className='rqq';
+ d.innerHTML='<span class="rqn">Pregunta '+(i+1)+' de '+Q.length+'</span><p style="margin:0 0 10px;font-weight:bold"></p><div class="rqo"></div><p class="rqf" role="status" aria-live="polite" hidden></p>';
+ d.querySelector('p').textContent=q.pregunta;const o=d.querySelector('.rqo'),f=d.querySelector('.rqf');
+ q.opciones.forEach((t,j)=>{const b=document.createElement('button');b.type='button';b.textContent=t;
+  b.addEventListener('click',()=>{const ok=j===q.respuestaCorrecta;o.querySelectorAll('button').forEach(x=>x.classList.remove('ok','no'));b.classList.add(ok?'ok':'no');
+   f.textContent=ok?q.retroalimentacionCorrecta:q.retroalimentacionIncorrecta;f.className='rqf '+(ok?'ok':'no');f.hidden=false});o.appendChild(b)});
+ box.appendChild(d)});})();
+</script></body>
 </html>
