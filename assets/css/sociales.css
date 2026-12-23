@@ -1401,3 +1401,255 @@ section .paraphrase-label {
 .page-conceptos-genero .takeaway .example-label {
   color: var(--concept-heading);
 }
+
+body {
+  background-color: var(--social-page-bg);
+  background-image: url("../../capsulas/sociales/fondo-ciencias-sociales.jpeg");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+}
+
+@media (max-width: 650px) {
+  body {
+    background-attachment: scroll;
+  }
+}
+
+:root {
+  --social-page-text: #1f2933;
+  --social-surface: #ffffff;
+  --social-surface-raised: #f8fbf8;
+  --social-exercise-bg: #eef6ef;
+  --social-border: #d7e5d8;
+  --social-text: #14532d;
+  --social-muted: #52635a;
+  --social-accent: #14532d;
+  --social-tint-green: #eef6ef;
+  --social-tint-blue: #eef6ef;
+  --social-tint-gold: #eef6ef;
+}
+
+.hero {
+  width: min(calc(100% - 32px), 1050px);
+  margin: 24px auto 0;
+  border-bottom: 0;
+  border-radius: 16px 16px 0 0;
+  background: linear-gradient(135deg, #0d3b20 0%, #1b5e35 55%, #2e7d47 100%);
+  box-shadow: 0 10px 28px rgba(13, 59, 32, .16);
+}
+
+.hero p {
+  color: #d7edd9;
+}
+
+.hero .button {
+  background: #2e7d47;
+  color: #ffffff;
+}
+
+.hero .button:hover {
+  background: #388e54;
+}
+
+.section-nav {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  width: min(calc(100% - 32px), 1050px);
+  margin: 0 auto;
+  padding: 12px clamp(16px, 4vw, 36px);
+  border-right: 1px solid #d7e5d8;
+  border-left: 1px solid #d7e5d8;
+  background: #e8f3e8;
+}
+
+.section-nav a {
+  padding: 7px 12px;
+  border-radius: 999px;
+  color: #14532d;
+  font-size: 14px;
+  font-weight: 650;
+  text-decoration: none;
+}
+
+.section-nav a:hover,
+.section-nav a:focus-visible {
+  background: #ffffff;
+  color: #14532d;
+}
+
+main {
+  width: min(calc(100% - 32px), 1050px);
+  max-width: 1050px;
+  margin: 0 auto 24px;
+  padding: clamp(22px, 4vw, 40px);
+  overflow: hidden;
+  border-radius: 0 0 16px 16px;
+  background: #ffffff;
+  color: #1f2933;
+  box-shadow: 0 12px 32px rgba(13, 59, 32, .18);
+}
+
+main section {
+  margin: 0;
+  padding: clamp(20px, 3vw, 30px) 0;
+  border: 0;
+  border-radius: 0;
+  background: #ffffff;
+  color: #1f2933;
+  box-shadow: none;
+}
+
+main section + section {
+  border-top: 1px solid #e6eee7;
+}
+
+main h2,
+main h3,
+main .eyebrow,
+main .example-label,
+main a {
+  color: #14532d;
+}
+
+main .note,
+main .concept-card,
+main .expectation,
+main .alternative {
+  border-left: 5px solid #1b5e35;
+  background: #eef6ef;
+  color: #1f2933;
+}
+
+body:not(.page-conceptos-genero) main .note:nth-child(3n + 2),
+body:not(.page-conceptos-genero) main .note:nth-child(3n) {
+  border-left-color: #1b5e35;
+  background: #eef6ef;
+  color: #1f2933;
+}
+
+body.page-conceptos-genero {
+  --concept-sex-bg: #eef6ef;
+  --concept-gender-bg: #eef6ef;
+  --concept-roles-bg: #eef6ef;
+  --concept-text: #1f2933;
+  --concept-heading: #14532d;
+  --concept-border: #d7e5d8;
+  --concept-accent: #1b5e35;
+}
+
+body.page-conceptos-genero main .concept-card,
+body.page-conceptos-genero main #introduccion .note,
+body.page-conceptos-genero main .expectation,
+body.page-conceptos-genero main .alternative {
+  border-color: #d7e5d8;
+  border-left: 5px solid #1b5e35;
+  background: #eef6ef;
+  color: #1f2933;
+}
+
+body.page-conceptos-genero main .concept-card h3,
+body.page-conceptos-genero main .expectation h3,
+body.page-conceptos-genero main .alternative h3,
+body.page-conceptos-genero main .example-label {
+  color: #14532d;
+}
+
+body.page-conceptos-genero main .concept-example {
+  border-top-color: #d7e5d8;
+}
+
+main .takeaway {
+  border-color: #d7e5d8;
+  border-left-color: #1b5e35;
+  background: #eef6ef;
+  color: #1f2933;
+}
+
+main .panel,
+main .carousel,
+main .puzzle,
+main .matching,
+main .paraphrase-card,
+main .paraphrase-examples > div,
+main .carousel-slide,
+main .matching-row,
+main .visual-figure figcaption,
+main blockquote,
+main .paraphrase-source,
+main .paraphrase-correction,
+main .puzzle-preview,
+main .puzzle-pieces,
+main .drag-answer-slot,
+main .feedback {
+  background: #eef6ef;
+  color: #1f2933;
+}
+
+main .carousel-slide,
+main .matching-row,
+main .paraphrase-examples > div {
+  border-color: #d7e5d8;
+}
+
+main .panel h3,
+main .carousel h3,
+main .puzzle h3,
+main .matching h3,
+main .carousel-slide h4,
+main .carousel-status,
+main .puzzle-feedback,
+main .matching-feedback,
+main .paraphrase-examples h4,
+main .note h3,
+main .takeaway h3 {
+  color: #14532d;
+}
+
+main textarea,
+main select,
+main .matching-row span {
+  background: #ffffff;
+  color: #1f2933;
+}
+
+.tabs button {
+  background: #e8f3e8;
+  color: #14532d;
+}
+
+.tabs [aria-selected=true] {
+  background: #2e7d47;
+  color: #ffffff;
+}
+
+@media (max-width: 650px) {
+  .hero,
+  .section-nav,
+  main {
+    width: calc(100% - 20px);
+  }
+
+  .hero {
+    margin-top: 12px;
+    padding: 24px 18px;
+  }
+
+  main {
+    margin-bottom: 12px;
+    padding: 18px 16px 24px;
+  }
+
+  .section-nav {
+    gap: 4px;
+    padding: 8px 10px;
+  }
+
+  .section-nav a {
+    padding: 6px 9px;
+    font-size: 13px;
+  }
+}
