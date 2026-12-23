@@ -153,5 +153,4 @@ export function renderCatalogo(filtradas, area) {
         image.addEventListener('error', mostrarAviso, { once: true });
         if (image.complete && image.naturalWidth === 0) mostrarAviso();
     });
-
 }

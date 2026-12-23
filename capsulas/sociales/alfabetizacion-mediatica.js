@@ -2,7 +2,7 @@ export default {
     orden: 15,
     titulo: "Alfabetización mediática: verificación de fuentes y detección de desinformación",
     area: "Humanidades, ciencias sociales y formación ética",
-    materia: "APA 7",
+    materia: "Expresión oral y escrita",
     duracion: "7 min",
     nivel: "Inicial",
     formato: "Cápsula interactiva",
