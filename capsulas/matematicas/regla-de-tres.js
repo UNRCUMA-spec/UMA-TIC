@@ -11,7 +11,7 @@ export default {
         "Proporcionalidad",
         "Matemáticas"
     ],
-    "explicacion": "En la vida digital aparecen proporciones todo el tiempo: cuánto pesan varias fotos, cuánto tarda una descarga, cuánto cuesta un plan de datos. La regla de tres permite encontrar un valor desconocido cuando se conocen otros tres que están relacionados.<br><br>La cápsula distingue la regla de tres directa, donde si una cantidad aumenta la otra también, de la inversa, donde si una aumenta la otra disminuye. Incluye ejemplos con archivos, datos y tiempo, y una calculadora para probar casos propios.<br><br>Al final hay un ejercicio de arrastrar y soltar para relacionar cada resultado con su problema. Es una herramienta básica de Matemáticas para resolver cálculos cotidianos sin fórmulas complicadas.",
+    "explicacion": "En la vida digital aparecen proporciones todo el tiempo: cuánto pesan varias fotos, cuánto tarda una descarga, cuánto cuesta un plan de datos. La regla de tres es un método para encontrar un valor desconocido <b>(X)</b> cuando se conocen otros tres datos que se relacionan de forma proporcional.<br><br>Se llama <b>directa</b> cuando, al aumentar una cantidad, la otra también aumenta en la misma proporción. Su fórmula es <b>X = (B × C) ÷ A</b>. Ejemplo: si 5 fotos pesan 20 MB, ¿cuánto pesan 12 fotos? X = (20 × 12) ÷ 5 = 240 ÷ 5 = <b>48 MB</b>.<br><br>Se llama <b>inversa</b> cuando, al aumentar una cantidad, la otra disminuye; por ejemplo, más velocidad significa menos tiempo de espera. Su fórmula es <b>X = (A × B) ÷ C</b>. Ejemplo: con 3 técnicos se configuran los equipos de un laboratorio en 8 horas; con 6 técnicos, X = (3 × 8) ÷ 6 = <b>4 horas</b>.<br><br>Para distinguirlas basta una pregunta: si más es más, es directa; si más es menos, es inversa. Primero se identifica el tipo de relación y después se aplica la fórmula que corresponde.<br><br>Aplicada a las TIC: un plan ofrece 2 GB por $100, así que 5 GB cuestan (100 × 5) ÷ 2 = $250. Una impresora hace 30 hojas en 5 minutos, así que en 20 minutos hace (30 × 20) ÷ 5 = 120 hojas. Y si a 10 Mbps un archivo tarda 60 s, a 20 Mbps tarda (10 × 60) ÷ 20 = 30 s (relación inversa).",
     "recursoHtml": "<img src=\"assets/visuales/matematicas/reglatres.png\" alt=\"Infografía sobre la regla de tres directa e inversa\" class=\"w-full rounded-xl border border-slate-200\">",
     "quiz": [
         {
@@ -90,17 +90,41 @@ export default {
 
     practicaUrl: "assets/visuales/matematicas/regla-de-tres.html",
 
-    // Coloca el botón de la práctica interactiva justo después del ejercicio (sección 3).
+    // Sustituye el bloque de preguntas por el acceso a la pantalla de ejercicios:
+    // todas las actividades (preguntas de repaso y práctica interactiva) viven allí.
     activar(contenedor) {
-        const ejercicio = contenedor.querySelector('.practice-question')?.closest('.space-y-3, section');
-        if (!ejercicio || contenedor.querySelector('[data-practica-interactiva]')) return;
+        const bloque = contenedor.querySelector('.practice-question')?.closest('#capsula-preguntas, .space-y-3, section');
+        if (!bloque || contenedor.querySelector('[data-practica-interactiva]')) return;
+        const texto = 'Pon a prueba lo aprendido en la pantalla de ejercicios: ahí están las actividades interactivas y las preguntas de repaso con retroalimentación.';
         const enlace = document.createElement('a');
         enlace.href = this.practicaUrl;
         enlace.target = '_blank';
         enlace.rel = 'noopener';
         enlace.dataset.practicaInteractiva = '';
-        enlace.className = 'mt-4 inline-block rounded-lg px-4 py-2 text-sm font-semibold text-white bg-amber-700 hover:bg-amber-800';
-        enlace.textContent = 'Abrir la práctica interactiva';
-        ejercicio.insertAdjacentElement('afterend', enlace);
+        enlace.textContent = 'Ir a los ejercicios';
+        if (bloque.id === 'capsula-preguntas') {
+            // Vista rediseñada: conserva el encabezado de sección.
+            bloque.innerHTML = `
+                <div class="capsule-section-heading">
+                    <span class="capsule-section-number">03</span>
+                    <div>
+                        <p class="text-xs font-bold uppercase tracking-[0.16em] text-vino-700">Practica lo aprendido</p>
+                        <h2 class="mt-1 text-xl font-bold text-slate-900 sm:text-2xl">Ejercicios</h2>
+                    </div>
+                </div>
+                <div class="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm"><p class="text-sm leading-relaxed text-slate-700">${texto}</p></div>`;
+            enlace.className = 'mt-4 inline-block rounded-lg px-4 py-2 text-sm font-semibold text-white bg-amber-700 hover:bg-amber-800';
+            bloque.querySelector('div.rounded-2xl').appendChild(enlace);
+        } else {
+            // Vista anterior.
+            bloque.innerHTML = `
+                <h3 class="text-base font-bold text-vino-900 flex items-center">
+                    <span class="bg-vino-800 text-white rounded-full w-6 h-6 inline-flex items-center justify-center text-xs mr-2">3</span>
+                    Ejercicios
+                </h3>
+                <div class="pl-8 space-y-3"><p class="text-sm text-slate-700 leading-relaxed">${texto}</p></div>`;
+            enlace.className = 'mt-2 ml-8 inline-block rounded-lg px-4 py-2 text-sm font-semibold text-white bg-amber-700 hover:bg-amber-800';
+            bloque.appendChild(enlace);
+        }
     }
 };
