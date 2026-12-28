@@ -144,56 +144,56 @@ export default {
   </div>
 
   <!-- 5 EJERCICIOS INTERACTIVOS CON 5 FORMATOS DISTINTOS -->
-  <div class="max-w-xl mx-auto space-y-3 pt-2 border-t-2 border-violet-200">
+  <div class="max-w-xl mx-auto space-y-3 pt-2 border-t-2 border-violet-200" data-practica-interactiva="distribucion-normal">
     <h4 class="font-bold text-sm text-slate-900 text-center">
       Práctica Interactiva (5 Formas Distintas de Responder)
     </h4>
 
     <!-- 1. Opción múltiple -->
-    <div class="bg-white p-3.5 rounded-xl border-2 border-fuchsia-300 shadow-sm space-y-2 text-xs text-slate-700">
+    <div class="bg-white p-3.5 rounded-xl border-2 border-fuchsia-300 shadow-sm space-y-2 text-xs text-slate-700" data-ejercicio="ej1" data-tipo="opcion_multiple">
       <p class="font-bold text-fuchsia-800">1. [Opción múltiple]</p>
       <p>En una distribución normal, ¿qué porcentaje aproximado de los datos se encuentra dentro de <code>±2</code> desviaciones estándar respecto a la media?</p>
       <div class="grid grid-cols-2 gap-2">
-        <button type="button" onclick="this.parentElement.nextElementSibling.textContent='Incorrecto. ~68% corresponde a ±1 desviación estándar.'; this.parentElement.nextElementSibling.className='text-xs font-semibold text-rose-600'" class="px-2.5 py-1.5 rounded-lg border border-slate-300 hover:bg-fuchsia-50 text-left">68%</button>
-        <button type="button" onclick="this.parentElement.nextElementSibling.textContent='¡Correcto! Aproximadamente el 95% (95.45%) cae dentro de μ ± 2σ.'; this.parentElement.nextElementSibling.className='text-xs font-semibold text-emerald-700'" class="px-2.5 py-1.5 rounded-lg border border-slate-300 hover:bg-fuchsia-50 text-left">95%</button>
-        <button type="button" onclick="this.parentElement.nextElementSibling.textContent='Incorrecto. 50% corresponde a cada mitad simétrica.'; this.parentElement.nextElementSibling.className='text-xs font-semibold text-rose-600'" class="px-2.5 py-1.5 rounded-lg border border-slate-300 hover:bg-fuchsia-50 text-left">50%</button>
-        <button type="button" onclick="this.parentElement.nextElementSibling.textContent='Incorrecto. ~99.7% corresponde a ±3 desviaciones estándar.'; this.parentElement.nextElementSibling.className='text-xs font-semibold text-rose-600'" class="px-2.5 py-1.5 rounded-lg border border-slate-300 hover:bg-fuchsia-50 text-left">99.7%</button>
+        <button type="button" data-opcion="0" data-correcta="false" data-feedback="Incorrecto. ~68% corresponde a ±1 desviación estándar." class="px-2.5 py-1.5 rounded-lg border border-slate-300 hover:bg-fuchsia-50 text-left">68%</button>
+        <button type="button" data-opcion="1" data-correcta="true" data-feedback="¡Correcto! Aproximadamente el 95% (95.45%) cae dentro de μ ± 2σ." class="px-2.5 py-1.5 rounded-lg border border-slate-300 hover:bg-fuchsia-50 text-left">95%</button>
+        <button type="button" data-opcion="2" data-correcta="false" data-feedback="Incorrecto. 50% corresponde a cada mitad simétrica." class="px-2.5 py-1.5 rounded-lg border border-slate-300 hover:bg-fuchsia-50 text-left">50%</button>
+        <button type="button" data-opcion="3" data-correcta="false" data-feedback="Incorrecto. ~99.7% corresponde a ±3 desviaciones estándar." class="px-2.5 py-1.5 rounded-lg border border-slate-300 hover:bg-fuchsia-50 text-left">99.7%</button>
       </div>
-      <p class="text-xs font-semibold"></p>
+      <p class="practice-answer-feedback text-xs font-semibold"></p>
     </div>
 
     <!-- 2. Arrastrar y soltar / Ordenar pasos -->
-    <div class="bg-white p-3.5 rounded-xl border-2 border-violet-300 shadow-sm space-y-2 text-xs text-slate-700">
+    <div class="bg-white p-3.5 rounded-xl border-2 border-violet-300 shadow-sm space-y-2 text-xs text-slate-700" data-ejercicio="ej2" data-tipo="ordenar">
       <p class="font-bold text-violet-800">2. [Ordenar pasos — Arrastrar y soltar]</p>
       <p>Asigna el número de orden (1 al 3) para calcular una puntuación estandarizada <code>Z</code>:</p>
       <div class="space-y-1.5">
-        <div class="flex items-center gap-2"><input type="number" min="1" max="3" data-ans="3" class="w-12 px-2 py-1 border rounded border-violet-300 text-center" /><span>Dividir la diferencia obtenida entre la desviación estándar <code>σ</code>.</span></div>
-        <div class="flex items-center gap-2"><input type="number" min="1" max="3" data-ans="1" class="w-12 px-2 py-1 border rounded border-violet-300 text-center" /><span>Identificar el valor observado <code>X</code>, la media <code>μ</code> y la desviación estándar <code>σ</code>.</span></div>
-        <div class="flex items-center gap-2"><input type="number" min="1" max="3" data-ans="2" class="w-12 px-2 py-1 border rounded border-violet-300 text-center" /><span>Restar la media al valor observado: <code>X - μ</code>.</span></div>
+        <div class="flex items-center gap-2"><input type="number" min="1" max="3" data-paso="z3" data-ans="3" aria-label="Orden paso 3" class="w-12 px-2 py-1 border rounded border-violet-300 text-center" /><span>Dividir la diferencia obtenida entre la desviación estándar <code>σ</code>.</span></div>
+        <div class="flex items-center gap-2"><input type="number" min="1" max="3" data-paso="z1" data-ans="1" aria-label="Orden paso 1" class="w-12 px-2 py-1 border rounded border-violet-300 text-center" /><span>Identificar el valor observado <code>X</code>, la media <code>μ</code> y la desviación estándar <code>σ</code>.</span></div>
+        <div class="flex items-center gap-2"><input type="number" min="1" max="3" data-paso="z2" data-ans="2" aria-label="Orden paso 2" class="w-12 px-2 py-1 border rounded border-violet-300 text-center" /><span>Restar la media al valor observado: <code>X - μ</code>.</span></div>
       </div>
-      <button type="button" onclick="const inputs=[...this.previousElementSibling.querySelectorAll('input')]; const ok=inputs.every(i=>i.value===i.dataset.ans); this.nextElementSibling.textContent=ok?'¡Orden correcto (1, 2, 3)!':'Revisa el orden e inténtalo de nuevo.'; this.nextElementSibling.className=ok?'text-xs font-semibold text-emerald-700':'text-xs font-semibold text-rose-600'" class="px-3 py-1 rounded-lg bg-violet-600 text-white font-semibold hover:bg-violet-700">Verificar orden</button>
-      <p class="text-xs font-semibold"></p>
+      <button type="button" data-accion="verificar-orden" data-ok="¡Orden correcto (1, 2, 3)!" data-err="Revisa el orden e inténtalo de nuevo." class="px-3 py-1 rounded-lg bg-violet-600 text-white font-semibold hover:bg-violet-700">Verificar orden</button>
+      <p class="practice-answer-feedback text-xs font-semibold"></p>
     </div>
 
     <!-- 3. Verdadero o Falso -->
-    <div class="bg-white p-3.5 rounded-xl border-2 border-cyan-300 shadow-sm space-y-2 text-xs text-slate-700">
+    <div class="bg-white p-3.5 rounded-xl border-2 border-cyan-300 shadow-sm space-y-2 text-xs text-slate-700" data-ejercicio="ej3" data-tipo="verdadero_falso">
       <p class="font-bold text-cyan-800">3. [Verdadero o Falso]</p>
       <p>En una distribución normal estándar <code>Z</code>, la media es <code>μ = 0</code> y la desviación estándar es <code>σ = 1</code>.</p>
       <div class="flex gap-2">
-        <button type="button" onclick="this.parentElement.nextElementSibling.textContent='¡Correcto! La normal estándar se define con μ = 0 y σ = 1.'; this.parentElement.nextElementSibling.className='text-xs font-semibold text-emerald-700'" class="px-3 py-1.5 rounded-lg border border-slate-300 hover:bg-cyan-50">Verdadero</button>
-        <button type="button" onclick="this.parentElement.nextElementSibling.textContent='Incorrecto. En N(0, 1), μ = 0 y σ = 1.'; this.parentElement.nextElementSibling.className='text-xs font-semibold text-rose-600'" class="px-3 py-1.5 rounded-lg border border-slate-300 hover:bg-cyan-50">Falso</button>
+        <button type="button" data-opcion="0" data-correcta="true" data-feedback="¡Correcto! La normal estándar se define con μ = 0 y σ = 1." class="px-3 py-1.5 rounded-lg border border-slate-300 hover:bg-cyan-50">Verdadero</button>
+        <button type="button" data-opcion="1" data-correcta="false" data-feedback="Incorrecto. En N(0, 1), μ = 0 y σ = 1." class="px-3 py-1.5 rounded-lg border border-slate-300 hover:bg-cyan-50">Falso</button>
       </div>
-      <p class="text-xs font-semibold"></p>
+      <p class="practice-answer-feedback text-xs font-semibold"></p>
     </div>
 
     <!-- 4. Relacionar columnas -->
-    <div class="bg-white p-3.5 rounded-xl border-2 border-amber-300 shadow-sm space-y-2 text-xs text-slate-700">
+    <div class="bg-white p-3.5 rounded-xl border-2 border-amber-300 shadow-sm space-y-2 text-xs text-slate-700" data-ejercicio="ej4" data-tipo="relacionar">
       <p class="font-bold text-amber-800">4. [Relacionar columnas]</p>
       <p>Selecciona la descripción correcta para cada intervalo o parámetro:</p>
       <div class="space-y-2">
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-1">
           <span class="font-semibold">μ ± 1σ:</span>
-          <select data-ans="a" class="border border-amber-300 rounded px-2 py-1 text-xs">
+          <select data-concepto="μ ± 1σ" data-ans="a" aria-label="Relacionar μ ± 1σ" class="border border-amber-300 rounded px-2 py-1 text-xs">
             <option value="">Selecciona...</option>
             <option value="a">Aproximadamente 68% de los datos en una normal</option>
             <option value="b">Aproximadamente 99.7% de los datos en una normal</option>
@@ -202,7 +202,7 @@ export default {
         </div>
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-1">
           <span class="font-semibold">μ ± 3σ:</span>
-          <select data-ans="b" class="border border-amber-300 rounded px-2 py-1 text-xs">
+          <select data-concepto="μ ± 3σ" data-ans="b" aria-label="Relacionar μ ± 3σ" class="border border-amber-300 rounded px-2 py-1 text-xs">
             <option value="">Selecciona...</option>
             <option value="a">Aproximadamente 68% de los datos en una normal</option>
             <option value="b">Aproximadamente 99.7% de los datos en una normal</option>
@@ -211,7 +211,7 @@ export default {
         </div>
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-1">
           <span class="font-semibold">Área total:</span>
-          <select data-ans="c" class="border border-amber-300 rounded px-2 py-1 text-xs">
+          <select data-concepto="Área total" data-ans="c" aria-label="Relacionar Área total" class="border border-amber-300 rounded px-2 py-1 text-xs">
             <option value="">Selecciona...</option>
             <option value="a">Aproximadamente 68% de los datos en una normal</option>
             <option value="b">Aproximadamente 99.7% de los datos en una normal</option>
@@ -219,19 +219,19 @@ export default {
           </select>
         </div>
       </div>
-      <button type="button" onclick="const sels=[...this.previousElementSibling.querySelectorAll('select')]; const ok=sels.every(s=>s.value===s.dataset.ans); this.nextElementSibling.textContent=ok?'¡Excelente! Todas las relaciones coinciden.':'Al menos una relación es incorrecta.'; this.nextElementSibling.className=ok?'text-xs font-semibold text-emerald-700':'text-xs font-semibold text-rose-600'" class="px-3 py-1 rounded-lg bg-amber-500 text-white font-semibold hover:bg-amber-600">Verificar relaciones</button>
-      <p class="text-xs font-semibold"></p>
+      <button type="button" data-accion="verificar-relacionar" data-ok="¡Excelente! Todas las relaciones coinciden." data-err="Al menos una relación es incorrecta." class="px-3 py-1 rounded-lg bg-amber-500 text-white font-semibold hover:bg-amber-600">Verificar relaciones</button>
+      <p class="practice-answer-feedback text-xs font-semibold"></p>
     </div>
 
     <!-- 5. Completar respuesta corta -->
-    <div class="bg-white p-3.5 rounded-xl border-2 border-fuchsia-300 shadow-sm space-y-2 text-xs text-slate-700">
+    <div class="bg-white p-3.5 rounded-xl border-2 border-fuchsia-300 shadow-sm space-y-2 text-xs text-slate-700" data-ejercicio="ej5" data-tipo="completar">
       <p class="font-bold text-fuchsia-800">5. [Completar respuesta corta]</p>
       <p>Si un dato <code>X</code> coincide exactamente con la media <code>μ</code>, ¿cuál es su puntuación estandarizada <code>Z</code>?</p>
       <div class="flex items-center gap-2">
-        <input type="text" placeholder="Escribe el número..." class="w-36 px-2.5 py-1 border rounded-lg border-fuchsia-300 text-xs" />
-        <button type="button" onclick="const val=this.previousElementSibling.value.trim(); const ok=(val==='0'); this.parentElement.nextElementSibling.textContent=ok?'¡Correcto! Z = (μ - μ) / σ = 0.':'Inténtalo de nuevo (evalúa Z cuando X = μ).'; this.parentElement.nextElementSibling.className=ok?'text-xs font-semibold text-emerald-700':'text-xs font-semibold text-rose-600'" class="px-3 py-1 rounded-lg bg-fuchsia-600 text-white font-semibold hover:bg-fuchsia-700">Comprobar</button>
+        <input type="text" data-ans="0" placeholder="Escribe el número..." aria-label="Puntuación Z" class="w-36 px-2.5 py-1 border rounded-lg border-fuchsia-300 text-xs" />
+        <button type="button" data-accion="verificar-completar" data-ok="¡Correcto! Z = (μ - μ) / σ = 0." data-err="Inténtalo de nuevo (evalúa Z cuando X = μ)." class="px-3 py-1 rounded-lg bg-fuchsia-600 text-white font-semibold hover:bg-fuchsia-700">Comprobar</button>
       </div>
-      <p class="text-xs font-semibold"></p>
+      <p class="practice-answer-feedback text-xs font-semibold"></p>
     </div>
   </div>
 </div>`,

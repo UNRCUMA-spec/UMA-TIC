@@ -135,56 +135,56 @@ export default {
   </div>
 
   <!-- 5 EJERCICIOS INTERACTIVOS CON 5 FORMATOS DISTINTOS -->
-  <div class="max-w-xl mx-auto space-y-3 pt-2 border-t-2 border-violet-200">
+  <div class="max-w-xl mx-auto space-y-3 pt-2 border-t-2 border-violet-200" data-practica-interactiva="combinatoria">
     <h4 class="font-bold text-sm text-slate-900 text-center">
       Práctica Interactiva (5 Formas Distintas de Responder)
     </h4>
 
     <!-- 1. Opción múltiple -->
-    <div class="bg-white p-3.5 rounded-xl border-2 border-fuchsia-300 shadow-sm space-y-2 text-xs text-slate-700">
+    <div class="bg-white p-3.5 rounded-xl border-2 border-fuchsia-300 shadow-sm space-y-2 text-xs text-slate-700" data-ejercicio="ej1" data-tipo="opcion_multiple">
       <p class="font-bold text-fuchsia-800">1. [Opción múltiple]</p>
       <p>¿En qué situación conviene usar una <strong>combinación</strong> en lugar de una permutación?</p>
       <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
-        <button type="button" onclick="this.parentElement.nextElementSibling.textContent='¡Correcto! En las combinaciones el orden de selección no importa.'; this.parentElement.nextElementSibling.className='text-xs font-semibold text-emerald-700'" class="px-2.5 py-1.5 rounded-lg border border-slate-300 hover:bg-fuchsia-50 text-left">Cuando el orden de selección no importa</button>
-        <button type="button" onclick="this.parentElement.nextElementSibling.textContent='Incorrecto. Cuando el orden importa se usa permutación.'; this.parentElement.nextElementSibling.className='text-xs font-semibold text-rose-600'" class="px-2.5 py-1.5 rounded-lg border border-slate-300 hover:bg-fuchsia-50 text-left">Cuando siempre importa el orden</button>
-        <button type="button" onclick="this.parentElement.nextElementSibling.textContent='Incorrecto. Revisa el papel del orden en el conteo.'; this.parentElement.nextElementSibling.className='text-xs font-semibold text-rose-600'" class="px-2.5 py-1.5 rounded-lg border border-slate-300 hover:bg-fuchsia-50 text-left">Cuando n es igual a cero</button>
-        <button type="button" onclick="this.parentElement.nextElementSibling.textContent='Incorrecto. Ordenar letras en una palabra depende del orden.'; this.parentElement.nextElementSibling.className='text-xs font-semibold text-rose-600'" class="px-2.5 py-1.5 rounded-lg border border-slate-300 hover:bg-fuchsia-50 text-left">Cuando se ordenan letras en una palabra</button>
+        <button type="button" data-opcion="0" data-correcta="true" data-feedback="¡Correcto! En las combinaciones el orden de selección no importa." class="px-2.5 py-1.5 rounded-lg border border-slate-300 hover:bg-fuchsia-50 text-left">Cuando el orden de selección no importa</button>
+        <button type="button" data-opcion="1" data-correcta="false" data-feedback="Incorrecto. Cuando el orden importa se usa permutación." class="px-2.5 py-1.5 rounded-lg border border-slate-300 hover:bg-fuchsia-50 text-left">Cuando siempre importa el orden</button>
+        <button type="button" data-opcion="2" data-correcta="false" data-feedback="Incorrecto. Revisa el papel del orden en el conteo." class="px-2.5 py-1.5 rounded-lg border border-slate-300 hover:bg-fuchsia-50 text-left">Cuando n es igual a cero</button>
+        <button type="button" data-opcion="3" data-correcta="false" data-feedback="Incorrecto. Ordenar letras en una palabra depende del orden." class="px-2.5 py-1.5 rounded-lg border border-slate-300 hover:bg-fuchsia-50 text-left">Cuando se ordenan letras en una palabra</button>
       </div>
-      <p class="text-xs font-semibold"></p>
+      <p class="practice-answer-feedback text-xs font-semibold"></p>
     </div>
 
     <!-- 2. Arrastrar y soltar / Ordenar pasos -->
-    <div class="bg-white p-3.5 rounded-xl border-2 border-violet-300 shadow-sm space-y-2 text-xs text-slate-700">
+    <div class="bg-white p-3.5 rounded-xl border-2 border-violet-300 shadow-sm space-y-2 text-xs text-slate-700" data-ejercicio="ej2" data-tipo="ordenar">
       <p class="font-bold text-violet-800">2. [Ordenar pasos — Arrastrar y soltar]</p>
       <p>Asigna el número de orden (1 al 3) para resolver un problema de conteo:</p>
       <div class="space-y-1.5">
-        <div class="flex items-center gap-2"><input type="number" min="1" max="3" data-ans="3" class="w-12 px-2 py-1 border rounded border-violet-300 text-center" /><span>Sustituir <code>n</code> y <code>r</code> en la fórmula correspondiente y simplificar factoriales.</span></div>
-        <div class="flex items-center gap-2"><input type="number" min="1" max="3" data-ans="1" class="w-12 px-2 py-1 border rounded border-violet-300 text-center" /><span>Identificar el total de elementos disponibles (<code>n</code>) y cuántos se eligen (<code>r</code>).</span></div>
-        <div class="flex items-center gap-2"><input type="number" min="1" max="3" data-ans="2" class="w-12 px-2 py-1 border rounded border-violet-300 text-center" /><span>Determinar si importa el orden y si se permiten repeticiones.</span></div>
+        <div class="flex items-center gap-2"><input type="number" min="1" max="3" data-paso="p3" data-ans="3" aria-label="Orden paso 3" class="w-12 px-2 py-1 border rounded border-violet-300 text-center" /><span>Sustituir <code>n</code> y <code>r</code> en la fórmula correspondiente y simplificar factoriales.</span></div>
+        <div class="flex items-center gap-2"><input type="number" min="1" max="3" data-paso="p1" data-ans="1" aria-label="Orden paso 1" class="w-12 px-2 py-1 border rounded border-violet-300 text-center" /><span>Identificar el total de elementos disponibles (<code>n</code>) y cuántos se eligen (<code>r</code>).</span></div>
+        <div class="flex items-center gap-2"><input type="number" min="1" max="3" data-paso="p2" data-ans="2" aria-label="Orden paso 2" class="w-12 px-2 py-1 border rounded border-violet-300 text-center" /><span>Determinar si importa el orden y si se permiten repeticiones.</span></div>
       </div>
-      <button type="button" onclick="const inputs=[...this.previousElementSibling.querySelectorAll('input')]; const ok=inputs.every(i=>i.value===i.dataset.ans); this.nextElementSibling.textContent=ok?'¡Orden correcto (1, 2, 3)!':'Revisa el orden e inténtalo de nuevo.'; this.nextElementSibling.className=ok?'text-xs font-semibold text-emerald-700':'text-xs font-semibold text-rose-600'" class="px-3 py-1 rounded-lg bg-violet-600 text-white font-semibold hover:bg-violet-700">Verificar orden</button>
-      <p class="text-xs font-semibold"></p>
+      <button type="button" data-accion="verificar-orden" data-ok="¡Orden correcto (1, 2, 3)!" data-err="Revisa el orden e inténtalo de nuevo." class="px-3 py-1 rounded-lg bg-violet-600 text-white font-semibold hover:bg-violet-700">Verificar orden</button>
+      <p class="practice-answer-feedback text-xs font-semibold"></p>
     </div>
 
     <!-- 3. Verdadero o Falso -->
-    <div class="bg-white p-3.5 rounded-xl border-2 border-cyan-300 shadow-sm space-y-2 text-xs text-slate-700">
+    <div class="bg-white p-3.5 rounded-xl border-2 border-cyan-300 shadow-sm space-y-2 text-xs text-slate-700" data-ejercicio="ej3" data-tipo="verdadero_falso">
       <p class="font-bold text-cyan-800">3. [Verdadero o Falso]</p>
       <p>En combinatoria, el factorial de cero (<code>0!</code>) es igual a <code>1</code>.</p>
       <div class="flex gap-2">
-        <button type="button" onclick="this.parentElement.nextElementSibling.textContent='¡Correcto! Por convención matemática, 0! = 1.'; this.parentElement.nextElementSibling.className='text-xs font-semibold text-emerald-700'" class="px-3 py-1.5 rounded-lg border border-slate-300 hover:bg-cyan-50">Verdadero</button>
-        <button type="button" onclick="this.parentElement.nextElementSibling.textContent='Incorrecto. Por definición/convención, 0! vale 1.'; this.parentElement.nextElementSibling.className='text-xs font-semibold text-rose-600'" class="px-3 py-1.5 rounded-lg border border-slate-300 hover:bg-cyan-50">Falso</button>
+        <button type="button" data-opcion="0" data-correcta="true" data-feedback="¡Correcto! Por convención matemática, 0! = 1." class="px-3 py-1.5 rounded-lg border border-slate-300 hover:bg-cyan-50">Verdadero</button>
+        <button type="button" data-opcion="1" data-correcta="false" data-feedback="Incorrecto. Por definición/convención, 0! vale 1." class="px-3 py-1.5 rounded-lg border border-slate-300 hover:bg-cyan-50">Falso</button>
       </div>
-      <p class="text-xs font-semibold"></p>
+      <p class="practice-answer-feedback text-xs font-semibold"></p>
     </div>
 
     <!-- 4. Relacionar columnas -->
-    <div class="bg-white p-3.5 rounded-xl border-2 border-amber-300 shadow-sm space-y-2 text-xs text-slate-700">
+    <div class="bg-white p-3.5 rounded-xl border-2 border-amber-300 shadow-sm space-y-2 text-xs text-slate-700" data-ejercicio="ej4" data-tipo="relacionar">
       <p class="font-bold text-amber-800">4. [Relacionar columnas]</p>
       <p>Selecciona la fórmula o regla correspondiente a cada concepto:</p>
       <div class="space-y-2">
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-1">
           <span class="font-semibold">Permutación P(n, r):</span>
-          <select data-ans="a" class="border border-amber-300 rounded px-2 py-1 text-xs">
+          <select data-concepto="Permutación P(n, r)" data-ans="a" aria-label="Relacionar Permutación P(n, r)" class="border border-amber-300 rounded px-2 py-1 text-xs">
             <option value="">Selecciona...</option>
             <option value="a">n! / (n - r)! donde el orden sí importa</option>
             <option value="b">n! / [r!(n - r)!] donde el orden no importa</option>
@@ -193,7 +193,7 @@ export default {
         </div>
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-1">
           <span class="font-semibold">Combinación C(n, r):</span>
-          <select data-ans="b" class="border border-amber-300 rounded px-2 py-1 text-xs">
+          <select data-concepto="Combinación C(n, r)" data-ans="b" aria-label="Relacionar Combinación C(n, r)" class="border border-amber-300 rounded px-2 py-1 text-xs">
             <option value="">Selecciona...</option>
             <option value="a">n! / (n - r)! donde el orden sí importa</option>
             <option value="b">n! / [r!(n - r)!] donde el orden no importa</option>
@@ -202,7 +202,7 @@ export default {
         </div>
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-1">
           <span class="font-semibold">Factorial 0!:</span>
-          <select data-ans="c" class="border border-amber-300 rounded px-2 py-1 text-xs">
+          <select data-concepto="Factorial 0!" data-ans="c" aria-label="Relacionar Factorial 0!" class="border border-amber-300 rounded px-2 py-1 text-xs">
             <option value="">Selecciona...</option>
             <option value="a">n! / (n - r)! donde el orden sí importa</option>
             <option value="b">n! / [r!(n - r)!] donde el orden no importa</option>
@@ -210,19 +210,19 @@ export default {
           </select>
         </div>
       </div>
-      <button type="button" onclick="const sels=[...this.previousElementSibling.querySelectorAll('select')]; const ok=sels.every(s=>s.value===s.dataset.ans); this.nextElementSibling.textContent=ok?'¡Excelente! Todas las relaciones coinciden.':'Al menos una relación es incorrecta.'; this.nextElementSibling.className=ok?'text-xs font-semibold text-emerald-700':'text-xs font-semibold text-rose-600'" class="px-3 py-1 rounded-lg bg-amber-500 text-white font-semibold hover:bg-amber-600">Verificar relaciones</button>
-      <p class="text-xs font-semibold"></p>
+      <button type="button" data-accion="verificar-relacionar" data-ok="¡Excelente! Todas las relaciones coinciden." data-err="Al menos una relación es incorrecta." class="px-3 py-1 rounded-lg bg-amber-500 text-white font-semibold hover:bg-amber-600">Verificar relaciones</button>
+      <p class="practice-answer-feedback text-xs font-semibold"></p>
     </div>
 
     <!-- 5. Completar respuesta corta -->
-    <div class="bg-white p-3.5 rounded-xl border-2 border-fuchsia-300 shadow-sm space-y-2 text-xs text-slate-700">
+    <div class="bg-white p-3.5 rounded-xl border-2 border-fuchsia-300 shadow-sm space-y-2 text-xs text-slate-700" data-ejercicio="ej5" data-tipo="completar">
       <p class="font-bold text-fuchsia-800">5. [Completar respuesta corta]</p>
       <p>¿De cuántas formas se pueden elegir <code>2</code> integrantes de un equipo de <code>5</code> personas sin importar el orden?</p>
       <div class="flex items-center gap-2">
-        <input type="text" placeholder="Escribe el número..." class="w-36 px-2.5 py-1 border rounded-lg border-fuchsia-300 text-xs" />
-        <button type="button" onclick="const val=this.previousElementSibling.value.trim(); const ok=(val==='10'); this.parentElement.nextElementSibling.textContent=ok?'¡Correcto! C(5, 2) = (5 × 4) / 2 = 10.':'Inténtalo de nuevo (calcula C(5, 2) = 10).'; this.parentElement.nextElementSibling.className=ok?'text-xs font-semibold text-emerald-700':'text-xs font-semibold text-rose-600'" class="px-3 py-1 rounded-lg bg-fuchsia-600 text-white font-semibold hover:bg-fuchsia-700">Comprobar</button>
+        <input type="text" data-ans="10" placeholder="Escribe el número..." aria-label="Número de combinaciones" class="w-36 px-2.5 py-1 border rounded-lg border-fuchsia-300 text-xs" />
+        <button type="button" data-accion="verificar-completar" data-ok="¡Correcto! C(5, 2) = (5 × 4) / 2 = 10." data-err="Inténtalo de nuevo (calcula C(5, 2) = 10)." class="px-3 py-1 rounded-lg bg-fuchsia-600 text-white font-semibold hover:bg-fuchsia-700">Comprobar</button>
       </div>
-      <p class="text-xs font-semibold"></p>
+      <p class="practice-answer-feedback text-xs font-semibold"></p>
     </div>
   </div>
 </div>`,

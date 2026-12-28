@@ -141,56 +141,56 @@ export default {
   </div>
 
   <!-- 5 EJERCICIOS INTERACTIVOS CON 5 FORMATOS DISTINTOS -->
-  <div class="max-w-xl mx-auto space-y-3 pt-2 border-t-2 border-violet-200">
+  <div class="max-w-xl mx-auto space-y-3 pt-2 border-t-2 border-violet-200" data-practica-interactiva="gauss-jordan">
     <h4 class="font-bold text-sm text-slate-900 text-center">
       Práctica Interactiva (5 Formas Distintas de Responder)
     </h4>
 
     <!-- 1. Opción múltiple -->
-    <div class="bg-white p-3.5 rounded-xl border-2 border-fuchsia-300 shadow-sm space-y-2 text-xs text-slate-700">
+    <div class="bg-white p-3.5 rounded-xl border-2 border-fuchsia-300 shadow-sm space-y-2 text-xs text-slate-700" data-ejercicio="ej1" data-tipo="opcion_multiple">
       <p class="font-bold text-fuchsia-800">1. [Opción múltiple]</p>
       <p>¿Cuál es el valor de <code>x</code> en la ecuación lineal <code>3x - 5 = 10</code>?</p>
       <div class="grid grid-cols-2 gap-2">
-        <button type="button" onclick="this.parentElement.nextElementSibling.textContent='Incorrecto. 3(3) - 5 = 4 ≠ 10.'; this.parentElement.nextElementSibling.className='text-xs font-semibold text-rose-600'" class="px-2.5 py-1.5 rounded-lg border border-slate-300 hover:bg-fuchsia-50 text-left">x = 3</button>
-        <button type="button" onclick="this.parentElement.nextElementSibling.textContent='¡Correcto! 3x = 15 → x = 5.'; this.parentElement.nextElementSibling.className='text-xs font-semibold text-emerald-700'" class="px-2.5 py-1.5 rounded-lg border border-slate-300 hover:bg-fuchsia-50 text-left">x = 5</button>
-        <button type="button" onclick="this.parentElement.nextElementSibling.textContent='Incorrecto. Falta dividir 15 entre 3.'; this.parentElement.nextElementSibling.className='text-xs font-semibold text-rose-600'" class="px-2.5 py-1.5 rounded-lg border border-slate-300 hover:bg-fuchsia-50 text-left">x = 15</button>
-        <button type="button" onclick="this.parentElement.nextElementSibling.textContent='Incorrecto. Al sumar 5 a 10 resulta 15.'; this.parentElement.nextElementSibling.className='text-xs font-semibold text-rose-600'" class="px-2.5 py-1.5 rounded-lg border border-slate-300 hover:bg-fuchsia-50 text-left">x = -5</button>
+        <button type="button" data-opcion="0" data-correcta="false" data-feedback="Incorrecto. 3(3) - 5 = 4 ≠ 10." class="px-2.5 py-1.5 rounded-lg border border-slate-300 hover:bg-fuchsia-50 text-left">x = 3</button>
+        <button type="button" data-opcion="1" data-correcta="true" data-feedback="¡Correcto! 3x = 15 → x = 5." class="px-2.5 py-1.5 rounded-lg border border-slate-300 hover:bg-fuchsia-50 text-left">x = 5</button>
+        <button type="button" data-opcion="2" data-correcta="false" data-feedback="Incorrecto. Falta dividir 15 entre 3." class="px-2.5 py-1.5 rounded-lg border border-slate-300 hover:bg-fuchsia-50 text-left">x = 15</button>
+        <button type="button" data-opcion="3" data-correcta="false" data-feedback="Incorrecto. Al sumar 5 a 10 resulta 15." class="px-2.5 py-1.5 rounded-lg border border-slate-300 hover:bg-fuchsia-50 text-left">x = -5</button>
       </div>
-      <p class="text-xs font-semibold"></p>
+      <p class="practice-answer-feedback text-xs font-semibold"></p>
     </div>
 
     <!-- 2. Arrastrar y soltar / Ordenar pasos -->
-    <div class="bg-white p-3.5 rounded-xl border-2 border-violet-300 shadow-sm space-y-2 text-xs text-slate-700">
+    <div class="bg-white p-3.5 rounded-xl border-2 border-violet-300 shadow-sm space-y-2 text-xs text-slate-700" data-ejercicio="ej2" data-tipo="ordenar">
       <p class="font-bold text-violet-800">2. [Ordenar pasos — Arrastrar y soltar]</p>
       <p>Asigna el número de orden (1 al 3) para resolver <code>4x + 8 = 20</code>:</p>
       <div class="space-y-1.5">
-        <div class="flex items-center gap-2"><input type="number" min="1" max="3" data-ans="3" class="w-12 px-2 py-1 border rounded border-violet-300 text-center" /><span>Dividir entre <code>4</code> para obtener <code>x = 3</code>.</span></div>
-        <div class="flex items-center gap-2"><input type="number" min="1" max="3" data-ans="1" class="w-12 px-2 py-1 border rounded border-violet-300 text-center" /><span>Restar <code>8</code> en ambos miembros de la igualdad.</span></div>
-        <div class="flex items-center gap-2"><input type="number" min="1" max="3" data-ans="2" class="w-12 px-2 py-1 border rounded border-violet-300 text-center" /><span>Simplificar la ecuación a <code>4x = 12</code>.</span></div>
+        <div class="flex items-center gap-2"><input type="number" min="1" max="3" data-paso="g3" data-ans="3" aria-label="Orden paso 3" class="w-12 px-2 py-1 border rounded border-violet-300 text-center" /><span>Dividir entre <code>4</code> para obtener <code>x = 3</code>.</span></div>
+        <div class="flex items-center gap-2"><input type="number" min="1" max="3" data-paso="g1" data-ans="1" aria-label="Orden paso 1" class="w-12 px-2 py-1 border rounded border-violet-300 text-center" /><span>Restar <code>8</code> en ambos miembros de la igualdad.</span></div>
+        <div class="flex items-center gap-2"><input type="number" min="1" max="3" data-paso="g2" data-ans="2" aria-label="Orden paso 2" class="w-12 px-2 py-1 border rounded border-violet-300 text-center" /><span>Simplificar la ecuación a <code>4x = 12</code>.</span></div>
       </div>
-      <button type="button" onclick="const inputs=[...this.previousElementSibling.querySelectorAll('input')]; const ok=inputs.every(i=>i.value===i.dataset.ans); this.nextElementSibling.textContent=ok?'¡Orden correcto (1, 2, 3)!':'Revisa el orden e inténtalo de nuevo.'; this.nextElementSibling.className=ok?'text-xs font-semibold text-emerald-700':'text-xs font-semibold text-rose-600'" class="px-3 py-1 rounded-lg bg-violet-600 text-white font-semibold hover:bg-violet-700">Verificar orden</button>
-      <p class="text-xs font-semibold"></p>
+      <button type="button" data-accion="verificar-orden" data-ok="¡Orden correcto (1, 2, 3)!" data-err="Revisa el orden e inténtalo de nuevo." class="px-3 py-1 rounded-lg bg-violet-600 text-white font-semibold hover:bg-violet-700">Verificar orden</button>
+      <p class="practice-answer-feedback text-xs font-semibold"></p>
     </div>
 
     <!-- 3. Verdadero o Falso -->
-    <div class="bg-white p-3.5 rounded-xl border-2 border-cyan-300 shadow-sm space-y-2 text-xs text-slate-700">
+    <div class="bg-white p-3.5 rounded-xl border-2 border-cyan-300 shadow-sm space-y-2 text-xs text-slate-700" data-ejercicio="ej3" data-tipo="verdadero_falso">
       <p class="font-bold text-cyan-800">3. [Verdadero o Falso]</p>
       <p>En el método de <strong>Gauss-Jordan</strong>, al llegar a la forma escalonada reducida para un sistema con solución única, la matriz de coeficientes se convierte en la <strong>matriz identidad</strong>.</p>
       <div class="flex gap-2">
-        <button type="button" onclick="this.parentElement.nextElementSibling.textContent='¡Correcto! La matriz identidad deja el valor de cada incógnita en la columna derecha.'; this.parentElement.nextElementSibling.className='text-xs font-semibold text-emerald-700'" class="px-3 py-1.5 rounded-lg border border-slate-300 hover:bg-cyan-50">Verdadero</button>
-        <button type="button" onclick="this.parentElement.nextElementSibling.textContent='Incorrecto. En Gauss-Jordan se busca la matriz identidad en el bloque izquierdo.'; this.parentElement.nextElementSibling.className='text-xs font-semibold text-rose-600'" class="px-3 py-1.5 rounded-lg border border-slate-300 hover:bg-cyan-50">Falso</button>
+        <button type="button" data-opcion="0" data-correcta="true" data-feedback="¡Correcto! La matriz identidad deja el valor de cada incógnita en la columna derecha." class="px-3 py-1.5 rounded-lg border border-slate-300 hover:bg-cyan-50">Verdadero</button>
+        <button type="button" data-opcion="1" data-correcta="false" data-feedback="Incorrecto. En Gauss-Jordan se busca la matriz identidad en el bloque izquierdo." class="px-3 py-1.5 rounded-lg border border-slate-300 hover:bg-cyan-50">Falso</button>
       </div>
-      <p class="text-xs font-semibold"></p>
+      <p class="practice-answer-feedback text-xs font-semibold"></p>
     </div>
 
     <!-- 4. Relacionar columnas -->
-    <div class="bg-white p-3.5 rounded-xl border-2 border-amber-300 shadow-sm space-y-2 text-xs text-slate-700">
+    <div class="bg-white p-3.5 rounded-xl border-2 border-amber-300 shadow-sm space-y-2 text-xs text-slate-700" data-ejercicio="ej4" data-tipo="relacionar">
       <p class="font-bold text-amber-800">4. [Relacionar columnas]</p>
       <p>Selecciona la operación o caso correspondiente para cada expresión:</p>
       <div class="space-y-2">
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-1">
           <span class="font-semibold font-mono">F<sub>i</sub> ↔ F<sub>j</sub>:</span>
-          <select data-ans="a" class="border border-amber-300 rounded px-2 py-1 text-xs">
+          <select data-concepto="Fᵢ ↔ Fⱼ" data-ans="a" aria-label="Relacionar intercambio de filas" class="border border-amber-300 rounded px-2 py-1 text-xs">
             <option value="">Selecciona...</option>
             <option value="a">Intercambio de dos filas del sistema</option>
             <option value="b">Multiplicar una fila por escalar k ≠ 0</option>
@@ -199,7 +199,7 @@ export default {
         </div>
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-1">
           <span class="font-semibold font-mono">k · F<sub>i</sub> → F<sub>i</sub>:</span>
-          <select data-ans="b" class="border border-amber-300 rounded px-2 py-1 text-xs">
+          <select data-concepto="k · Fᵢ → Fᵢ" data-ans="b" aria-label="Relacionar escalamiento de fila" class="border border-amber-300 rounded px-2 py-1 text-xs">
             <option value="">Selecciona...</option>
             <option value="a">Intercambio de dos filas del sistema</option>
             <option value="b">Multiplicar una fila por escalar k ≠ 0</option>
@@ -208,7 +208,7 @@ export default {
         </div>
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-1">
           <span class="font-semibold font-mono">[0 0 0 | k], k ≠ 0:</span>
-          <select data-ans="c" class="border border-amber-300 rounded px-2 py-1 text-xs">
+          <select data-concepto="[0 0 0 | k], k ≠ 0" data-ans="c" aria-label="Relacionar fila inconsistente" class="border border-amber-300 rounded px-2 py-1 text-xs">
             <option value="">Selecciona...</option>
             <option value="a">Intercambio de dos filas del sistema</option>
             <option value="b">Multiplicar una fila por escalar k ≠ 0</option>
@@ -216,19 +216,19 @@ export default {
           </select>
         </div>
       </div>
-      <button type="button" onclick="const sels=[...this.previousElementSibling.querySelectorAll('select')]; const ok=sels.every(s=>s.value===s.dataset.ans); this.nextElementSibling.textContent=ok?'¡Excelente! Todas las relaciones coinciden.':'Al menos una relación es incorrecta.'; this.nextElementSibling.className=ok?'text-xs font-semibold text-emerald-700':'text-xs font-semibold text-rose-600'" class="px-3 py-1 rounded-lg bg-amber-500 text-white font-semibold hover:bg-amber-600">Verificar relaciones</button>
-      <p class="text-xs font-semibold"></p>
+      <button type="button" data-accion="verificar-relacionar" data-ok="¡Excelente! Todas las relaciones coinciden." data-err="Al menos una relación es incorrecta." class="px-3 py-1 rounded-lg bg-amber-500 text-white font-semibold hover:bg-amber-600">Verificar relaciones</button>
+      <p class="practice-answer-feedback text-xs font-semibold"></p>
     </div>
 
     <!-- 5. Completar respuesta corta -->
-    <div class="bg-white p-3.5 rounded-xl border-2 border-fuchsia-300 shadow-sm space-y-2 text-xs text-slate-700">
+    <div class="bg-white p-3.5 rounded-xl border-2 border-fuchsia-300 shadow-sm space-y-2 text-xs text-slate-700" data-ejercicio="ej5" data-tipo="completar">
       <p class="font-bold text-fuchsia-800">5. [Completar respuesta corta]</p>
       <p>¿Cuál es el valor numérico de <code>x</code> en la ecuación <code>4x + 8 = 20</code>?</p>
       <div class="flex items-center gap-2">
-        <input type="text" placeholder="Escribe el número..." class="w-36 px-2.5 py-1 border rounded-lg border-fuchsia-300 text-xs" />
-        <button type="button" onclick="const val=this.previousElementSibling.value.trim(); const ok=(val==='3'); this.parentElement.nextElementSibling.textContent=ok?'¡Correcto! 4(3) + 8 = 20.':'Inténtalo de nuevo (4x = 12).'; this.parentElement.nextElementSibling.className=ok?'text-xs font-semibold text-emerald-700':'text-xs font-semibold text-rose-600'" class="px-3 py-1 rounded-lg bg-fuchsia-600 text-white font-semibold hover:bg-fuchsia-700">Comprobar</button>
+        <input type="text" data-ans="3" placeholder="Escribe el número..." aria-label="Valor de x" class="w-36 px-2.5 py-1 border rounded-lg border-fuchsia-300 text-xs" />
+        <button type="button" data-accion="verificar-completar" data-ok="¡Correcto! 4(3) + 8 = 20." data-err="Inténtalo de nuevo (4x = 12)." class="px-3 py-1 rounded-lg bg-fuchsia-600 text-white font-semibold hover:bg-fuchsia-700">Comprobar</button>
       </div>
-      <p class="text-xs font-semibold"></p>
+      <p class="practice-answer-feedback text-xs font-semibold"></p>
     </div>
   </div>
 </div>`,

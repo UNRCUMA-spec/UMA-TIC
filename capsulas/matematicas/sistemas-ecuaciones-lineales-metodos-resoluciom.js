@@ -148,57 +148,57 @@ export default {
   </div>
 
   <!-- 5 EJERCICIOS INTERACTIVOS CON 5 FORMATOS DISTINTOS -->
-  <div class="max-w-xl mx-auto space-y-3 pt-2 border-t-2 border-violet-200">
+  <div class="max-w-xl mx-auto space-y-3 pt-2 border-t-2 border-violet-200" data-practica-interactiva="sistemas-ecuaciones-lineales">
     <h4 class="font-bold text-sm text-slate-900 text-center">
       Práctica Interactiva (5 Formas Distintas de Responder)
     </h4>
 
     <!-- 1. Opción múltiple -->
-    <div class="bg-white p-3.5 rounded-xl border-2 border-fuchsia-300 shadow-sm space-y-2 text-xs text-slate-700">
+    <div class="bg-white p-3.5 rounded-xl border-2 border-fuchsia-300 shadow-sm space-y-2 text-xs text-slate-700" data-ejercicio="ej1" data-tipo="opcion_multiple">
       <p class="font-bold text-fuchsia-800">1. [Opción múltiple]</p>
       <p>Dado el sistema <code>x + y = 10</code> y <code>x - y = 2</code> (peticiones/seg en dos nodos), ¿cuál es la solución <code>(x, y)</code>?</p>
       <div class="grid grid-cols-2 gap-2">
-        <button type="button" onclick="this.parentElement.nextElementSibling.textContent='¡Correcto! 6+4=10 y 6-4=2.'; this.parentElement.nextElementSibling.className='text-xs font-semibold text-emerald-700'" class="px-2.5 py-1.5 rounded-lg border border-slate-300 hover:bg-fuchsia-50 text-left">(6, 4)</button>
-        <button type="button" onclick="this.parentElement.nextElementSibling.textContent='Incorrecto. Revisa la resta x - y.'; this.parentElement.nextElementSibling.className='text-xs font-semibold text-rose-600'" class="px-2.5 py-1.5 rounded-lg border border-slate-300 hover:bg-fuchsia-50 text-left">(5, 5)</button>
-        <button type="button" onclick="this.parentElement.nextElementSibling.textContent='Incorrecto. En este caso x - y daría -2.'; this.parentElement.nextElementSibling.className='text-xs font-semibold text-rose-600'" class="px-2.5 py-1.5 rounded-lg border border-slate-300 hover:bg-fuchsia-50 text-left">(4, 6)</button>
-        <button type="button" onclick="this.parentElement.nextElementSibling.textContent='Incorrecto. 8 - 2 = 6, no 2.'; this.parentElement.nextElementSibling.className='text-xs font-semibold text-rose-600'" class="px-2.5 py-1.5 rounded-lg border border-slate-300 hover:bg-fuchsia-50 text-left">(8, 2)</button>
+        <button type="button" data-opcion="0" data-correcta="true" data-feedback="¡Correcto! 6+4=10 y 6-4=2." class="px-2.5 py-1.5 rounded-lg border border-slate-300 hover:bg-fuchsia-50 text-left">(6, 4)</button>
+        <button type="button" data-opcion="1" data-correcta="false" data-feedback="Incorrecto. Revisa la resta x - y." class="px-2.5 py-1.5 rounded-lg border border-slate-300 hover:bg-fuchsia-50 text-left">(5, 5)</button>
+        <button type="button" data-opcion="2" data-correcta="false" data-feedback="Incorrecto. En este caso x - y daría -2." class="px-2.5 py-1.5 rounded-lg border border-slate-300 hover:bg-fuchsia-50 text-left">(4, 6)</button>
+        <button type="button" data-opcion="3" data-correcta="false" data-feedback="Incorrecto. 8 - 2 = 6, no 2." class="px-2.5 py-1.5 rounded-lg border border-slate-300 hover:bg-fuchsia-50 text-left">(8, 2)</button>
       </div>
-      <p class="text-xs font-semibold"></p>
+      <p class="practice-answer-feedback text-xs font-semibold"></p>
     </div>
 
     <!-- 2. Arrastrar y soltar / Ordenar pasos -->
-    <div class="bg-white p-3.5 rounded-xl border-2 border-violet-300 shadow-sm space-y-2 text-xs text-slate-700">
+    <div class="bg-white p-3.5 rounded-xl border-2 border-violet-300 shadow-sm space-y-2 text-xs text-slate-700" data-ejercicio="ej2" data-tipo="ordenar">
       <p class="font-bold text-violet-800">2. [Ordenar pasos — Arrastrar y soltar]</p>
       <p>Asigna el número de orden (1 al 4) para resolver un sistema 2×2 por <strong>sustitución</strong>:</p>
       <div class="space-y-1.5">
-        <div class="flex items-center gap-2"><input type="number" min="1" max="4" data-ans="3" class="w-12 px-2 py-1 border rounded border-violet-300 text-center" /><span>Resolver la ecuación resultante de una sola incógnita.</span></div>
-        <div class="flex items-center gap-2"><input type="number" min="1" max="4" data-ans="1" class="w-12 px-2 py-1 border rounded border-violet-300 text-center" /><span>Despejar una variable en cualquiera de las dos ecuaciones.</span></div>
-        <div class="flex items-center gap-2"><input type="number" min="1" max="4" data-ans="4" class="w-12 px-2 py-1 border rounded border-violet-300 text-center" /><span>Sustituir el valor encontrado para hallar la otra variable.</span></div>
-        <div class="flex items-center gap-2"><input type="number" min="1" max="4" data-ans="2" class="w-12 px-2 py-1 border rounded border-violet-300 text-center" /><span>Reemplazar la expresión despejada en la segunda ecuación.</span></div>
+        <div class="flex items-center gap-2"><input type="number" min="1" max="4" data-paso="p3" data-ans="3" aria-label="Orden paso 3" class="w-12 px-2 py-1 border rounded border-violet-300 text-center" /><span>Resolver la ecuación resultante de una sola incógnita.</span></div>
+        <div class="flex items-center gap-2"><input type="number" min="1" max="4" data-paso="p1" data-ans="1" aria-label="Orden paso 1" class="w-12 px-2 py-1 border rounded border-violet-300 text-center" /><span>Despejar una variable en cualquiera de las dos ecuaciones.</span></div>
+        <div class="flex items-center gap-2"><input type="number" min="1" max="4" data-paso="p4" data-ans="4" aria-label="Orden paso 4" class="w-12 px-2 py-1 border rounded border-violet-300 text-center" /><span>Sustituir el valor encontrado para hallar la otra variable.</span></div>
+        <div class="flex items-center gap-2"><input type="number" min="1" max="4" data-paso="p2" data-ans="2" aria-label="Orden paso 2" class="w-12 px-2 py-1 border rounded border-violet-300 text-center" /><span>Reemplazar la expresión despejada en la segunda ecuación.</span></div>
       </div>
-      <button type="button" onclick="const inputs=[...this.previousElementSibling.querySelectorAll('input')]; const ok=inputs.every(i=>i.value===i.dataset.ans); this.nextElementSibling.textContent=ok?'¡Orden correcto (1, 2, 3, 4)!':'Revisa el orden e inténtalo de nuevo.'; this.nextElementSibling.className=ok?'text-xs font-semibold text-emerald-700':'text-xs font-semibold text-rose-600'" class="px-3 py-1 rounded-lg bg-violet-600 text-white font-semibold hover:bg-violet-700">Verificar orden</button>
-      <p class="text-xs font-semibold"></p>
+      <button type="button" data-accion="verificar-orden" data-ok="¡Orden correcto (1, 2, 3, 4)!" data-err="Revisa el orden e inténtalo de nuevo." class="px-3 py-1 rounded-lg bg-violet-600 text-white font-semibold hover:bg-violet-700">Verificar orden</button>
+      <p class="practice-answer-feedback text-xs font-semibold"></p>
     </div>
 
     <!-- 3. Verdadero o Falso -->
-    <div class="bg-white p-3.5 rounded-xl border-2 border-cyan-300 shadow-sm space-y-2 text-xs text-slate-700">
+    <div class="bg-white p-3.5 rounded-xl border-2 border-cyan-300 shadow-sm space-y-2 text-xs text-slate-700" data-ejercicio="ej3" data-tipo="verdadero_falso">
       <p class="font-bold text-cyan-800">3. [Verdadero o Falso]</p>
       <p>Un sistema de ecuaciones lineales <strong>compatible indeterminado</strong> tiene exactamente una solución única.</p>
       <div class="flex gap-2">
-        <button type="button" onclick="this.parentElement.nextElementSibling.textContent='Incorrecto. Ese es el compatible determinado.'; this.parentElement.nextElementSibling.className='text-xs font-semibold text-rose-600'" class="px-3 py-1.5 rounded-lg border border-slate-300 hover:bg-cyan-50">Verdadero</button>
-        <button type="button" onclick="this.parentElement.nextElementSibling.textContent='¡Correcto! El compatible indeterminado tiene infinitas soluciones.'; this.parentElement.nextElementSibling.className='text-xs font-semibold text-emerald-700'" class="px-3 py-1.5 rounded-lg border border-slate-300 hover:bg-cyan-50">Falso</button>
+        <button type="button" data-opcion="0" data-correcta="false" data-feedback="Incorrecto. Ese es el compatible determinado." class="px-3 py-1.5 rounded-lg border border-slate-300 hover:bg-cyan-50">Verdadero</button>
+        <button type="button" data-opcion="1" data-correcta="true" data-feedback="¡Correcto! El compatible indeterminado tiene infinitas soluciones." class="px-3 py-1.5 rounded-lg border border-slate-300 hover:bg-cyan-50">Falso</button>
       </div>
-      <p class="text-xs font-semibold"></p>
+      <p class="practice-answer-feedback text-xs font-semibold"></p>
     </div>
 
     <!-- 4. Relacionar columnas -->
-    <div class="bg-white p-3.5 rounded-xl border-2 border-amber-300 shadow-sm space-y-2 text-xs text-slate-700">
+    <div class="bg-white p-3.5 rounded-xl border-2 border-amber-300 shadow-sm space-y-2 text-xs text-slate-700" data-ejercicio="ej4" data-tipo="relacionar">
       <p class="font-bold text-amber-800">4. [Relacionar columnas]</p>
       <p>Selecciona la definición correcta para cada método:</p>
       <div class="space-y-2">
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-1">
           <span class="font-semibold">Reducción:</span>
-          <select data-ans="a" class="border border-amber-300 rounded px-2 py-1 text-xs">
+          <select data-concepto="Reducción" data-ans="a" aria-label="Relacionar Reducción" class="border border-amber-300 rounded px-2 py-1 text-xs">
             <option value="">Selecciona...</option>
             <option value="a">Iguala coeficientes opuestos para eliminar una variable al sumar</option>
             <option value="b">Despeja la misma variable en ambas ecuaciones e iguala</option>
@@ -207,7 +207,7 @@ export default {
         </div>
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-1">
           <span class="font-semibold">Igualación:</span>
-          <select data-ans="b" class="border border-amber-300 rounded px-2 py-1 text-xs">
+          <select data-concepto="Igualación" data-ans="b" aria-label="Relacionar Igualación" class="border border-amber-300 rounded px-2 py-1 text-xs">
             <option value="">Selecciona...</option>
             <option value="a">Iguala coeficientes opuestos para eliminar una variable al sumar</option>
             <option value="b">Despeja la misma variable en ambas ecuaciones e iguala</option>
@@ -216,7 +216,7 @@ export default {
         </div>
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-1">
           <span class="font-semibold">Regla de Cramer:</span>
-          <select data-ans="c" class="border border-amber-300 rounded px-2 py-1 text-xs">
+          <select data-concepto="Regla de Cramer" data-ans="c" aria-label="Relacionar Regla de Cramer" class="border border-amber-300 rounded px-2 py-1 text-xs">
             <option value="">Selecciona...</option>
             <option value="a">Iguala coeficientes opuestos para eliminar una variable al sumar</option>
             <option value="b">Despeja la misma variable en ambas ecuaciones e iguala</option>
@@ -224,19 +224,19 @@ export default {
           </select>
         </div>
       </div>
-      <button type="button" onclick="const sels=[...this.previousElementSibling.querySelectorAll('select')]; const ok=sels.every(s=>s.value===s.dataset.ans); this.nextElementSibling.textContent=ok?'¡Excelente! Todas las columnas coinciden.':'Al menos una relación es incorrecta.'; this.nextElementSibling.className=ok?'text-xs font-semibold text-emerald-700':'text-xs font-semibold text-rose-600'" class="px-3 py-1 rounded-lg bg-amber-500 text-white font-semibold hover:bg-amber-600">Verificar relaciones</button>
-      <p class="text-xs font-semibold"></p>
+      <button type="button" data-accion="verificar-relacionar" data-ok="¡Excelente! Todas las columnas coinciden." data-err="Al menos una relación es incorrecta." class="px-3 py-1 rounded-lg bg-amber-500 text-white font-semibold hover:bg-amber-600">Verificar relaciones</button>
+      <p class="practice-answer-feedback text-xs font-semibold"></p>
     </div>
 
     <!-- 5. Completar respuesta corta -->
-    <div class="bg-white p-3.5 rounded-xl border-2 border-fuchsia-300 shadow-sm space-y-2 text-xs text-slate-700">
+    <div class="bg-white p-3.5 rounded-xl border-2 border-fuchsia-300 shadow-sm space-y-2 text-xs text-slate-700" data-ejercicio="ej5" data-tipo="completar">
       <p class="font-bold text-fuchsia-800">5. [Completar respuesta corta]</p>
       <p>En el sistema <code>2x + y = 14</code> y <code>x + y = 10</code>, si ya sabemos que <code>x = 4</code>, ¿cuál es el valor de <code>y</code>?</p>
       <div class="flex items-center gap-2">
-        <input type="text" placeholder="Escribe el número..." class="w-36 px-2.5 py-1 border rounded-lg border-fuchsia-300 text-xs" />
-        <button type="button" onclick="const val=this.previousElementSibling.value.trim(); const ok=(val==='6'); this.parentElement.nextElementSibling.textContent=ok?'¡Correcto! 4 + 6 = 10 y 2(4) + 6 = 14.':'Inténtalo de nuevo (despeja y en x + y = 10).'; this.parentElement.nextElementSibling.className=ok?'text-xs font-semibold text-emerald-700':'text-xs font-semibold text-rose-600'" class="px-3 py-1 rounded-lg bg-fuchsia-600 text-white font-semibold hover:bg-fuchsia-700">Comprobar</button>
+        <input type="text" data-ans="6" placeholder="Escribe el número..." aria-label="Valor de y" class="w-36 px-2.5 py-1 border rounded-lg border-fuchsia-300 text-xs" />
+        <button type="button" data-accion="verificar-completar" data-ok="¡Correcto! 4 + 6 = 10 y 2(4) + 6 = 14." data-err="Inténtalo de nuevo (despeja y en x + y = 10)." class="px-3 py-1 rounded-lg bg-fuchsia-600 text-white font-semibold hover:bg-fuchsia-700">Comprobar</button>
       </div>
-      <p class="text-xs font-semibold"></p>
+      <p class="practice-answer-feedback text-xs font-semibold"></p>
     </div>
   </div>
 </div>`,
