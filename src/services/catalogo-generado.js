@@ -86,11 +86,12 @@ import capsula82 from "../../capsulas/matematicas/regla-cadena-optimizacion.js";
 import capsula83 from "../../capsulas/matematicas/regla-de-tres.js";
 import capsula84 from "../../capsulas/matematicas/relaciones-equivalencia-orden.js";
 import capsula85 from "../../capsulas/matematicas/sistema-binario.js";
-import capsula86 from "../../capsulas/matematicas/teorema-bayes-probabilidad-condicional.js";
-import capsula87 from "../../capsulas/matematicas/teoria-conjuntos-operaciones-venn.js";
-import capsula88 from "../../capsulas/matematicas/teoria-grafos-arboles.js";
-import capsula89 from "../../capsulas/matematicas/transformaciones-lineales-matrices.js";
-import capsula90 from "../../capsulas/matematicas/valores-vectores-propios.js";
+import capsula86 from "../../capsulas/matematicas/sistemas-ecuaciones-lineales-metodos-resoluciom.js";
+import capsula87 from "../../capsulas/matematicas/teorema-bayes-probabilidad-condicional.js";
+import capsula88 from "../../capsulas/matematicas/teoria-conjuntos-operaciones-venn.js";
+import capsula89 from "../../capsulas/matematicas/teoria-grafos-arboles.js";
+import capsula90 from "../../capsulas/matematicas/transformaciones-lineales-matrices.js";
+import capsula91 from "../../capsulas/matematicas/valores-vectores-propios.js";
 
 export const listaCapsulas = [
     { ...capsula0, id: "bases-de-datos/fundamentos-ia" },
@@ -179,9 +180,10 @@ export const listaCapsulas = [
     { ...capsula83, id: "matematicas/regla-de-tres" },
     { ...capsula84, id: "matematicas/relaciones-equivalencia-orden" },
     { ...capsula85, id: "matematicas/sistema-binario" },
-    { ...capsula86, id: "matematicas/teorema-bayes-probabilidad-condicional" },
-    { ...capsula87, id: "matematicas/teoria-conjuntos-operaciones-venn" },
-    { ...capsula88, id: "matematicas/teoria-grafos-arboles" },
-    { ...capsula89, id: "matematicas/transformaciones-lineales-matrices" },
-    { ...capsula90, id: "matematicas/valores-vectores-propios" },
+    { ...capsula86, id: "matematicas/sistemas-ecuaciones-lineales-metodos-resoluciom" },
+    { ...capsula87, id: "matematicas/teorema-bayes-probabilidad-condicional" },
+    { ...capsula88, id: "matematicas/teoria-conjuntos-operaciones-venn" },
+    { ...capsula89, id: "matematicas/teoria-grafos-arboles" },
+    { ...capsula90, id: "matematicas/transformaciones-lineales-matrices" },
+    { ...capsula91, id: "matematicas/valores-vectores-propios" },
 ];
