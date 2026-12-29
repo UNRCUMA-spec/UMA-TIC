@@ -65,24 +65,34 @@ import capsula61 from "../../capsulas/gestion/ruta-critica.js";
 import capsula62 from "../../capsulas/gestion/scrum-vs-cascada.js";
 import capsula63 from "../../capsulas/gestion/triple-restriccion.js";
 import capsula64 from "../../capsulas/matematicas/busqueda-raices-biseccion-newton-raphson.js";
-import capsula65 from "../../capsulas/matematicas/distribucion-normal-desviacion-estandar.js";
-import capsula66 from "../../capsulas/matematicas/ecuaciones-lineales-gauss-jordan.js";
-import capsula67 from "../../capsulas/matematicas/gradiente-derivada-direccional.js";
-import capsula68 from "../../capsulas/matematicas/induccion-electromagnetica-faraday-lenz.js";
-import capsula69 from "../../capsulas/matematicas/integracion-numerica-trapecio-simpson.js";
-import capsula70 from "../../capsulas/matematicas/integracion-por-sustitucion.js";
-import capsula71 from "../../capsulas/matematicas/integral-definida-teorema-fundamental.js";
-import capsula72 from "../../capsulas/matematicas/ley-coulomb-campo-electrico.js";
-import capsula73 from "../../capsulas/matematicas/logica-proposicional-tablas-verdad.js";
-import capsula74 from "../../capsulas/matematicas/metodo-simplex-analisis-sensibilidad.js";
-import capsula75 from "../../capsulas/matematicas/producto-punto-cruz-r3.js";
-import capsula76 from "../../capsulas/matematicas/programacion-lineal-region-factible.js";
-import capsula77 from "../../capsulas/matematicas/regla-cadena-optimizacion.js";
-import capsula78 from "../../capsulas/matematicas/regla-de-tres.js";
-import capsula79 from "../../capsulas/matematicas/sistema-binario.js";
-import capsula80 from "../../capsulas/matematicas/teorema-bayes-probabilidad-condicional.js";
-import capsula81 from "../../capsulas/matematicas/teoria-grafos-arboles.js";
-import capsula82 from "../../capsulas/matematicas/transformaciones-lineales-matrices.js";
+import capsula65 from "../../capsulas/matematicas/combinatoria-permutaciones-combinaciones.js";
+import capsula66 from "../../capsulas/matematicas/derivadas-orden-superior-concavidad.js";
+import capsula67 from "../../capsulas/matematicas/determinante-regla-sarrus-propiedades-matriciales.js";
+import capsula68 from "../../capsulas/matematicas/distribucion-normal-desviacion-estandar.js";
+import capsula69 from "../../capsulas/matematicas/ecuaciones-lineales-gauss-jordan.js";
+import capsula70 from "../../capsulas/matematicas/espacio-vectoriales-base-dimension.js";
+import capsula71 from "../../capsulas/matematicas/gradiente-derivada-direccional.js";
+import capsula72 from "../../capsulas/matematicas/induccion-electromagnetica-faraday-lenz.js";
+import capsula73 from "../../capsulas/matematicas/integracion-numerica-trapecio-simpson.js";
+import capsula74 from "../../capsulas/matematicas/integracion-por-sustitucion.js";
+import capsula75 from "../../capsulas/matematicas/integral-definida-teorema-fundamental.js";
+import capsula76 from "../../capsulas/matematicas/ley-coulomb-campo-electrico.js";
+import capsula77 from "../../capsulas/matematicas/limites-continuidad-funciones.js";
+import capsula78 from "../../capsulas/matematicas/logica-proposicional-tablas-verdad.js";
+import capsula79 from "../../capsulas/matematicas/metodo-simplex-analisis-sensibilidad.js";
+import capsula80 from "../../capsulas/matematicas/producto-punto-cruz-r3.js";
+import capsula81 from "../../capsulas/matematicas/programacion-lineal-region-factible.js";
+import capsula82 from "../../capsulas/matematicas/razones-de-cambio-relacionadas.js";
+import capsula83 from "../../capsulas/matematicas/regla-cadena-optimizacion.js";
+import capsula84 from "../../capsulas/matematicas/regla-de-tres.js";
+import capsula85 from "../../capsulas/matematicas/relaciones-equivalencia-orden.js";
+import capsula86 from "../../capsulas/matematicas/sistema-binario.js";
+import capsula87 from "../../capsulas/matematicas/sistemas-ecuaciones-lineales-metodos-resoluciom.js";
+import capsula88 from "../../capsulas/matematicas/teorema-bayes-probabilidad-condicional.js";
+import capsula89 from "../../capsulas/matematicas/teoria-conjuntos-operaciones-venn.js";
+import capsula90 from "../../capsulas/matematicas/teoria-grafos-arboles.js";
+import capsula91 from "../../capsulas/matematicas/transformaciones-lineales-matrices.js";
+import capsula92 from "../../capsulas/matematicas/valores-vectores-propios.js";
 
 export const listaCapsulas = [
     { ...capsula0, id: "bases-de-datos/fundamentos-ia" },
@@ -150,22 +160,32 @@ export const listaCapsulas = [
     { ...capsula62, id: "gestion/scrum-vs-cascada" },
     { ...capsula63, id: "gestion/triple-restriccion" },
     { ...capsula64, id: "matematicas/busqueda-raices-biseccion-newton-raphson" },
-    { ...capsula65, id: "matematicas/distribucion-normal-desviacion-estandar" },
-    { ...capsula66, id: "matematicas/ecuaciones-lineales-gauss-jordan" },
-    { ...capsula67, id: "matematicas/gradiente-derivada-direccional" },
-    { ...capsula68, id: "matematicas/induccion-electromagnetica-faraday-lenz" },
-    { ...capsula69, id: "matematicas/integracion-numerica-trapecio-simpson" },
-    { ...capsula70, id: "matematicas/integracion-por-sustitucion" },
-    { ...capsula71, id: "matematicas/integral-definida-teorema-fundamental" },
-    { ...capsula72, id: "matematicas/ley-coulomb-campo-electrico" },
-    { ...capsula73, id: "matematicas/logica-proposicional-tablas-verdad" },
-    { ...capsula74, id: "matematicas/metodo-simplex-analisis-sensibilidad" },
-    { ...capsula75, id: "matematicas/producto-punto-cruz-r3" },
-    { ...capsula76, id: "matematicas/programacion-lineal-region-factible" },
-    { ...capsula77, id: "matematicas/regla-cadena-optimizacion" },
-    { ...capsula78, id: "matematicas/regla-de-tres" },
-    { ...capsula79, id: "matematicas/sistema-binario" },
-    { ...capsula80, id: "matematicas/teorema-bayes-probabilidad-condicional" },
-    { ...capsula81, id: "matematicas/teoria-grafos-arboles" },
-    { ...capsula82, id: "matematicas/transformaciones-lineales-matrices" },
+    { ...capsula65, id: "matematicas/combinatoria-permutaciones-combinaciones" },
+    { ...capsula66, id: "matematicas/derivadas-orden-superior-concavidad" },
+    { ...capsula67, id: "matematicas/determinante-regla-sarrus-propiedades-matriciales" },
+    { ...capsula68, id: "matematicas/distribucion-normal-desviacion-estandar" },
+    { ...capsula69, id: "matematicas/ecuaciones-lineales-gauss-jordan" },
+    { ...capsula70, id: "matematicas/espacio-vectoriales-base-dimension" },
+    { ...capsula71, id: "matematicas/gradiente-derivada-direccional" },
+    { ...capsula72, id: "matematicas/induccion-electromagnetica-faraday-lenz" },
+    { ...capsula73, id: "matematicas/integracion-numerica-trapecio-simpson" },
+    { ...capsula74, id: "matematicas/integracion-por-sustitucion" },
+    { ...capsula75, id: "matematicas/integral-definida-teorema-fundamental" },
+    { ...capsula76, id: "matematicas/ley-coulomb-campo-electrico" },
+    { ...capsula77, id: "matematicas/limites-continuidad-funciones" },
+    { ...capsula78, id: "matematicas/logica-proposicional-tablas-verdad" },
+    { ...capsula79, id: "matematicas/metodo-simplex-analisis-sensibilidad" },
+    { ...capsula80, id: "matematicas/producto-punto-cruz-r3" },
+    { ...capsula81, id: "matematicas/programacion-lineal-region-factible" },
+    { ...capsula82, id: "matematicas/razones-de-cambio-relacionadas" },
+    { ...capsula83, id: "matematicas/regla-cadena-optimizacion" },
+    { ...capsula84, id: "matematicas/regla-de-tres" },
+    { ...capsula85, id: "matematicas/relaciones-equivalencia-orden" },
+    { ...capsula86, id: "matematicas/sistema-binario" },
+    { ...capsula87, id: "matematicas/sistemas-ecuaciones-lineales-metodos-resoluciom" },
+    { ...capsula88, id: "matematicas/teorema-bayes-probabilidad-condicional" },
+    { ...capsula89, id: "matematicas/teoria-conjuntos-operaciones-venn" },
+    { ...capsula90, id: "matematicas/teoria-grafos-arboles" },
+    { ...capsula91, id: "matematicas/transformaciones-lineales-matrices" },
+    { ...capsula92, id: "matematicas/valores-vectores-propios" },
 ];
