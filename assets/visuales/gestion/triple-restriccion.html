@@ -152,7 +152,13 @@ input[type=range]{width:100%;accent-color:var(--vino);height:34px;margin:2px 0}
 @media(max-width:560px){.dd-fila{grid-template-columns:1fr}.dd-cab{flex-direction:column;align-items:flex-start}}
 </style>
 <style>.ref{padding-left:2em;text-indent:-2em;margin:0 0 10px}.ref a{word-break:break-all}</style>
-</head>
+<style>
+.rq{margin-top:18px}.rq h3{font-size:1.05rem;margin:0 0 6px;color:#1e293b}.rq .rqn{display:inline-block;background:#fbf1d4;border:1px solid #b8860b;color:#1e293b;border-radius:999px;padding:2px 10px;font-size:.8rem;font-weight:bold;margin-bottom:8px}
+.rq .rqq{border:2px solid #e2e8f0;border-radius:14px;padding:14px;margin:12px 0;background:#fff}.rq .rqo{display:grid;gap:8px;grid-template-columns:1fr 1fr}
+.rq .rqo button{font:inherit;text-align:left;padding:10px 12px;background:#f1f5f9;color:#1e293b;border:2px solid #cbd5e1;border-radius:10px;cursor:pointer;margin:0;font-weight:normal}
+.rq .rqo button:hover{background:#fbf1d4;border-color:#b8860b}.rq .rqo button.ok{background:#e7f6ec;border-color:#15803d}.rq .rqo button.no{background:#fdecec;border-color:#b91c1c}
+.rq .rqf{margin:10px 0 0;font-size:.95rem}.rq .rqf.ok{color:#166534}.rq .rqf.no{color:#991b1b}@media(max-width:700px){.rq .rqo{grid-template-columns:1fr}}
+</style></head>
 <body>
 <main class="wrap">
 
@@ -162,29 +168,12 @@ input[type=range]{width:100%;accent-color:var(--vino);height:34px;margin:2px 0}
   <p>Descubre por qué en un proyecto no se puede cambiar una cosa sin que se muevan las otras dos.</p>
 </header>
 
-<section class="panel">
-  <h2>1. ¿Qué es la triple restricción?</h2>
-  <p>Todo proyecto, desde una app hasta la renovación de una red, se mueve entre tres límites que dependen uno del otro. Quien lo dirige tiene que equilibrarlos.</p>
-  <div class="tri">
-    <svg viewBox="0 0 300 290" role="img" aria-label="Triángulo con alcance arriba, tiempo abajo a la izquierda y costo abajo a la derecha, y calidad en el centro">
-      <polygon points="150,48 30,236 270,236" fill="#f1f5f9" stroke="#334155" stroke-width="5" stroke-linejoin="round"/>
-      <circle cx="150" cy="48" r="14" fill="#c8a46a"/><circle cx="30" cy="236" r="14" fill="#c8a46a"/><circle cx="270" cy="236" r="14" fill="#c8a46a"/>
-      <text x="150" y="22" text-anchor="middle" font-size="18" font-weight="800" fill="#1e293b">Alcance</text>
-      <text x="40" y="276" text-anchor="middle" font-size="18" font-weight="800" fill="#1e293b">Tiempo</text>
-      <text x="260" y="276" text-anchor="middle" font-size="18" font-weight="800" fill="#1e293b">Costo</text>
-      <text x="150" y="190" text-anchor="middle" font-size="18" font-weight="800" fill="#334155">Calidad</text>
-    </svg>
-    <div class="cards" style="grid-template-columns:1fr">
-      <article><h3>Alcance</h3><p>Qué se va a entregar: las funciones y el trabajo que incluye el proyecto.</p></article>
-      <article><h3>Tiempo</h3><p>En cuánto tiempo se debe entregar: el cronograma o la fecha límite.</p></article>
-      <article><h3>Costo</h3><p>Cuánto dinero se puede gastar: el presupuesto, que incluye al equipo.</p></article>
-    </div>
-  </div>
-  <p class="consejo" style="margin-top:14px">La <b>calidad</b> va al centro porque depende de cómo se equilibren las tres. Si se aprieta una restricción sin ajustar las otras, la calidad es la que suele pagar.</p>
-</section>
 
+
+
+<section class="panel"><h2>Vamos a practicar</h2><p>Vamos a practicar con los siguientes ejercicios. Resuélvelos en el orden que prefieras y revisa la retroalimentación de cada uno para saber qué reforzar.</p></section>
 <section class="panel">
-  <h2>2. Pruébalo: ¿alcanza el tiempo?</h2>
+  <h2>Ejercicio 1. ¿Alcanza el tiempo?</h2>
   <p>Un equipo de desarrollo tiene que entregar un sistema. Mueve el alcance y el tiempo y mira qué pasa.</p>
   <div class="rango">
     <label for="alcance"><span>Alcance: funciones por entregar</span><output id="alcanceOut" for="alcance">10</output></label>
@@ -212,22 +201,13 @@ input[type=range]{width:100%;accent-color:var(--vino);height:34px;margin:2px 0}
   </div>
 </section>
 
-<section class="panel">
-  <h2>3. Tres formas de resolver el choque</h2>
-  <p>Cuando el tiempo no alcanza, solo hay tres caminos. Todos tienen un precio:</p>
-  <div class="cards tres">
-    <article><h3>Recortar el alcance</h3><p>Se entregan menos funciones. El costo no sube, pero el cliente recibe menos.</p></article>
-    <article><h3>Ampliar el plazo</h3><p>Se entrega más tarde. Se cumple el alcance, pero se retrasa el cliente y el equipo cuesta más semanas.</p></article>
-    <article><h3>Agregar recursos</h3><p>Se suma gente. Se acorta el tiempo, pero sube el costo y no siempre rinde lo mismo.</p></article>
-  </div>
-  <p class="consejo" style="margin-top:14px"><b>Si no se ajusta nada,</b> el equipo trabaja con prisa y baja la calidad: más errores y más retrabajo.</p>
-</section>
+
 
 <section class="panel dd" aria-labelledby="dd-titulo">
     <div class="dd-cab">
       <div>
         <p class="etiqueta tag">PON A PRUEBA LO APRENDIDO</p>
-        <h2 id="dd-titulo">4. Arrastra la respuesta de cada pregunta</h2>
+        <h2 id="dd-titulo">Ejercicio 2. Arrastra la respuesta de cada pregunta</h2>
       </div>
       <span id="dd-progreso" class="dd-progreso">Colocadas 0 de 0</span>
     </div>
@@ -243,8 +223,9 @@ input[type=range]{width:100%;accent-color:var(--vino);height:34px;margin:2px 0}
     <div id="dd-estado" class="dd-estado" aria-live="polite"></div>
   </section>
 
-<section class="panel"><h2>Referencias</h2><p class="ref">Farag, A. (2021). <i>1.4 Aspects of project management</i>. En <i>Essentials of project management</i>. eCampusOntario Pressbooks. <a href="https://ecampusontario.pressbooks.pub/essentialsofprojectmanagement/chapter/1-4-aspects-of-project-management/" target="_blank" rel="noopener">https://ecampusontario.pressbooks.pub/essentialsofprojectmanagement/chapter/1-4-aspects-of-project-management/</a></p><p class="ref">Moreno Monsalve, N. A., Sánchez Ayala, L. M. y Velosa García, J. D. (2018). <i>Introducción a la gerencia de proyectos: conceptos y aplicación</i>. Ediciones EAN. <a href="https://campusvirtual.icap.ac.cr/pluginfile.php/217841/mod_resource/content/4/Introduccion-a-la-gerencia-de-proyectos-conceptos-y-aplicacion-ean.pdf" target="_blank" rel="noopener">https://campusvirtual.icap.ac.cr/pluginfile.php/217841/mod_resource/content/4/Introduccion-a-la-gerencia-de-proyectos-conceptos-y-aplicacion-ean.pdf</a></p><p class="ref">Quirós Espinoza, P. (2024). <i>Contenido temático Gerencia de Ejecución de Proyectos</i> [Material de curso, Maestría en Gerencia de Proyectos para el Desarrollo, VI Promoción]. Instituto Centroamericano de Administración Pública. <a href="https://campusvirtual.icap.ac.cr/pluginfile.php/224939/mod_resource/content/1/Modulo%201%20complementando%20la%20Triple%20Restricci%C3%B3n.pdf" target="_blank" rel="noopener">https://campusvirtual.icap.ac.cr/pluginfile.php/224939/mod_resource/content/1/Modulo%201%20complementando%20la%20Triple%20Restricci%C3%B3n.pdf</a></p></section>
-<footer><b>Recuerda:</b> alcance, tiempo y costo están conectados. Si cambias uno, otro (o la calidad) tiene que moverse.</footer>
+
+<section class="panel rq"><h2>Ejercicio 3. Preguntas de repaso</h2><p style="color:#475569">Elige la opción correcta en cada pregunta y lee la retroalimentación.</p><div id="rq-lista"></div></section>
+<footer>Cápsula UMA-TIC · UNRC</footer>
 
 </main>
 
@@ -508,5 +489,14 @@ const DD_FRASES = ["¡Excelente trabajo! Colocaste todas las respuestas correcta
   pintar();
 })();
 </script>
-</body>
+<script>
+(function(){const Q=[{"pregunta": "¿Cuáles son las tres restricciones de un proyecto?", "opciones": ["Equipo, herramientas y cliente", "Calidad, riesgo y comunicación", "Alcance, tiempo y costo", "Planeación, ejecución y cierre"], "respuestaCorrecta": 2, "retroalimentacionCorrecta": "Correcto: alcance, tiempo y costo forman la triple restricción.", "retroalimentacionIncorrecta": "La triple restricción se compone de alcance, tiempo y costo."}, {"pregunta": "El cliente pide adelantar la fecha de entrega sin quitar nada del alcance. ¿Qué suele ocurrir?", "opciones": ["El costo baja", "Se necesitan más recursos y aumenta el costo", "El alcance crece solo", "No cambia nada"], "respuestaCorrecta": 1, "retroalimentacionCorrecta": "Correcto: acortar el tiempo sin reducir alcance suele exigir más recursos y costo.", "retroalimentacionIncorrecta": "Las restricciones están conectadas: acortar el tiempo con el mismo alcance suele aumentar el costo."}, {"pregunta": "¿Qué describe el alcance de un proyecto?", "opciones": ["La fecha límite de entrega", "El trabajo y los entregables que se deben realizar", "El dinero disponible", "Las personas del equipo"], "respuestaCorrecta": 1, "retroalimentacionCorrecta": "Correcto: el alcance define qué se entregará y qué trabajo implica.", "retroalimentacionIncorrecta": "El alcance es el trabajo y los entregables; la fecha es el tiempo y el dinero es el costo."}, {"pregunta": "Se agregan funciones nuevas al proyecto sin cambiar el plazo ni el presupuesto. ¿Qué riesgo aparece?", "opciones": ["El proyecto termina antes", "Retraso o sobrecosto", "Baja el costo", "Ninguno, porque no se movió nada"], "respuestaCorrecta": 1, "retroalimentacionCorrecta": "Correcto: ampliar el alcance sin ajustar tiempo ni costo suele causar retrasos o sobrecostos.", "retroalimentacionIncorrecta": "Aumentar el alcance sin ajustar las otras dos restricciones pone en riesgo el plazo y el presupuesto."}, {"pregunta": "¿Por qué se dice que las tres restricciones están conectadas?", "opciones": ["Porque un cambio en una afecta al menos a otra", "Porque se fijan una vez y no cambian", "Porque siempre valen lo mismo", "Porque solo importa una de ellas"], "respuestaCorrecta": 0, "retroalimentacionCorrecta": "Correcto: modificar una restricción casi siempre repercute en las demás.", "retroalimentacionIncorrecta": "Están conectadas porque cambiar una normalmente obliga a ajustar al menos otra."}],box=document.getElementById('rq-lista');
+Q.forEach((q,i)=>{const d=document.createElement('div');d.className='rqq';
+ d.innerHTML='<span class="rqn">Pregunta '+(i+1)+' de '+Q.length+'</span><p style="margin:0 0 10px;font-weight:bold"></p><div class="rqo"></div><p class="rqf" role="status" aria-live="polite" hidden></p>';
+ d.querySelector('p').textContent=q.pregunta;const o=d.querySelector('.rqo'),f=d.querySelector('.rqf');
+ q.opciones.forEach((t,j)=>{const b=document.createElement('button');b.type='button';b.textContent=t;
+  b.addEventListener('click',()=>{const ok=j===q.respuestaCorrecta;o.querySelectorAll('button').forEach(x=>x.classList.remove('ok','no'));b.classList.add(ok?'ok':'no');
+   f.textContent=ok?q.retroalimentacionCorrecta:q.retroalimentacionIncorrecta;f.className='rqf '+(ok?'ok':'no');f.hidden=false});o.appendChild(b)});
+ box.appendChild(d)});})();
+</script></body>
 </html>

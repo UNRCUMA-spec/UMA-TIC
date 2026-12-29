@@ -12,7 +12,7 @@ export default {
         "Equipos",
         "Gestión"
     ],
-    "explicacion": "Muchas personas que coordinan equipos creen que delegar es repartir tareas. En realidad, delegar es asignar la responsabilidad de un resultado y dar a la persona la autoridad, los recursos y el apoyo para lograrlo.<br><br>La cápsula explica por qué conviene delegar, presenta cinco pasos prácticos (definir, elegir, conversar, revisar y reconocer) y aclara la diferencia entre dar seguimiento y microgestionar. Se resalta que elegir a la persona adecuada es una decisión clave.<br><br>Incluye un ejercicio para relacionar conceptos, cinco preguntas de repaso con retroalimentación y las referencias consultadas. Es útil para trabajos en equipo y para quienes empiezan a coordinar proyectos.",
+    "explicacion": "Muchas personas que coordinan equipos creen que delegar es repartir tareas. En realidad, delegar es asignar la responsabilidad de un resultado y dar a la persona la autoridad, los recursos y el apoyo para lograrlo.<br><br>Delegar es asignar la responsabilidad de un resultado, no solo repartir tareas. Quien delega confía en que otra persona haga el trabajo y le da la autoridad que necesita para lograrlo.<br><br>Delegar libera tiempo para planear y dar seguimiento, y además desarrolla a las personas del equipo, porque les da oportunidades de aprender y demuestra confianza en ellas.<br><br>Primero, define el proyecto: qué resultado se espera y para cuándo. Segundo, elige a la persona adecuada según sus habilidades y su interés; se considera el paso más importante, y no conviene decidir solo por quién tiene más tiempo o está más cerca.<br><br>Tercero, conversa: escucha ideas y asegúrate de que ambos sepan qué se espera y cómo se evaluará. Cuarto, revisa el avance en momentos acordados, sin vigilar cada paso (microgestión). Quinto, reconoce a las personas y su logro.<br><br>Una idea clave: delegar no es abandonar. Quien delega da los recursos y el apoyo necesarios, sigue atento al avance y comparte la responsabilidad del resultado.",
     "recursoHtml": "<img src=\"assets/visuales/gestion/delegar-con-eficacia-infografia.png\" alt=\"Infografía: Delegar con eficacia: asignar resultados, no solo tareas\" class=\"w-full rounded-xl border border-slate-200\">",
     "quiz": [
         {
@@ -92,17 +92,41 @@ export default {
 
     practicaUrl: "assets/visuales/gestion/delegar-con-eficacia.html",
 
-    // Coloca el botón de la práctica interactiva justo después del ejercicio (sección 3).
+    // Sustituye el bloque de preguntas por el acceso a la pantalla de ejercicios:
+    // todas las actividades (preguntas de repaso y práctica interactiva) viven allí.
     activar(contenedor) {
-        const ejercicio = contenedor.querySelector('.practice-question')?.closest('.space-y-3, section');
-        if (!ejercicio || contenedor.querySelector('[data-practica-interactiva]')) return;
+        const bloque = contenedor.querySelector('.practice-question')?.closest('#capsula-preguntas, .space-y-3, section');
+        if (!bloque || contenedor.querySelector('[data-practica-interactiva]')) return;
+        const texto = 'Pon a prueba lo aprendido en la pantalla de ejercicios: ahí están las actividades interactivas y las preguntas de repaso con retroalimentación.';
         const enlace = document.createElement('a');
         enlace.href = this.practicaUrl;
         enlace.target = '_blank';
         enlace.rel = 'noopener';
         enlace.dataset.practicaInteractiva = '';
-        enlace.className = 'mt-4 inline-block rounded-lg px-4 py-2 text-sm font-semibold text-white bg-slate-800 hover:bg-slate-900';
-        enlace.textContent = 'Abrir la práctica interactiva';
-        ejercicio.insertAdjacentElement('afterend', enlace);
+        enlace.textContent = 'Ir a los ejercicios';
+        if (bloque.id === 'capsula-preguntas') {
+            // Vista rediseñada: conserva el encabezado de sección.
+            bloque.innerHTML = `
+                <div class="capsule-section-heading">
+                    <span class="capsule-section-number">03</span>
+                    <div>
+                        <p class="text-xs font-bold uppercase tracking-[0.16em] text-vino-700">Practica lo aprendido</p>
+                        <h2 class="mt-1 text-xl font-bold text-slate-900 sm:text-2xl">Ejercicios</h2>
+                    </div>
+                </div>
+                <div class="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm"><p class="text-sm leading-relaxed text-slate-700">${texto}</p></div>`;
+            enlace.className = 'mt-4 inline-block rounded-lg px-4 py-2 text-sm font-semibold text-white bg-slate-800 hover:bg-slate-900';
+            bloque.querySelector('div.rounded-2xl').appendChild(enlace);
+        } else {
+            // Vista anterior.
+            bloque.innerHTML = `
+                <h3 class="text-base font-bold text-vino-900 flex items-center">
+                    <span class="bg-vino-800 text-white rounded-full w-6 h-6 inline-flex items-center justify-center text-xs mr-2">3</span>
+                    Ejercicios
+                </h3>
+                <div class="pl-8 space-y-3"><p class="text-sm text-slate-700 leading-relaxed">${texto}</p></div>`;
+            enlace.className = 'mt-2 ml-8 inline-block rounded-lg px-4 py-2 text-sm font-semibold text-white bg-slate-800 hover:bg-slate-900';
+            bloque.appendChild(enlace);
+        }
     }
 };

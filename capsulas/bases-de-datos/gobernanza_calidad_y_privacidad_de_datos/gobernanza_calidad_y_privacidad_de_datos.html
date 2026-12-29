@@ -1,0 +1,881 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cápsula UMA-TIC | Gobernanza, Calidad y Privacidad de Datos</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #F4F6FA;
+            color: #1E293B;
+        }
+        h1, h2, h3, .font-heading {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+        }
+        code, pre {
+            font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+        }
+
+        @keyframes pulseGlow {
+            0%, 100% { opacity: 0.7; transform: scale(1); }
+            50% { opacity: 1; transform: scale(1.04); }
+        }
+        .animate-glow {
+            animation: pulseGlow 4s ease-in-out infinite;
+        }
+
+        .gov-chip {
+            cursor: grab;
+            user-select: none;
+            touch-action: manipulation;
+            transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
+        }
+        .gov-chip:active { cursor: grabbing; }
+        .gov-chip.selected-chip {
+            transform: scale(1.02);
+            box-shadow: 0 0 0 3px #0f766e;
+            border-color: #0f766e !important;
+            background-color: #f0fdfa !important;
+        }
+        .gov-slot {
+            min-height: 54px;
+            transition: background-color 0.2s ease, border-color 0.2s ease;
+        }
+        .gov-slot.drag-over {
+            background-color: #ccfbf1 !important;
+            border-color: #0f766e !important;
+            border-style: solid !important;
+        }
+        .pair-badge.hidden {
+            display: none !important;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+    <!-- Barra Superior Institucional UMA-TIC -->
+    <header class="sticky top-0 z-50 bg-white/95 backdrop-blur-md border-b border-slate-200 shadow-sm">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
+            <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-[#6B1D3A] to-[#4A1227] flex items-center justify-center text-white font-bold shadow-sm">
+                    <svg class="w-5 h-5 text-[#D4AF37]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                        <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+                    </svg>
+                </div>
+                <div>
+                    <div class="flex items-center gap-2">
+                        <span class="font-heading font-extrabold text-slate-900 tracking-tight text-base sm:text-lg">UMA-TIC</span>
+                        <span class="hidden sm:inline-block text-[11px] font-semibold px-2 py-0.5 rounded-full bg-[#6B1D3A]/10 text-[#6B1D3A]">UNRC • LTIC</span>
+                    </div>
+                    <p class="text-[11px] text-slate-500 hidden sm:block">Unidades de Microaprendizaje en TIC</p>
+                </div>
+            </div>
+
+            <div class="flex items-center gap-2 bg-slate-100 px-3 py-1.5 rounded-full text-xs font-semibold text-slate-700">
+                <svg class="w-3.5 h-3.5 text-teal-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                    <circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/>
+                </svg>
+                <span>11 min</span>
+            </div>
+        </div>
+        <!-- Barra de progreso de lectura -->
+        <div class="w-full h-1 bg-slate-100">
+            <div id="reading-progress" class="h-full bg-gradient-to-r from-[#6B1D3A] via-teal-600 to-cyan-500 w-0 transition-all duration-150"></div>
+        </div>
+    </header>
+
+    <main class="flex-1 max-w-5xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-8">
+
+        <div id="view-capsula">
+
+            <!-- HERO BANNER DE LA CÁPSULA -->
+            <section class="relative overflow-hidden rounded-3xl bg-gradient-to-br from-[#120714] via-[#0F4C5C] to-[#0B172A] text-white p-6 sm:p-10 shadow-xl mb-8">
+                <div class="absolute -top-24 -right-24 w-72 h-72 rounded-full bg-teal-400/20 blur-3xl pointer-events-none"></div>
+                <div class="absolute -bottom-24 -left-24 w-72 h-72 rounded-full bg-[#6B1D3A]/30 blur-3xl pointer-events-none"></div>
+
+                <div class="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                    <div class="lg:col-span-7 space-y-4">
+                        <div class="inline-flex flex-wrap items-center gap-2">
+                            <span class="px-3 py-1 rounded-full text-xs font-bold bg-teal-500/20 text-teal-200 border border-teal-400/30">
+                                UCA: Datos, Sistemas de Información e IA
+                            </span>
+                            <span class="px-3 py-1 rounded-full text-xs font-bold bg-white/10 text-slate-200">
+                                Gobernanza y Privacidad • 11 min • Intermedio
+                            </span>
+                        </div>
+
+                        <h1 class="text-2xl sm:text-4xl font-extrabold leading-tight tracking-tight">
+                            Gobernanza, Calidad y <span class="text-transparent bg-clip-text bg-gradient-to-r from-teal-300 via-cyan-200 to-[#FDE047]">Privacidad de Datos</span>: Linaje, Minimización y Cumplimiento
+                        </h1>
+
+                        <p class="text-slate-200 text-sm sm:text-base leading-relaxed">
+                            Aprende a gestionar el ciclo de vida de los datos con políticas claras, roles de custodia, métricas de calidad, anonimización y derechos ARCO / RGPD sin frenar la innovación organizacional.
+                        </p>
+
+                        <div class="bg-white/10 backdrop-blur-sm border border-white/15 rounded-2xl p-4 flex items-start gap-3">
+                            <div class="w-8 h-8 rounded-lg bg-[#D4AF37]/20 text-[#FDE047] flex items-center justify-center shrink-0 mt-0.5 font-bold">
+                                🎯
+                            </div>
+                            <div class="text-xs sm:text-sm text-slate-200">
+                                <strong class="text-white block mb-0.5">Objetivo de Aprendizaje:</strong>
+                                Distinguir roles de gobernanza (Data Owner y Data Steward), dimensiones de calidad, linaje de datos y técnicas de protección (anonimización, seudonimización y enmascaramiento) para cumplir marcos normativos.
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="lg:col-span-5 flex justify-center">
+                        <div class="w-full max-w-sm bg-slate-900/60 border border-white/15 rounded-2xl overflow-hidden shadow-inner">
+                            <img
+                                src="../../../assets/visuales/bases-de-datos/gobernanza-datos.png"
+                                alt="Portada UMA-TIC UNRC: Gobernanza, Calidad y Privacidad de Datos"
+                                class="w-full h-44 object-cover block"
+                            >
+                            <div class="p-3">
+                                <svg viewBox="0 0 260 130" class="w-full h-auto" role="img" aria-label="Escudo de gobernanza de datos con linaje, calidad y privacidad">
+                                    <rect x="8" y="6" width="244" height="118" rx="12" fill="rgba(15,23,42,0.55)" stroke="rgba(255,255,255,0.2)"/>
+                                    <path d="M130 16 L172 32 V66 C172 92 154 108 130 117 C106 108 88 92 88 66 V32 Z" fill="#0f766e" stroke="#99f6e4" stroke-width="2" class="animate-glow"/>
+                                    <text x="130" y="62" text-anchor="middle" fill="#ffffff" font-size="11" font-weight="bold">DATA</text>
+                                    <text x="130" y="77" text-anchor="middle" fill="#ccfbf1" font-size="8.5" font-weight="bold">GOVERNANCE</text>
+                                    <rect x="18" y="34" width="58" height="20" rx="5" fill="#134e4a"/>
+                                    <text x="47" y="47" text-anchor="middle" fill="#f0fdfa" font-size="8" font-weight="bold">CALIDAD</text>
+                                    <rect x="18" y="72" width="58" height="20" rx="5" fill="#134e4a"/>
+                                    <text x="47" y="85" text-anchor="middle" fill="#f0fdfa" font-size="8" font-weight="bold">LINEAGE</text>
+                                    <rect x="184" y="34" width="58" height="20" rx="5" fill="#115e59"/>
+                                    <text x="213" y="47" text-anchor="middle" fill="#f0fdfa" font-size="8" font-weight="bold">PRIVACIDAD</text>
+                                    <rect x="184" y="72" width="58" height="20" rx="5" fill="#115e59"/>
+                                    <text x="213" y="85" text-anchor="middle" fill="#f0fdfa" font-size="8" font-weight="bold">ÉTICA / LEY</text>
+                                </svg>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SECCIÓN 1: FUNDAMENTOS -->
+            <section class="bg-white rounded-3xl p-6 sm:p-8 shadow-sm border border-slate-200/80 mb-8">
+                <div class="flex items-center gap-3 mb-4">
+                    <span class="w-8 h-8 rounded-xl bg-teal-600/15 text-teal-700 font-extrabold flex items-center justify-center text-sm">1</span>
+                    <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900">Fundamentos de Gobernanza, Calidad y Privacidad de Datos</h2>
+                </div>
+
+                <div class="space-y-3 text-slate-600 text-sm sm:text-base leading-relaxed mb-6">
+                    <p>
+                        La <strong class="text-slate-900">Gobernanza de Datos</strong> define quién tiene autoridad, responsabilidad y rendición de cuentas sobre los activos de información de una organización (DAMA International, 2017). No se trata solo de restringir accesos, sino de establecer estándares de catálogo, glosario de negocios, retención y seguridad para que los datos sean confiables y reutilizables.
+                    </p>
+                    <p>
+                        En paralelo, la <strong class="text-[#6B1D3A]">Privacidad y Protección de Datos</strong> (reflejada en marcos como el RGPD europeo y leyes de protección de datos personales en Latinoamérica) exige licitud, finalidad específica, <strong>minimización de datos</strong>, transparencia y atención a los derechos de acceso, rectificación, cancelación y oposición (ARCO).
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6">
+                    <div class="bg-teal-50/50 border border-teal-200 border-l-4 border-l-teal-700 rounded-2xl p-4">
+                        <span class="text-[11px] font-extrabold uppercase text-teal-800">Pilar 1 • Roles</span>
+                        <h3 class="font-bold text-slate-900 text-sm mt-1">Data Owner vs. Data Steward</h3>
+                        <p class="text-xs text-slate-600 mt-1 leading-relaxed">
+                            El <strong>Data Owner</strong> (directivo o líder de área) responde por el valor y riesgo del dominio; el <strong>Data Steward</strong> implementa reglas de calidad, definiciones y controles operativos diarios.
+                        </p>
+                    </div>
+                    <div class="bg-cyan-50/50 border border-cyan-200 border-l-4 border-l-cyan-700 rounded-2xl p-4">
+                        <span class="text-[11px] font-extrabold uppercase text-cyan-800">Pilar 2 • Trazabilidad</span>
+                        <h3 class="font-bold text-slate-900 text-sm mt-1">Linaje y Catálogo de Datos</h3>
+                        <p class="text-xs text-slate-600 mt-1 leading-relaxed">
+                            Permite rastrear de dónde provino un indicador, qué transformaciones sufrió y qué tableros o modelos dependen de él antes de modificar una fuente.
+                        </p>
+                    </div>
+                    <div class="bg-emerald-50/50 border border-emerald-200 border-l-4 border-l-emerald-700 rounded-2xl p-4">
+                        <span class="text-[11px] font-extrabold uppercase text-emerald-800">Pilar 3 • Calidad</span>
+                        <h3 class="font-bold text-slate-900 text-sm mt-1">Dimensiones de Calidad</h3>
+                        <p class="text-xs text-slate-600 mt-1 leading-relaxed">
+                            Se mide mediante <strong>exactitud</strong>, <strong>completitud</strong> (ausencia de nulos críticos), <strong>consistencia</strong> entre sistemas, <strong>vigencia</strong> y <strong>unicidad</strong>.
+                        </p>
+                    </div>
+                    <div class="bg-amber-50/50 border border-amber-200 border-l-4 border-l-amber-700 rounded-2xl p-4">
+                        <span class="text-[11px] font-extrabold uppercase text-amber-800">Pilar 4 • Protección</span>
+                        <h3 class="font-bold text-slate-900 text-sm mt-1">Anonimización vs. Seudonimización</h3>
+                        <p class="text-xs text-slate-600 mt-1 leading-relaxed">
+                            La <strong>anonimización</strong> impide revertir la identidad de forma irreversible; la <strong>seudonimización</strong> reemplaza identificadores por códigos reversibles bajo control de acceso.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="overflow-x-auto rounded-2xl border border-slate-200">
+                    <table class="w-full text-xs text-left border-collapse">
+                        <thead>
+                            <tr class="bg-slate-900 text-white">
+                                <th class="p-3 font-semibold">Técnica / Concepto</th>
+                                <th class="p-3 font-semibold">¿Es Reversible?</th>
+                                <th class="p-3 font-semibold">Riesgo de Reidentificación</th>
+                                <th class="p-3 font-semibold">Uso Recomendado</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-slate-200 bg-white">
+                            <tr>
+                                <td class="p-2.5 font-bold text-slate-900">Enmascaramiento dinámico</td>
+                                <td class="p-2.5 text-amber-800 font-semibold">Depende del rol</td>
+                                <td class="p-2.5">Bajo en pantalla; requiere control RBAC</td>
+                                <td class="p-2.5">Soporte al cliente (ej. mostrar solo últimos 4 dígitos)</td>
+                            </tr>
+                            <tr class="bg-slate-50/70">
+                                <td class="p-2.5 font-bold text-slate-900">Seudonimización (Token)</td>
+                                <td class="p-2.5 text-cyan-800 font-semibold">Sí (con tabla/clave)</td>
+                                <td class="p-2.5">Moderado si se filtra el mapeo</td>
+                                <td class="p-2.5">Analítica longitudinal y auditorías cruzadas</td>
+                            </tr>
+                            <tr>
+                                <td class="p-2.5 font-bold text-slate-900">Anonimización / Agregación</td>
+                                <td class="p-2.5 text-emerald-700 font-semibold">No (irreversible)</td>
+                                <td class="p-2.5">Muy bajo (con k-anonimato)</td>
+                                <td class="p-2.5">Reportes públicos, investigación abierta y datasets</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- SECCIÓN 2: CINCO EJEMPLOS REALES -->
+            <section class="bg-white rounded-3xl p-6 sm:p-8 shadow-sm border border-slate-200/80 mb-8">
+                <div class="flex items-center gap-3 mb-2">
+                    <span class="w-8 h-8 rounded-xl bg-amber-500/15 text-amber-700 font-extrabold flex items-center justify-center text-sm">2</span>
+                    <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900">Cinco Ejemplos Reales de Gobernanza y Privacidad de Datos</h2>
+                </div>
+                <p class="text-slate-600 text-sm mb-5">
+                    Revisa cómo las organizaciones aplican gobernanza y protección de datos en escenarios operativos:
+                </p>
+
+                <div class="space-y-3">
+                    <article class="border border-slate-200 border-l-4 border-l-teal-700 rounded-2xl p-4 bg-slate-50/50 space-y-1.5">
+                        <div class="flex flex-wrap items-center justify-between gap-2">
+                            <span class="text-[11px] font-extrabold px-2.5 py-0.5 rounded-full bg-teal-100 text-teal-900">EJEMPLO 1 • SECTOR SALUD</span>
+                            <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200">Investigación segura sin exponer pacientes</span>
+                        </div>
+                        <h3 class="font-bold text-sm sm:text-base text-slate-900">Desidentificación de expedientes clínicos para epidemiología</h3>
+                        <p class="text-xs text-slate-600 leading-relaxed">
+                            Antes de compartir registros con un equipo de investigación, se eliminan nombres, CURP/NSS y direcciones exactas, y se agrupan edades en rangos para prevenir la reidentificación de pacientes.
+                        </p>
+                    </article>
+
+                    <article class="border border-slate-200 border-l-4 border-l-cyan-700 rounded-2xl p-4 bg-slate-50/50 space-y-1.5">
+                        <div class="flex flex-wrap items-center justify-between gap-2">
+                            <span class="text-[11px] font-extrabold px-2.5 py-0.5 rounded-full bg-cyan-100 text-cyan-900">EJEMPLO 2 • COMERCIO ELECTRÓNICO</span>
+                            <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200">Menos exposición ante brechas</span>
+                        </div>
+                        <h3 class="font-bold text-sm sm:text-base text-slate-900">Minimización de campos en formularios de checkout</h3>
+                        <p class="text-xs text-slate-600 leading-relaxed">
+                            Una tienda elimina la solicitud obligatoria de fecha de nacimiento y estado civil para compras digitales, conservando únicamente los datos necesarios para facturación y envío.
+                        </p>
+                    </article>
+
+                    <article class="border border-slate-200 border-l-4 border-l-emerald-700 rounded-2xl p-4 bg-slate-50/50 space-y-1.5">
+                        <div class="flex flex-wrap items-center justify-between gap-2">
+                            <span class="text-[11px] font-extrabold px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-900">EJEMPLO 3 • EDUCACIÓN SUPERIOR</span>
+                            <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200">Indicadores auditables</span>
+                        </div>
+                        <h3 class="font-bold text-sm sm:text-base text-slate-900">Glosario único de "estudiante activo" entre áreas</h3>
+                        <p class="text-xs text-slate-600 leading-relaxed">
+                            Servicios escolares, finanzas y planeación acordaban criterios distintos para contar alumnos inscritos; un comité de gobernanza documentó la regla oficial y el linaje de cada reporte.
+                        </p>
+                    </article>
+
+                    <article class="border border-slate-200 border-l-4 border-l-amber-700 rounded-2xl p-4 bg-slate-50/50 space-y-1.5">
+                        <div class="flex flex-wrap items-center justify-between gap-2">
+                            <span class="text-[11px] font-extrabold px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-900">EJEMPLO 4 • BANCA Y FINTECH</span>
+                            <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200">Control de accesos por rol</span>
+                        </div>
+                        <h3 class="font-bold text-sm sm:text-base text-slate-900">Enmascaramiento dinámico en centros de atención</h3>
+                        <p class="text-xs text-slate-600 leading-relaxed">
+                            Los agentes de soporte visualizan <code>XXXX-XXXX-4821</code> en pantalla para validar identidad, mientras que solo procesos autorizados con bitácora acceden a datos sensibles cifrados.
+                        </p>
+                    </article>
+
+                    <article class="border border-slate-200 border-l-4 border-l-indigo-700 rounded-2xl p-4 bg-slate-50/50 space-y-1.5">
+                        <div class="flex flex-wrap items-center justify-between gap-2">
+                            <span class="text-[11px] font-extrabold px-2.5 py-0.5 rounded-full bg-indigo-100 text-indigo-900">EJEMPLO 5 • CICLO DE VIDA Y RETENCIÓN</span>
+                            <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200">Cumplimiento de borrado</span>
+                        </div>
+                        <h3 class="font-bold text-sm sm:text-base text-slate-900">Política automatizada de caducidad y solicitudes ARCO</h3>
+                        <p class="text-xs text-slate-600 leading-relaxed">
+                            Los logs de navegación no esenciales se purgan automáticamente a los 90 días y las solicitudes de eliminación de cuentas propagan el borrado (o bloqueo legal) a respaldos y servicios asociados.
+                        </p>
+                    </article>
+                </div>
+            </section>
+
+            <!-- SECCIÓN 3: SIMULADOR INTERACTIVO -->
+            <section class="bg-white rounded-3xl p-6 sm:p-8 shadow-sm border border-slate-200/80 mb-8">
+                <div class="flex items-center gap-3 mb-2">
+                    <span class="w-8 h-8 rounded-xl bg-cyan-600/15 text-cyan-700 font-extrabold flex items-center justify-center text-sm">3</span>
+                    <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900">Simulador Interactivo: Clasificación de Datos y Controles Requeridos</h2>
+                </div>
+                <p class="text-slate-600 text-sm mb-4">Selecciona una categoría de datos para revisar su nivel de sensibilidad y medidas mínimas:</p>
+
+                <div class="flex flex-wrap gap-2 mb-4">
+                    <button type="button" id="btn-gov-publico" onclick="simularClasificacionGov('publico')" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-teal-700 text-white transition">Dato Público</button>
+                    <button type="button" id="btn-gov-interno" onclick="simularClasificacionGov('interno')" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-slate-100 text-slate-700 hover:bg-teal-50 border border-slate-200 transition">Uso Interno</button>
+                    <button type="button" id="btn-gov-sensible" onclick="simularClasificacionGov('sensible')" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-slate-100 text-slate-700 hover:bg-teal-50 border border-slate-200 transition">Personal / Sensible</button>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-12 gap-4 items-start">
+                    <div class="md:col-span-7 space-y-1.5">
+                        <div id="gov-sim-titulo" class="text-xs sm:text-sm font-bold text-teal-900">Clasificación: Dato Público (Catálogo abierto y calendario académico)</div>
+                        <pre id="gov-sim-code" class="bg-slate-900 text-teal-200 p-4 rounded-2xl text-xs overflow-x-auto border border-slate-800">Nivel de riesgo: Bajo
+Cifrado: En tránsito (TLS) para integridad
+Acceso: Abierto sin autenticación previa
+Retención: Según vigencia institucional</pre>
+                    </div>
+                    <div class="md:col-span-5 bg-teal-50/50 border border-teal-100 rounded-2xl p-4 space-y-1.5 text-xs sm:text-sm">
+                        <div class="font-bold text-teal-950">Checklist de Gobernanza</div>
+                        <div id="gov-sim-meta" class="space-y-1 text-slate-700 leading-relaxed">
+                            <div><strong>Documentación:</strong> Publicar metadatos y fecha de actualización.</div>
+                            <div><strong>Auditoría:</strong> Verificar que no incluya datos personales ocultos.</div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SECCIÓN 4: EJERCICIO 1 (EMPAREJAMIENTO) -->
+            <section class="bg-white rounded-3xl p-6 sm:p-8 shadow-sm border border-slate-200/80 mb-8 space-y-4">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                    <div class="flex items-center gap-3">
+                        <span class="w-8 h-8 rounded-xl bg-teal-600/15 text-teal-700 font-extrabold flex items-center justify-center text-sm">4</span>
+                        <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900">Ejercicio 1 (Emparejamiento): Asigna cada Práctica a su Pilar</h2>
+                    </div>
+                    <span class="text-xs font-bold bg-teal-50 text-teal-900 border border-teal-200 px-3 py-1 rounded-full">Arrastrar / Clic</span>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-12 gap-4">
+                    <div class="md:col-span-5 space-y-2">
+                        <div class="text-xs font-bold text-slate-700">Prácticas por asignar</div>
+                        <div id="gov-bank" class="p-3 rounded-2xl bg-teal-50/50 border-2 border-dashed border-teal-300 space-y-2 min-h-[180px]">
+                            <div id="g-c1" draggable="true" data-cat="calidad" class="gov-chip bg-white border-2 border-teal-200 rounded-xl p-2.5 text-xs font-semibold text-slate-900">
+                                Validar que el correo electrónico tenga formato correcto y sin registros duplicados.
+                            </div>
+                            <div id="g-c2" draggable="true" data-cat="privacidad" class="gov-chip bg-white border-2 border-teal-200 rounded-xl p-2.5 text-xs font-semibold text-slate-900">
+                                Solicitar solo los campos indispensables para emitir una constancia digital.
+                            </div>
+                            <div id="g-c3" draggable="true" data-cat="linaje" class="gov-chip bg-white border-2 border-teal-200 rounded-xl p-2.5 text-xs font-semibold text-slate-900">
+                                Mapear qué tabla origen y qué transformación SQL alimentan el KPI de retención.
+                            </div>
+                            <div id="g-c4" draggable="true" data-cat="roles" class="gov-chip bg-white border-2 border-teal-200 rounded-xl p-2.5 text-xs font-semibold text-slate-900">
+                                Definir quién aprueba excepciones de acceso y quién mantiene las reglas del dominio.
+                            </div>
+                        </div>
+                    </div>
+                    <div class="md:col-span-7 space-y-2.5">
+                        <div class="border-2 border-dashed border-teal-300 rounded-xl p-3 bg-teal-50/20">
+                            <span class="text-xs font-bold text-teal-950 block mb-1">Calidad de Datos</span>
+                            <div id="gov-slot-calidad" data-accept="calidad" class="gov-slot rounded-lg bg-white p-2 space-y-1.5 border border-slate-200"></div>
+                        </div>
+                        <div class="border-2 border-dashed border-teal-300 rounded-xl p-3 bg-teal-50/20">
+                            <span class="text-xs font-bold text-teal-950 block mb-1">Minimización y Privacidad</span>
+                            <div id="gov-slot-privacidad" data-accept="privacidad" class="gov-slot rounded-lg bg-white p-2 space-y-1.5 border border-slate-200"></div>
+                        </div>
+                        <div class="border-2 border-dashed border-teal-300 rounded-xl p-3 bg-teal-50/20">
+                            <span class="text-xs font-bold text-teal-950 block mb-1">Linaje y Trazabilidad</span>
+                            <div id="gov-slot-linaje" data-accept="linaje" class="gov-slot rounded-lg bg-white p-2 space-y-1.5 border border-slate-200"></div>
+                        </div>
+                        <div class="border-2 border-dashed border-teal-300 rounded-xl p-3 bg-teal-50/20">
+                            <span class="text-xs font-bold text-teal-950 block mb-1">Roles y Custodia (Owner / Steward)</span>
+                            <div id="gov-slot-roles" data-accept="roles" class="gov-slot rounded-lg bg-white p-2 space-y-1.5 border border-slate-200"></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="flex flex-wrap gap-2.5">
+                    <button type="button" id="btn-verificar-gov-match" class="px-4 py-2 rounded-xl bg-teal-700 hover:bg-teal-800 text-white text-xs font-bold transition">Comprobar relaciones</button>
+                    <button type="button" id="btn-reiniciar-gov-match" class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 border border-slate-300 text-xs font-semibold transition">Reiniciar ejercicio</button>
+                </div>
+                <div id="gov-match-fb" class="hidden p-3 rounded-xl text-xs font-semibold border"></div>
+            </section>
+
+            <!-- SECCIÓN 5: EJERCICIO 2 (RELACIONAR COLUMNAS) -->
+            <section class="bg-white rounded-3xl p-6 sm:p-8 shadow-sm border border-slate-200/80 mb-8 space-y-4">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                    <div class="flex items-center gap-3">
+                        <span class="w-8 h-8 rounded-xl bg-indigo-600/15 text-indigo-700 font-extrabold flex items-center justify-center text-sm">5</span>
+                        <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900">Ejercicio 2 (Relacionar Columnas): Términos de Gobernanza</h2>
+                    </div>
+                    <span class="text-xs font-bold bg-cyan-50 text-cyan-900 border border-cyan-200 px-3 py-1 rounded-full">Unir Columnas A ↔ B</span>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div class="space-y-2">
+                        <span class="text-xs font-bold text-teal-950 block">Columna A • Concepto</span>
+                        <button type="button" data-gov-a="1" data-pair="p1" class="gov-col-a w-full flex items-center justify-between gap-2 text-left px-3.5 py-2.5 rounded-xl border-2 border-slate-200 bg-white hover:border-teal-500 text-xs font-semibold transition">
+                            <span>1. Anonimización</span>
+                            <span class="pair-badge hidden px-2 py-0.5 rounded-full bg-teal-700 text-white text-[10px] font-bold"></span>
+                        </button>
+                        <button type="button" data-gov-a="2" data-pair="p2" class="gov-col-a w-full flex items-center justify-between gap-2 text-left px-3.5 py-2.5 rounded-xl border-2 border-slate-200 bg-white hover:border-teal-500 text-xs font-semibold transition">
+                            <span>2. Principio de Menor Privilegio</span>
+                            <span class="pair-badge hidden px-2 py-0.5 rounded-full bg-teal-700 text-white text-[10px] font-bold"></span>
+                        </button>
+                        <button type="button" data-gov-a="3" data-pair="p3" class="gov-col-a w-full flex items-center justify-between gap-2 text-left px-3.5 py-2.5 rounded-xl border-2 border-slate-200 bg-white hover:border-teal-500 text-xs font-semibold transition">
+                            <span>3. Retención de Datos</span>
+                            <span class="pair-badge hidden px-2 py-0.5 rounded-full bg-teal-700 text-white text-[10px] font-bold"></span>
+                        </button>
+                    </div>
+                    <div class="space-y-2">
+                        <span class="text-xs font-bold text-teal-950 block">Columna B • Definición</span>
+                        <button type="button" data-gov-b="a" data-match="p3" class="gov-col-b w-full flex items-center justify-between gap-2 text-left px-3.5 py-2.5 rounded-xl border-2 border-slate-200 bg-white hover:border-teal-500 text-xs font-semibold transition">
+                            <span>Plazo definido para conservar o archivar/eliminar registros según ley o negocio.</span>
+                            <span class="pair-badge hidden px-2 py-0.5 rounded-full bg-teal-700 text-white text-[10px] font-bold"></span>
+                        </button>
+                        <button type="button" data-gov-b="b" data-match="p1" class="gov-col-b w-full flex items-center justify-between gap-2 text-left px-3.5 py-2.5 rounded-xl border-2 border-slate-200 bg-white hover:border-teal-500 text-xs font-semibold transition">
+                            <span>Transformación irreversible que impide vincular los datos con una persona.</span>
+                            <span class="pair-badge hidden px-2 py-0.5 rounded-full bg-teal-700 text-white text-[10px] font-bold"></span>
+                        </button>
+                        <button type="button" data-gov-b="c" data-match="p2" class="gov-col-b w-full flex items-center justify-between gap-2 text-left px-3.5 py-2.5 rounded-xl border-2 border-slate-200 bg-white hover:border-teal-500 text-xs font-semibold transition">
+                            <span>Otorgar únicamente los permisos estrictamente necesarios para cumplir una función.</span>
+                            <span class="pair-badge hidden px-2 py-0.5 rounded-full bg-teal-700 text-white text-[10px] font-bold"></span>
+                        </button>
+                    </div>
+                </div>
+                <div class="flex flex-wrap gap-2.5">
+                    <button type="button" id="btn-verificar-gov-cols" class="px-4 py-2 rounded-xl bg-teal-700 hover:bg-teal-800 text-white text-xs font-bold transition">Comprobar columnas</button>
+                    <button type="button" id="btn-reiniciar-gov-cols" class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 border border-slate-300 text-xs font-semibold transition">Reiniciar columnas</button>
+                </div>
+                <div id="gov-cols-fb" class="hidden p-3 rounded-xl text-xs font-semibold border"></div>
+            </section>
+
+            <!-- SECCIÓN 6: EJERCICIO 3 (COMPLETAR FRASES TÉCNICAS) -->
+            <section class="bg-white rounded-3xl p-6 sm:p-8 shadow-sm border border-slate-200/80 mb-8 space-y-4">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                    <div class="flex items-center gap-3">
+                        <span class="w-8 h-8 rounded-xl bg-emerald-600/15 text-emerald-700 font-extrabold flex items-center justify-center text-sm">6</span>
+                        <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900">Ejercicio 3 (Completar Frases): Criterios de Cumplimiento</h2>
+                    </div>
+                    <span class="text-xs font-bold bg-emerald-50 text-emerald-900 border border-emerald-200 px-3 py-1 rounded-full">Selección Contextual</span>
+                </div>
+
+                <div class="bg-teal-50/40 border border-teal-100 rounded-2xl p-4 sm:p-5 space-y-3 text-xs sm:text-sm text-slate-800 leading-relaxed">
+                    <div>
+                        1. El principio de
+                        <select id="gov-cloze-1" class="mx-1 px-2.5 py-1 rounded-lg border border-teal-300 bg-white font-semibold text-teal-950">
+                            <option value="">-- elegir --</option>
+                            <option value="minimizacion">minimización de datos</option>
+                            <option value="duplicacion">duplicación masiva</option>
+                            <option value="exposicion">exposición pública</option>
+                        </select>
+                        exige recolectar únicamente la información necesaria para la finalidad declarada.
+                    </div>
+                    <div>
+                        2. Cuando una persona ejerce su derecho de rectificación o cancelación, la organización debe contar con
+                        <select id="gov-cloze-2" class="mx-1 px-2.5 py-1 rounded-lg border border-teal-300 bg-white font-semibold text-teal-950">
+                            <option value="">-- elegir --</option>
+                            <option value="linaje">linaje y políticas de retención</option>
+                            <option value="contrasenas">contraseñas en texto plano</option>
+                            <option value="backups_libres">copias sin control de acceso</option>
+                        </select>
+                        para propagar el cambio o bloqueo de forma auditable.
+                    </div>
+                </div>
+                <div class="flex flex-wrap gap-2.5">
+                    <button type="button" id="btn-verificar-gov-cloze" class="px-4 py-2 rounded-xl bg-teal-700 hover:bg-teal-800 text-white text-xs font-bold transition">Comprobar frases</button>
+                    <button type="button" id="btn-reiniciar-gov-cloze" class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 border border-slate-300 text-xs font-semibold transition">Reiniciar frases</button>
+                </div>
+                <div id="gov-cloze-fb" class="hidden p-3 rounded-xl text-xs font-semibold border"></div>
+            </section>
+
+            <!-- SECCIÓN 7: EJERCICIO 4 (VERDADERO O FALSO) -->
+            <section class="bg-white rounded-3xl p-6 sm:p-8 shadow-sm border border-slate-200/80 mb-8 space-y-4">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                    <div class="flex items-center gap-3">
+                        <span class="w-8 h-8 rounded-xl bg-amber-600/15 text-amber-700 font-extrabold flex items-center justify-center text-sm">7</span>
+                        <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900">Ejercicio 4 (Verdadero o Falso): Mitos sobre Privacidad y Calidad</h2>
+                    </div>
+                    <span class="text-xs font-bold bg-amber-50 text-amber-900 border border-amber-200 px-3 py-1 rounded-full">Diagnóstico Rápido</span>
+                </div>
+
+                <div class="border border-slate-200 rounded-2xl p-4 space-y-2.5">
+                    <p class="text-xs sm:text-sm font-bold text-slate-900">
+                        A. "Sustituir el nombre de un paciente por un código aleatorio siempre equivale a anonimización legal irreversible."
+                    </p>
+                    <div class="flex flex-wrap gap-2">
+                        <button type="button" data-gov-tf="1" data-val="V" class="gov-tf-btn px-4 py-1.5 rounded-lg border border-slate-300 text-xs font-bold transition">Verdadero</button>
+                        <button type="button" data-gov-tf="1" data-val="F" class="gov-tf-btn px-4 py-1.5 rounded-lg border border-slate-300 text-xs font-bold transition">Falso</button>
+                    </div>
+                    <div id="gov-tf-fb-1" class="hidden p-2.5 rounded-lg text-xs font-semibold border"></div>
+                </div>
+
+                <div class="border border-slate-200 rounded-2xl p-4 space-y-2.5">
+                    <p class="text-xs sm:text-sm font-bold text-slate-900">
+                        B. "La completitud y la consistencia son dimensiones clave para medir la calidad de los datos."
+                    </p>
+                    <div class="flex flex-wrap gap-2">
+                        <button type="button" data-gov-tf="2" data-val="V" class="gov-tf-btn px-4 py-1.5 rounded-lg border border-slate-300 text-xs font-bold transition">Verdadero</button>
+                        <button type="button" data-gov-tf="2" data-val="F" class="gov-tf-btn px-4 py-1.5 rounded-lg border border-slate-300 text-xs font-bold transition">Falso</button>
+                    </div>
+                    <div id="gov-tf-fb-2" class="hidden p-2.5 rounded-lg text-xs font-semibold border"></div>
+                </div>
+            </section>
+
+            <!-- SECCIÓN 8: AUTOEVALUACIÓN RÁPIDA -->
+            <section class="bg-gradient-to-br from-slate-900 to-[#1E1024] text-white rounded-3xl p-6 sm:p-8 shadow-lg mb-8">
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-6">
+                    <div>
+                        <span class="text-xs font-bold uppercase tracking-wider text-teal-300">Comprueba lo aprendido</span>
+                        <h2 class="text-xl sm:text-2xl font-extrabold mt-1">Autoevaluación Rápida</h2>
+                    </div>
+                    <span id="quiz-score-badge" class="px-3.5 py-1.5 rounded-full text-xs font-bold bg-white/10 border border-white/15">
+                        Puntaje: 0 / 3
+                    </span>
+                </div>
+
+                <div class="space-y-5">
+                    <div class="bg-white/5 border border-white/10 rounded-2xl p-5">
+                        <p class="font-semibold text-sm sm:text-base mb-3">1. ¿Cuál es la diferencia esencial entre seudonimización y anonimización?</p>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                            <button type="button" onclick="checkAnswer(1, false, this)" class="quiz-opt-1 text-left px-4 py-2.5 rounded-xl text-xs sm:text-sm bg-white/10 hover:bg-white/20 border border-white/10 transition">
+                                A) No hay diferencia; ambos términos son sinónimos legales exactos.
+                            </button>
+                            <button type="button" onclick="checkAnswer(1, true, this)" class="quiz-opt-1 text-left px-4 py-2.5 rounded-xl text-xs sm:text-sm bg-white/10 hover:bg-white/20 border border-white/10 transition">
+                                B) La seudonimización conserva una clave/mapeo reversible, mientras que la anonimización busca irreversibilidad.
+                            </button>
+                        </div>
+                        <p id="feedback-1" class="hidden mt-3 text-xs font-medium px-3 py-2 rounded-lg"></p>
+                    </div>
+
+                    <div class="bg-white/5 border border-white/10 rounded-2xl p-5">
+                        <p class="font-semibold text-sm sm:text-base mb-3">2. ¿Qué rol responde por el valor y el riesgo del dominio de datos frente a la organización?</p>
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+                            <button type="button" onclick="checkAnswer(2, true, this)" class="quiz-opt-2 text-left px-4 py-2.5 rounded-xl text-xs sm:text-sm bg-white/10 hover:bg-white/20 border border-white/10 transition">A) Data Owner</button>
+                            <button type="button" onclick="checkAnswer(2, false, this)" class="quiz-opt-2 text-left px-4 py-2.5 rounded-xl text-xs sm:text-sm bg-white/10 hover:bg-white/20 border border-white/10 transition">B) Usuario final</button>
+                            <button type="button" onclick="checkAnswer(2, false, this)" class="quiz-opt-2 text-left px-4 py-2.5 rounded-xl text-xs sm:text-sm bg-white/10 hover:bg-white/20 border border-white/10 transition">C) Agente de soporte</button>
+                        </div>
+                        <p id="feedback-2" class="hidden mt-3 text-xs font-medium px-3 py-2 rounded-lg"></p>
+                    </div>
+
+                    <div class="bg-white/5 border border-white/10 rounded-2xl p-5">
+                        <p class="font-semibold text-sm sm:text-base mb-3">3. ¿Qué principio exige recolectar únicamente los datos indispensables para la finalidad declarada?</p>
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+                            <button type="button" onclick="checkAnswer(3, true, this)" class="quiz-opt-3 text-left px-4 py-2.5 rounded-xl text-xs sm:text-sm bg-white/10 hover:bg-white/20 border border-white/10 transition">A) Minimización de datos</button>
+                            <button type="button" onclick="checkAnswer(3, false, this)" class="quiz-opt-3 text-left px-4 py-2.5 rounded-xl text-xs sm:text-sm bg-white/10 hover:bg-white/20 border border-white/10 transition">B) Duplicación masiva</button>
+                            <button type="button" onclick="checkAnswer(3, false, this)" class="quiz-opt-3 text-left px-4 py-2.5 rounded-xl text-xs sm:text-sm bg-white/10 hover:bg-white/20 border border-white/10 transition">C) Exposición pública</button>
+                        </div>
+                        <p id="feedback-3" class="hidden mt-3 text-xs font-medium px-3 py-2 rounded-lg"></p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SECCIÓN 9: REFERENCIAS BIBLIOGRÁFICAS (APA 7.ª EDICIÓN) -->
+            <section class="bg-white rounded-3xl p-6 sm:p-8 shadow-sm border border-slate-200/80 mb-8">
+                <h2 class="text-lg sm:text-xl font-extrabold text-slate-900 mb-4 flex items-center gap-2">
+                    <span>📚</span> Referencias Bibliográficas (Formato APA 7.ª ed.)
+                </h2>
+                <ul class="space-y-3 text-xs sm:text-sm text-slate-600 leading-relaxed pl-6 -indent-6">
+                    <li>DAMA International. (2017). <em>DAMA-DMBOK: Data management body of knowledge</em> (2.ª ed.). Technics Publications.</li>
+                    <li>Ladley, J. (2019). <em>Data governance: How to design, deploy, and sustain an effective data governance program</em> (2.ª ed.). Academic Press.</li>
+                    <li>Parlamento Europeo y Consejo de la Unión Europea. (2016). <em>Reglamento (UE) 2016/679 (RGPD)</em>. Diario Oficial de la Unión Europea.</li>
+                </ul>
+            </section>
+        </div>
+
+    </main>
+
+    <!-- Footer Institucional -->
+    <footer class="bg-white border-t border-slate-200 py-6 mt-auto">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-500">
+            <p>© UMA-TIC - Universidad Nacional Rosario Castellanos (UNRC) | Licenciatura en TIC</p>
+            <p>Recurso Educativo Abierto • Microaprendizaje Interactivo</p>
+        </div>
+    </footer>
+
+    <script>
+        window.addEventListener("scroll", () => {
+            const bar = document.getElementById("reading-progress");
+            if (!bar) return;
+            const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+            const progress = docHeight > 0 ? (window.scrollY / docHeight) * 100 : 0;
+            bar.style.width = `${Math.min(100, Math.max(0, progress))}%`;
+        });
+
+        const clasificaciones = {
+            publico: {
+                titulo: "Clasificación: Dato Público (Catálogo abierto y calendario académico)",
+                code: "Nivel de riesgo: Bajo\nCifrado: En tránsito (TLS) para integridad\nAcceso: Abierto sin autenticación previa\nRetención: Según vigencia institucional",
+                meta: "<div><strong>Documentación:</strong> Publicar metadatos y fecha de actualización.</div><div><strong>Auditoría:</strong> Verificar que no incluya datos personales ocultos.</div>"
+            },
+            interno: {
+                titulo: "Clasificación: Uso Interno (Procedimientos, inventarios y métricas agregadas)",
+                code: "Nivel de riesgo: Medio\nCifrado: En tránsito y reposo recomendado\nAcceso: Autenticación corporativa (SSO)\nRetención: Política de archivo departamental",
+                meta: "<div><strong>Documentación:</strong> Registrar Data Owner y linaje básico.</div><div><strong>Auditoría:</strong> Revisión periódica de permisos compartidos.</div>"
+            },
+            sensible: {
+                titulo: "Clasificación: Personal / Sensible (Salud, biométricos, finanzas o menores)",
+                code: "Nivel de riesgo: Alto\nCifrado: Fuerte en tránsito y reposo + KMS\nAcceso: Mínimo privilegio + MFA + bitácora\nRetención: Finalidad acotada y atención ARCO",
+                meta: "<div><strong>Documentación:</strong> Aviso de privacidad y evaluación de impacto.</div><div><strong>Auditoría:</strong> Bloqueo de descargas masivas no autorizadas.</div>"
+            }
+        };
+
+        function simularClasificacionGov(clave) {
+            const info = clasificaciones[clave] || clasificaciones.publico;
+            document.getElementById("gov-sim-titulo").textContent = info.titulo;
+            document.getElementById("gov-sim-code").textContent = info.code;
+            document.getElementById("gov-sim-meta").innerHTML = info.meta;
+            ["publico", "interno", "sensible"].forEach((k) => {
+                const btn = document.getElementById(`btn-gov-${k}`);
+                if (!btn) return;
+                btn.className = k === clave
+                    ? "px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-teal-700 text-white transition"
+                    : "px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-slate-100 text-slate-700 hover:bg-teal-50 border border-slate-200 transition";
+            });
+        }
+
+        // Ejercicio 1: Emparejamiento
+        let draggedChip = null;
+        let selectedChip = null;
+
+        document.querySelectorAll(".gov-chip").forEach((chip) => {
+            chip.addEventListener("dragstart", (ev) => {
+                draggedChip = chip;
+                if (ev.dataTransfer) ev.dataTransfer.setData("text/plain", chip.id);
+            });
+            chip.addEventListener("click", (ev) => {
+                ev.stopPropagation();
+                if (selectedChip === chip) {
+                    chip.classList.remove("selected-chip");
+                    selectedChip = null;
+                    return;
+                }
+                document.querySelectorAll(".gov-chip").forEach((c) => c.classList.remove("selected-chip"));
+                chip.classList.add("selected-chip");
+                selectedChip = chip;
+            });
+        });
+
+        document.querySelectorAll(".gov-slot").forEach((slot) => {
+            slot.addEventListener("dragover", (ev) => { ev.preventDefault(); slot.classList.add("drag-over"); });
+            slot.addEventListener("dragleave", () => slot.classList.remove("drag-over"));
+            slot.addEventListener("drop", (ev) => {
+                ev.preventDefault();
+                slot.classList.remove("drag-over");
+                const chip = draggedChip || (ev.dataTransfer && document.getElementById(ev.dataTransfer.getData("text/plain")));
+                if (chip) { slot.appendChild(chip); chip.classList.remove("selected-chip"); }
+                draggedChip = null; selectedChip = null;
+            });
+            slot.addEventListener("click", () => {
+                if (!selectedChip) return;
+                slot.appendChild(selectedChip);
+                selectedChip.classList.remove("selected-chip");
+                selectedChip = null;
+            });
+        });
+
+        document.getElementById("btn-verificar-gov-match").addEventListener("click", () => {
+            let okCount = 0;
+            document.querySelectorAll(".gov-slot").forEach((slot) => {
+                const exp = slot.dataset.accept;
+                slot.querySelectorAll(".gov-chip").forEach((chip) => {
+                    if (chip.dataset.cat === exp) okCount += 1;
+                });
+            });
+            const fb = document.getElementById("gov-match-fb");
+            fb.classList.remove("hidden", "bg-emerald-50", "text-emerald-900", "border-emerald-300", "bg-amber-50", "text-amber-900", "border-amber-300");
+            if (okCount === 4) {
+                fb.classList.add("bg-emerald-50", "text-emerald-900", "border-emerald-300");
+                fb.textContent = "¡Excelente! Asignaste correctamente las 4 prácticas a su pilar de gobernanza.";
+            } else {
+                fb.classList.add("bg-amber-50", "text-amber-900", "border-amber-300");
+                fb.textContent = `Llevas ${okCount} de 4 relaciones correctas. Revisa las casillas e inténtalo de nuevo.`;
+            }
+        });
+
+        document.getElementById("btn-reiniciar-gov-match").addEventListener("click", () => {
+            const bank = document.getElementById("gov-bank");
+            ["g-c1", "g-c2", "g-c3", "g-c4"].forEach((id) => {
+                const chip = document.getElementById(id);
+                if (chip && bank) { chip.classList.remove("selected-chip"); bank.appendChild(chip); }
+            });
+            document.getElementById("gov-match-fb").classList.add("hidden");
+            selectedChip = null; draggedChip = null;
+        });
+
+        // Ejercicio 2: Relacionar columnas
+        let activeA = null;
+        const pairs = {};
+
+        document.querySelectorAll(".gov-col-a").forEach((btnA) => {
+            btnA.addEventListener("click", () => {
+                document.querySelectorAll(".gov-col-a").forEach((b) => b.classList.remove("border-teal-700", "bg-teal-50"));
+                activeA = btnA;
+                btnA.classList.add("border-teal-700", "bg-teal-50");
+            });
+        });
+
+        document.querySelectorAll(".gov-col-b").forEach((btnB) => {
+            btnB.addEventListener("click", () => {
+                const fb = document.getElementById("gov-cols-fb");
+                if (!activeA) {
+                    fb.classList.remove("hidden", "bg-emerald-50", "text-emerald-900", "border-emerald-300");
+                    fb.classList.add("bg-amber-50", "text-amber-900", "border-amber-300");
+                    fb.textContent = "Primero selecciona un concepto de la Columna A.";
+                    return;
+                }
+                const idA = activeA.dataset.govA;
+                const idB = btnB.dataset.govB;
+
+                Object.keys(pairs).forEach((k) => {
+                    if (pairs[k] === idB) {
+                        delete pairs[k];
+                        const prevA = document.querySelector(`.gov-col-a[data-gov-a="${k}"]`);
+                        if (prevA) {
+                            prevA.classList.remove("border-emerald-500", "bg-emerald-50");
+                            const badge = prevA.querySelector(".pair-badge");
+                            if (badge) { badge.textContent = ""; badge.classList.add("hidden"); }
+                        }
+                    }
+                });
+
+                if (pairs[idA]) {
+                    const prevB = document.querySelector(`.gov-col-b[data-gov-b="${pairs[idA]}"]`);
+                    if (prevB) {
+                        prevB.classList.remove("border-emerald-500", "bg-emerald-50");
+                        const badge = prevB.querySelector(".pair-badge");
+                        if (badge) { badge.textContent = ""; badge.classList.add("hidden"); }
+                    }
+                }
+
+                pairs[idA] = idB;
+                activeA.classList.remove("border-teal-700", "bg-teal-50");
+                activeA.classList.add("border-emerald-500", "bg-emerald-50");
+                btnB.classList.add("border-emerald-500", "bg-emerald-50");
+
+                const bA = activeA.querySelector(".pair-badge");
+                const bB = btnB.querySelector(".pair-badge");
+                if (bA) { bA.textContent = `Par ${idA}`; bA.classList.remove("hidden"); }
+                if (bB) { bB.textContent = `Par ${idA}`; bB.classList.remove("hidden"); }
+
+                activeA = null;
+                fb.classList.add("hidden");
+            });
+        });
+
+        document.getElementById("btn-verificar-gov-cols").addEventListener("click", () => {
+            let okPairs = 0;
+            document.querySelectorAll(".gov-col-a").forEach((btnA) => {
+                const idA = btnA.dataset.govA;
+                const btnB = pairs[idA] ? document.querySelector(`.gov-col-b[data-gov-b="${pairs[idA]}"]`) : null;
+                if (btnB && btnA.dataset.pair === btnB.dataset.match) okPairs += 1;
+            });
+            const fb = document.getElementById("gov-cols-fb");
+            fb.classList.remove("hidden", "bg-emerald-50", "text-emerald-900", "border-emerald-300", "bg-amber-50", "text-amber-900", "border-amber-300");
+            if (okPairs === 3) {
+                fb.classList.add("bg-emerald-50", "text-emerald-900", "border-emerald-300");
+                fb.textContent = "¡Excelente! Uniste correctamente los 3 pares entre ambas columnas.";
+            } else {
+                fb.classList.add("bg-amber-50", "text-amber-900", "border-amber-300");
+                fb.textContent = `Tienes ${okPairs} de 3 pares correctos.`;
+            }
+        });
+
+        document.getElementById("btn-reiniciar-gov-cols").addEventListener("click", () => {
+            Object.keys(pairs).forEach((k) => delete pairs[k]);
+            activeA = null;
+            document.querySelectorAll(".gov-col-a, .gov-col-b").forEach((b) => {
+                b.classList.remove("border-teal-700", "bg-teal-50", "border-emerald-500", "bg-emerald-50");
+                const badge = b.querySelector(".pair-badge");
+                if (badge) { badge.textContent = ""; badge.classList.add("hidden"); }
+            });
+            const fb = document.getElementById("gov-cols-fb");
+            fb.textContent = "";
+            fb.classList.add("hidden");
+        });
+
+        // Ejercicio 3: Completar frases
+        document.getElementById("btn-verificar-gov-cloze").addEventListener("click", () => {
+            const c1 = document.getElementById("gov-cloze-1").value;
+            const c2 = document.getElementById("gov-cloze-2").value;
+            let ok = 0;
+            if (c1 === "minimizacion") ok += 1;
+            if (c2 === "linaje") ok += 1;
+            const fb = document.getElementById("gov-cloze-fb");
+            fb.classList.remove("hidden", "bg-emerald-50", "text-emerald-900", "border-emerald-300", "bg-amber-50", "text-amber-900", "border-amber-300");
+            if (ok === 2) {
+                fb.classList.add("bg-emerald-50", "text-emerald-900", "border-emerald-300");
+                fb.textContent = "¡Excelente! Completaste correctamente ambos enunciados (2 / 2).";
+            } else {
+                fb.classList.add("bg-amber-50", "text-amber-900", "border-amber-300");
+                fb.textContent = `Llevas ${ok} de 2 espacios correctos. Revisa las opciones seleccionadas.`;
+            }
+        });
+
+        document.getElementById("btn-reiniciar-gov-cloze").addEventListener("click", () => {
+            document.getElementById("gov-cloze-1").value = "";
+            document.getElementById("gov-cloze-2").value = "";
+            document.getElementById("gov-cloze-fb").classList.add("hidden");
+        });
+
+        // Ejercicio 4: Verdadero o Falso
+        const respuestasTF = {
+            1: {
+                correcta: "F",
+                ok: "¡Correcto! Es Falso: reemplazar nombres por un código reversible es seudonimización, no anonimización irreversible.",
+                err: "Incorrecto: Es Falso; si existe clave o mapeo reversible, sigue siendo seudonimización."
+            },
+            2: {
+                correcta: "V",
+                ok: "¡Correcto! Es Verdadero: completitud, consistencia, exactitud, vigencia y unicidad evalúan la calidad de los datos.",
+                err: "Incorrecto: Es Verdadero; ambas dimensiones son fundamentales en gobernanza de datos."
+            }
+        };
+
+        document.querySelectorAll(".gov-tf-btn").forEach((btn) => {
+            btn.addEventListener("click", () => {
+                const num = Number(btn.dataset.govTf);
+                const val = btn.dataset.val;
+                const info = respuestasTF[num];
+                const fb = document.getElementById(`gov-tf-fb-${num}`);
+                if (!info || !fb) return;
+
+                document.querySelectorAll(`.gov-tf-btn[data-gov-tf="${num}"]`).forEach((b) => {
+                    b.classList.remove("bg-teal-700", "text-white", "border-teal-700");
+                });
+                btn.classList.add("bg-teal-700", "text-white", "border-teal-700");
+
+                const esOk = val === info.correcta;
+                fb.classList.remove("hidden", "bg-emerald-50", "text-emerald-900", "border-emerald-300", "bg-rose-50", "text-rose-900", "border-rose-300");
+                fb.classList.add(esOk ? "bg-emerald-50" : "bg-rose-50", esOk ? "text-emerald-900" : "text-rose-900", esOk ? "border-emerald-300" : "border-rose-300");
+                fb.textContent = esOk ? info.ok : info.err;
+            });
+        });
+
+        // Quiz estilo fundamentos-ia
+        const correctQuestions = new Set();
+        function checkAnswer(questionNum, isCorrect, btnEl) {
+            const buttons = document.querySelectorAll(`.quiz-opt-${questionNum}`);
+            const feedback = document.getElementById(`feedback-${questionNum}`);
+            const scoreBadge = document.getElementById("quiz-score-badge");
+
+            buttons.forEach((b) => {
+                b.classList.remove("ring-2", "ring-emerald-400", "ring-rose-400", "bg-emerald-500/20", "bg-rose-500/20");
+            });
+
+            if (btnEl) {
+                btnEl.classList.add(
+                    "ring-2",
+                    isCorrect ? "ring-emerald-400" : "ring-rose-400",
+                    isCorrect ? "bg-emerald-500/20" : "bg-rose-500/20"
+                );
+            }
+
+            if (isCorrect) correctQuestions.add(questionNum);
+            else correctQuestions.delete(questionNum);
+
+            if (feedback) {
+                feedback.classList.remove("hidden", "bg-emerald-500/20", "text-emerald-200", "bg-rose-500/20", "text-rose-200");
+                feedback.classList.add(isCorrect ? "bg-emerald-500/20" : "bg-rose-500/20", isCorrect ? "text-emerald-200" : "text-rose-200");
+                feedback.textContent = isCorrect
+                    ? "¡Correcto! Respuesta acertada."
+                    : "Aún no es esa opción. Revisa la sección correspondiente e inténtalo de nuevo.";
+            }
+
+            if (scoreBadge) {
+                scoreBadge.textContent = `Puntaje: ${correctQuestions.size} / 3`;
+            }
+        }
+    </script>
+</body>
+</html>

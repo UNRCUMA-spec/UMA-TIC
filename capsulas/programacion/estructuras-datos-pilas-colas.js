@@ -2,6 +2,9 @@ export default {
     orden: 22,
     vista: 'redisenada',
     titulo: "Pilas y colas: procesar con reglas de orden",
+    imagenPortada: "assets/images/portadas/portada-estructuras-pilas-colas.svg",
+    mostrarPortadaCatalogo: true,
+    imagenAlt: "Ilustración de una pila LIFO y una cola FIFO con sus elementos de entrada y salida.",
     area: "Programación y desarrollo de software",
     duracion: "8 a 12 minutos",
     nivel: "Inicial",
@@ -41,6 +44,12 @@ export default {
     },
     descripcionRecurso: "Pila LIFO y cola FIFO con sus extremos de entrada y salida.",
     recursoHtml: `
+        <figure class="overflow-hidden rounded-xl border border-slate-200 bg-white">
+            <img src="assets/images/portadas/portada-estructuras-pilas-colas.svg"
+             alt="Ilustración de una pila LIFO y una cola FIFO"
+             class="w-full">
+            <figcaption class="px-4 pb-4 text-sm text-slate-600">En una pila sale primero la cima; en una cola sale primero el elemento que llegó antes.</figcaption>
+        </figure>
         <div class="grid gap-4 md:grid-cols-2">
             <section class="rounded-xl border border-violet-200 bg-violet-50 p-4">
                 <h4 class="font-bold text-violet-950">Pila — LIFO</h4>
@@ -58,8 +67,8 @@ export default {
             </section>
         </div>
     `,
-    videoId: "8hly31xKli0",
-    videoTitulo: "Algorithms and Data Structures Tutorial — freeCodeCamp",
+    videoId: "oOPY2ZltNfc",
+    videoTitulo: "Pilas y colas Estructura de Datos — Aprendo poco a poco (aprox. 6 min)",
     ejercicioPregunta: "En una pila se ejecuta push(A), push(B), pop(). ¿Qué elemento sale?",
     opciones: ["A) A", "B) B", "C) Ninguno", "D) Ambos"],
     respuestaCorrecta: 1,
@@ -102,6 +111,6 @@ export default {
     referencias: [
         { titulo: "GeeksforGeeks. Stack Data Structure.", url: "https://www.geeksforgeeks.org/dsa/stack-data-structure/" },
         { titulo: "GeeksforGeeks. Queue Data Structure.", url: "https://www.geeksforgeeks.org/dsa/queue-data-structure/" },
-        { titulo: "freeCodeCamp. Algorithms and Data Structures Tutorial (video).", url: "https://www.youtube.com/watch?v=8hly31xKli0" }
+        { titulo: "Aprendo poco a poco. Pilas y colas Estructura de Datos (video en español, aprox. 6 min).", url: "https://www.youtube.com/watch?v=oOPY2ZltNfc" }
     ]
 };

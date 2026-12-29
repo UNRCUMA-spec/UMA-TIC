@@ -171,7 +171,13 @@ input[type=range]{width:100%;accent-color:var(--vino);height:34px;margin:2px 0}
 @media(max-width:560px){.dd-fila{grid-template-columns:1fr}.dd-cab{flex-direction:column;align-items:flex-start}}
 </style>
 <style>.ref{padding-left:2em;text-indent:-2em;margin:0 0 10px}.ref a{word-break:break-all}</style>
-</head>
+<style>
+.rq{margin-top:18px}.rq h3{font-size:1.05rem;margin:0 0 6px;color:#1e293b}.rq .rqn{display:inline-block;background:#fbf1d4;border:1px solid #b8860b;color:#1e293b;border-radius:999px;padding:2px 10px;font-size:.8rem;font-weight:bold;margin-bottom:8px}
+.rq .rqq{border:2px solid #e2e8f0;border-radius:14px;padding:14px;margin:12px 0;background:#fff}.rq .rqo{display:grid;gap:8px;grid-template-columns:1fr 1fr}
+.rq .rqo button{font:inherit;text-align:left;padding:10px 12px;background:#f1f5f9;color:#1e293b;border:2px solid #cbd5e1;border-radius:10px;cursor:pointer;margin:0;font-weight:normal}
+.rq .rqo button:hover{background:#fbf1d4;border-color:#b8860b}.rq .rqo button.ok{background:#e7f6ec;border-color:#15803d}.rq .rqo button.no{background:#fdecec;border-color:#b91c1c}
+.rq .rqf{margin:10px 0 0;font-size:.95rem}.rq .rqf.ok{color:#166534}.rq .rqf.no{color:#991b1b}@media(max-width:700px){.rq .rqo{grid-template-columns:1fr}}
+</style></head>
 <body>
 <main class="wrap">
 
@@ -181,21 +187,12 @@ input[type=range]{width:100%;accent-color:var(--vino);height:34px;margin:2px 0}
   <p>Conoce los modelos de ingresos digitales y aprende a reconocer cuál usa cada aplicación.</p>
 </header>
 
-<section class="panel">
-  <h2>1. Cinco modelos de ingresos</h2>
-  <p>Un <b>modelo de ingresos</b> es la forma en que una empresa gana dinero con su producto o servicio. Muchas apps son gratis de descargar, pero eso no significa que no cobren: el dinero llega por otro camino.</p>
-  <div class="modelos">
-    <article><h3>Suscripción</h3><p>El usuario paga una cuota recurrente por seguir usando el servicio.</p><p class="ej">Ejemplo: Amazon Prime.</p></article>
-    <article><h3>Freemium</h3><p>Hay una versión gratuita básica y se cobra por las funciones premium.</p><p class="ej">Ejemplos: Dropbox, LinkedIn.</p></article>
-    <article><h3>Publicidad</h3><p>El contenido es gratis para el usuario y gana dinero de las empresas que pagan por anunciarse.</p><p class="ej">Ejemplo: Facebook.</p></article>
-    <article><h3>Comisión</h3><p>La plataforma conecta a compradores y vendedores y cobra una tarifa por cada transacción.</p><p class="ej">Ejemplos: Airbnb, Uber.</p></article>
-    <article><h3>Pago único</h3><p>Se vende un producto digital y el usuario paga una sola vez por él.</p><p class="ej">Ejemplo: iTunes Store.</p></article>
-  </div>
-  <p class="consejo" style="margin-top:14px">En la práctica, muchas apps <b>combinan varios modelos</b>. En esta cápsula se usa el modelo principal de cada ejemplo.</p>
-</section>
 
+
+
+<section class="panel"><h2>Vamos a practicar</h2><p>Vamos a practicar con los siguientes ejercicios. Resuélvelos en el orden que prefieras y revisa la retroalimentación de cada uno para saber qué reforzar.</p></section>
 <section class="panel">
-  <h2>2. Pruébalo: la calculadora freemium</h2>
+  <h2>Ejercicio 1. La calculadora freemium</h2>
   <p>En el modelo freemium casi todos los usuarios usan la versión gratis y solo una parte paga. Mueve los controles y mira cuánto ingresa. <b>Los valores son inventados para practicar.</b></p>
   <div class="rango">
     <label for="usuarios"><span>Usuarios de la app</span><output id="usuariosOut" for="usuarios">10,000</output></label>
@@ -218,7 +215,7 @@ input[type=range]{width:100%;accent-color:var(--vino);height:34px;margin:2px 0}
 </section>
 
 <section class="panel">
-  <h2>3. Clasifica la app</h2>
+  <h2>Ejercicio 2. Clasifica la app</h2>
   <p>Elige cuál es el modelo de ingresos principal de cada ejemplo.</p>
   <div id="apps" class="apps"></div>
   <p id="puntaje" class="final" aria-live="polite"></p>
@@ -229,7 +226,7 @@ input[type=range]{width:100%;accent-color:var(--vino);height:34px;margin:2px 0}
     <div class="dd-cab">
       <div>
         <p class="etiqueta tag">PON A PRUEBA LO APRENDIDO</p>
-        <h2 id="dd-titulo">4. Arrastra la respuesta de cada pregunta</h2>
+        <h2 id="dd-titulo">Ejercicio 3. Arrastra la respuesta de cada pregunta</h2>
       </div>
       <span id="dd-progreso" class="dd-progreso">Colocadas 0 de 0</span>
     </div>
@@ -245,8 +242,9 @@ input[type=range]{width:100%;accent-color:var(--vino);height:34px;margin:2px 0}
     <div id="dd-estado" class="dd-estado" aria-live="polite"></div>
   </section>
 
-<section class="panel"><h2>Referencias</h2><p class="ref">Raisinghani, M. S. (2025). <i>Foundations of information systems</i>. OpenStax. <a href="https://openstax.org/books/foundations-information-systems/pages/2-3-digital-business-models" target="_blank" rel="noopener">https://openstax.org/books/foundations-information-systems/pages/2-3-digital-business-models</a></p><p class="ref">Shopify en español. (2025, 3 de diciembre). <i>Modelos de ingresos: cómo elegir el mejor para tu negocio</i>. Shopify. <a href="https://www.shopify.com/es/blog/modelos-de-ingresos" target="_blank" rel="noopener">https://www.shopify.com/es/blog/modelos-de-ingresos</a></p></section>
-<footer><b>Recuerda:</b> gratis para el usuario no significa gratis para la empresa. Cada modelo responde a la pregunta «¿quién paga y por qué?».</footer>
+
+<section class="panel rq"><h2>Ejercicio 4. Preguntas de repaso</h2><p style="color:#475569">Elige la opción correcta en cada pregunta y lee la retroalimentación.</p><div id="rq-lista"></div></section>
+<footer>Cápsula UMA-TIC · UNRC</footer>
 
 </main>
 
@@ -514,5 +512,14 @@ const DD_FRASES = ["¡Excelente trabajo! Colocaste todas las respuestas correcta
   pintar();
 })();
 </script>
-</body>
+<script>
+(function(){const Q=[{"pregunta": "Una app cobra una cuota mensual por usar todo su contenido. ¿Qué modelo usa?", "opciones": ["Comisión", "Suscripción", "Pago único", "Publicidad"], "respuestaCorrecta": 1, "retroalimentacionCorrecta": "Correcto: una cuota recurrente por acceso continuo es suscripción.", "retroalimentacionIncorrecta": "Una cuota que se repite cada periodo a cambio de acceso es el rasgo de la suscripción."}, {"pregunta": "Una app es gratis, pero algunas funciones avanzadas son de pago. ¿Qué modelo es?", "opciones": ["Comisión", "Freemium", "Pago único", "Suscripción"], "respuestaCorrecta": 1, "retroalimentacionCorrecta": "Correcto: la versión básica gratuita atrae usuarios y las funciones premium generan ingresos.", "retroalimentacionIncorrecta": "Gratis con funciones avanzadas de pago es freemium."}, {"pregunta": "Una plataforma de transporte se queda con un porcentaje de cada viaje. ¿Qué modelo usa?", "opciones": ["Suscripción", "Freemium", "Pago único", "Comisión"], "respuestaCorrecta": 3, "retroalimentacionCorrecta": "Correcto: cobra una parte de cada transacción entre dos partes (Raisinghani, 2025).", "retroalimentacionIncorrecta": "Cuando la plataforma cobra un porcentaje de cada transacción, el modelo es comisión."}, {"pregunta": "Una red social es gratuita para quien la usa, y las empresas pagan por mostrar anuncios. ¿Qué modelo es?", "opciones": ["Publicidad", "Freemium", "Suscripción", "Pago único"], "respuestaCorrecta": 0, "retroalimentacionCorrecta": "Correcto: los ingresos vienen de los anunciantes, no de los usuarios.", "retroalimentacionIncorrecta": "Si quien paga es el anunciante y no el usuario, el modelo es publicidad."}, {"pregunta": "Una persona paga una sola vez por descargar una app y la usa sin más cobros. ¿Qué modelo es?", "opciones": ["Comisión", "Suscripción", "Publicidad", "Pago único"], "respuestaCorrecta": 3, "retroalimentacionCorrecta": "Correcto: se cobra una sola vez al comprar el producto.", "retroalimentacionIncorrecta": "Una sola compra sin cobros recurrentes es pago único."}],box=document.getElementById('rq-lista');
+Q.forEach((q,i)=>{const d=document.createElement('div');d.className='rqq';
+ d.innerHTML='<span class="rqn">Pregunta '+(i+1)+' de '+Q.length+'</span><p style="margin:0 0 10px;font-weight:bold"></p><div class="rqo"></div><p class="rqf" role="status" aria-live="polite" hidden></p>';
+ d.querySelector('p').textContent=q.pregunta;const o=d.querySelector('.rqo'),f=d.querySelector('.rqf');
+ q.opciones.forEach((t,j)=>{const b=document.createElement('button');b.type='button';b.textContent=t;
+  b.addEventListener('click',()=>{const ok=j===q.respuestaCorrecta;o.querySelectorAll('button').forEach(x=>x.classList.remove('ok','no'));b.classList.add(ok?'ok':'no');
+   f.textContent=ok?q.retroalimentacionCorrecta:q.retroalimentacionIncorrecta;f.className='rqf '+(ok?'ok':'no');f.hidden=false});o.appendChild(b)});
+ box.appendChild(d)});})();
+</script></body>
 </html>

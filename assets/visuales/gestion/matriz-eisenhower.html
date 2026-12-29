@@ -185,7 +185,13 @@ input[type=range]{width:100%;accent-color:var(--vino);height:34px;margin:2px 0}
 @media(max-width:560px){.dd-fila{grid-template-columns:1fr}.dd-cab{flex-direction:column;align-items:flex-start}}
 </style>
 <style>.ref{padding-left:2em;text-indent:-2em;margin:0 0 10px}.ref a{word-break:break-all}</style>
-</head>
+<style>
+.rq{margin-top:18px}.rq h3{font-size:1.05rem;margin:0 0 6px;color:#1e293b}.rq .rqn{display:inline-block;background:#fbf1d4;border:1px solid #b8860b;color:#1e293b;border-radius:999px;padding:2px 10px;font-size:.8rem;font-weight:bold;margin-bottom:8px}
+.rq .rqq{border:2px solid #e2e8f0;border-radius:14px;padding:14px;margin:12px 0;background:#fff}.rq .rqo{display:grid;gap:8px;grid-template-columns:1fr 1fr}
+.rq .rqo button{font:inherit;text-align:left;padding:10px 12px;background:#f1f5f9;color:#1e293b;border:2px solid #cbd5e1;border-radius:10px;cursor:pointer;margin:0;font-weight:normal}
+.rq .rqo button:hover{background:#fbf1d4;border-color:#b8860b}.rq .rqo button.ok{background:#e7f6ec;border-color:#15803d}.rq .rqo button.no{background:#fdecec;border-color:#b91c1c}
+.rq .rqf{margin:10px 0 0;font-size:.95rem}.rq .rqf.ok{color:#166534}.rq .rqf.no{color:#991b1b}@media(max-width:700px){.rq .rqo{grid-template-columns:1fr}}
+</style></head>
 <body>
 <main class="wrap">
 
@@ -195,22 +201,12 @@ input[type=range]{width:100%;accent-color:var(--vino);height:34px;margin:2px 0}
   <p>Aprende a priorizar tus tareas separando lo urgente de lo importante.</p>
 </header>
 
-<section class="panel">
-  <h2>1. Urgente no es lo mismo que importante</h2>
-  <p>Lo <b>urgente</b> exige acción inmediata y tiene consecuencias claras si se espera. Lo <b>importante</b> acerca a tus metas a largo plazo y puede no pedir atención inmediata. La matriz cruza las dos ideas y deja cuatro cuadrantes, cada uno con una acción.</p>
-  <div class="ejes"><span>URGENTE</span><span>NO URGENTE</span></div>
-  <div class="matriz">
-      <div class="q q1"><h3>Urgente e importante</h3><p class="acc">HACER PRIMERO</p><p>Actúa ya. Tiene fecha límite cercana y consecuencias claras.</p></div>
-      <div class="q q2"><h3>Importante, no urgente</h3><p class="acc">PROGRAMAR</p><p>Reserva un día y una hora para hacerla. Aquí están tus metas a largo plazo.</p></div>
-      <div class="q q3"><h3>Urgente, no importante</h3><p class="acc">DELEGAR</p><p>Pásala a otra persona si se puede, o resuélvela rápido sin dedicarle mucho tiempo.</p></div>
-      <div class="q"><h3>Ni urgente ni importante</h3><p class="acc">ELIMINAR</p><p>Quítala de la lista o déjala para el final.</p></div>
-    </div>
-  
-  <p class="consejo" style="margin-top:14px">Un mismo asunto puede cambiar de cuadrante según tu situación. Por eso la matriz sirve para decidir, no para memorizar respuestas.</p>
-</section>
 
+
+
+<section class="panel"><h2>Vamos a practicar</h2><p>Vamos a practicar con los siguientes ejercicios. Resuélvelos en el orden que prefieras y revisa la retroalimentación de cada uno para saber qué reforzar.</p></section>
 <section class="panel">
-  <h2>2. Clasifica la tarea</h2>
+  <h2>Ejercicio 1. Clasifica la tarea</h2>
   <p>Elige en qué cuadrante pondrías cada tarea de un estudiante.</p>
   <div id="tareas" class="tareas"></div>
   <p id="puntaje" class="final" aria-live="polite"></p>
@@ -218,7 +214,7 @@ input[type=range]{width:100%;accent-color:var(--vino);height:34px;margin:2px 0}
 </section>
 
 <section class="panel">
-  <h2>3. Arma tu propia matriz</h2>
+  <h2>Ejercicio 2. Arma tu propia matriz</h2>
   <p>Escribe una tarea tuya y marca si es urgente y si es importante. Se colocará en su cuadrante.</p>
   <form id="form" class="agregar" novalidate>
     <label for="nombre">Tarea</label>
@@ -246,7 +242,7 @@ input[type=range]{width:100%;accent-color:var(--vino);height:34px;margin:2px 0}
     <div class="dd-cab">
       <div>
         <p class="etiqueta tag">PON A PRUEBA LO APRENDIDO</p>
-        <h2 id="dd-titulo">4. Arrastra la respuesta de cada pregunta</h2>
+        <h2 id="dd-titulo">Ejercicio 3. Arrastra la respuesta de cada pregunta</h2>
       </div>
       <span id="dd-progreso" class="dd-progreso">Colocadas 0 de 0</span>
     </div>
@@ -262,8 +258,9 @@ input[type=range]{width:100%;accent-color:var(--vino);height:34px;margin:2px 0}
     <div id="dd-estado" class="dd-estado" aria-live="polite"></div>
   </section>
 
-<section class="panel"><h2>Referencias</h2><p class="ref">TechTarget. (s. f.). <i>Eisenhower matrix</i>. <a href="https://www.techtarget.com/whatis/definition/Eisenhower-Matrix" target="_blank" rel="noopener">https://www.techtarget.com/whatis/definition/Eisenhower-Matrix</a></p><p class="ref">Tronier, R. (2026, 9 de julio). <i>The Eisenhower matrix: How to prioritize your to-do list [2026]</i>. Asana. <a href="https://asana.com/resources/eisenhower-matrix" target="_blank" rel="noopener">https://asana.com/resources/eisenhower-matrix</a></p></section>
-<footer><b>Recuerda:</b> lo urgente llama tu atención; lo importante construye tus metas. Primero decide, luego actúa.</footer>
+
+<section class="panel rq"><h2>Ejercicio 4. Preguntas de repaso</h2><p style="color:#475569">Elige la opción correcta en cada pregunta y lee la retroalimentación.</p><div id="rq-lista"></div></section>
+<footer>Cápsula UMA-TIC · UNRC</footer>
 
 </main>
 
@@ -531,5 +528,14 @@ const DD_FRASES = ["¡Excelente trabajo! Colocaste todas las respuestas correcta
   pintar();
 })();
 </script>
-</body>
+<script>
+(function(){const Q=[{"pregunta": "¿Qué dos criterios usa la matriz de Eisenhower para clasificar tareas?", "opciones": ["Dificultad y duración", "Urgencia e importancia", "Prioridad y color", "Costo y tiempo"], "respuestaCorrecta": 1, "retroalimentacionCorrecta": "Correcto: la matriz cruza lo urgente con lo importante.", "retroalimentacionIncorrecta": "La matriz clasifica con dos preguntas: ¿es urgente? y ¿es importante?"}, {"pregunta": "Una tarea es urgente e importante. ¿Qué se hace con ella?", "opciones": ["Delegarla", "Programarla para después", "Eliminarla", "Hacerla primero"], "respuestaCorrecta": 3, "retroalimentacionCorrecta": "Correcto: lo urgente e importante se atiende de inmediato.", "retroalimentacionIncorrecta": "Si es urgente e importante, se hace primero."}, {"pregunta": "Una tarea es importante pero no urgente. ¿Qué se hace?", "opciones": ["Hacerla ya", "Eliminarla", "Programarla", "Delegarla"], "respuestaCorrecta": 2, "retroalimentacionCorrecta": "Correcto: se agenda una fecha para hacerla con calma.", "retroalimentacionIncorrecta": "Lo importante que no es urgente se programa."}, {"pregunta": "Una tarea es urgente pero poco importante. ¿Qué se hace?", "opciones": ["Eliminarla", "Delegarla", "Programarla", "Hacerla primero"], "respuestaCorrecta": 1, "retroalimentacionCorrecta": "Correcto: si otra persona puede hacerla, se delega.", "retroalimentacionIncorrecta": "Lo urgente poco importante se delega."}, {"pregunta": "Una tarea no es urgente ni importante. ¿Qué se hace?", "opciones": ["Delegarla", "Eliminarla", "Hacerla primero", "Programarla"], "respuestaCorrecta": 1, "retroalimentacionCorrecta": "Correcto: lo que no aporta ni apremia se elimina de la lista.", "retroalimentacionIncorrecta": "Lo que no es urgente ni importante se elimina."}],box=document.getElementById('rq-lista');
+Q.forEach((q,i)=>{const d=document.createElement('div');d.className='rqq';
+ d.innerHTML='<span class="rqn">Pregunta '+(i+1)+' de '+Q.length+'</span><p style="margin:0 0 10px;font-weight:bold"></p><div class="rqo"></div><p class="rqf" role="status" aria-live="polite" hidden></p>';
+ d.querySelector('p').textContent=q.pregunta;const o=d.querySelector('.rqo'),f=d.querySelector('.rqf');
+ q.opciones.forEach((t,j)=>{const b=document.createElement('button');b.type='button';b.textContent=t;
+  b.addEventListener('click',()=>{const ok=j===q.respuestaCorrecta;o.querySelectorAll('button').forEach(x=>x.classList.remove('ok','no'));b.classList.add(ok?'ok':'no');
+   f.textContent=ok?q.retroalimentacionCorrecta:q.retroalimentacionIncorrecta;f.className='rqf '+(ok?'ok':'no');f.hidden=false});o.appendChild(b)});
+ box.appendChild(d)});})();
+</script></body>
 </html>

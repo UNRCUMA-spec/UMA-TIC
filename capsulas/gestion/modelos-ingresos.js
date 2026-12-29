@@ -11,7 +11,7 @@ export default {
         "Freemium",
         "Aplicaciones"
     ],
-    "explicacion": "Una app puede ser gratuita para quien la descarga y aun así ser un negocio. La diferencia está en su modelo de ingresos, es decir, en la forma en que la empresa obtiene dinero con su producto o servicio.<br><br>La cápsula describe cinco modelos: suscripción, freemium, publicidad, comisión y pago único. Cada uno se explica con ejemplos de apps conocidas. Incluye un cálculo de ingresos con un modelo freemium y una actividad para clasificar apps reales.<br><br>Cierra con un ejercicio de arrastrar y soltar. Se relaciona con Economía Digital y con Aplicaciones y su Impacto Comercial, y ayuda a analizar cómo se sostiene económicamente un producto digital.",
+    "explicacion": "Una app puede ser gratuita para quien la descarga y aun así ser un negocio. La diferencia está en su <b>modelo de ingresos</b>, es decir, en la forma en que la empresa obtiene dinero con su producto o servicio. Gratis para el usuario no significa gratis para la empresa: cada modelo responde a la pregunta «¿quién paga y por qué?».<br><br>Hay cinco modelos frecuentes. En la <b>suscripción</b>, el usuario paga una cuota recurrente por seguir usando el servicio (Amazon Prime). En el <b>freemium</b> hay una versión gratuita básica y se cobra por las funciones premium (Dropbox, LinkedIn). En la <b>publicidad</b>, el contenido es gratis para el usuario y la empresa gana dinero de quienes pagan por anunciarse (Facebook). En la <b>comisión</b>, la plataforma conecta a compradores y vendedores y cobra una tarifa por cada transacción (Airbnb, Uber). En el <b>pago único</b>, el usuario paga una sola vez por un producto digital (iTunes Store).<br><br>En la práctica, muchas apps combinan varios modelos; para analizarlas se toma el modelo principal de cada ejemplo. En el modelo freemium casi todos los usuarios usan la versión gratis y solo una parte paga, así que el ingreso depende del número de usuarios, del porcentaje que paga y del precio de la versión premium.<br><br>Este tema se relaciona con Economía Digital y con Aplicaciones y su Impacto Comercial, y ayuda a analizar cómo se sostiene económicamente un producto digital.",
     "recursoHtml": "<img src=\"assets/visuales/gestion/modelosingresos.png\" alt=\"Infografía sobre los modelos de ingresos digitales\" class=\"w-full rounded-xl border border-slate-200\">",
     "quiz": [
         {
@@ -91,17 +91,41 @@ export default {
 
     practicaUrl: "assets/visuales/gestion/modelos-ingresos.html",
 
-    // Coloca el botón de la práctica interactiva justo después del ejercicio (sección 3).
+    // Sustituye el bloque de preguntas por el acceso a la pantalla de ejercicios:
+    // todas las actividades (preguntas de repaso y práctica interactiva) viven allí.
     activar(contenedor) {
-        const ejercicio = contenedor.querySelector('.practice-question')?.closest('.space-y-3, section');
-        if (!ejercicio || contenedor.querySelector('[data-practica-interactiva]')) return;
+        const bloque = contenedor.querySelector('.practice-question')?.closest('#capsula-preguntas, .space-y-3, section');
+        if (!bloque || contenedor.querySelector('[data-practica-interactiva]')) return;
+        const texto = 'Pon a prueba lo aprendido en la pantalla de ejercicios: ahí están las actividades interactivas y las preguntas de repaso con retroalimentación.';
         const enlace = document.createElement('a');
         enlace.href = this.practicaUrl;
         enlace.target = '_blank';
         enlace.rel = 'noopener';
         enlace.dataset.practicaInteractiva = '';
-        enlace.className = 'mt-4 inline-block rounded-lg px-4 py-2 text-sm font-semibold text-white bg-slate-800 hover:bg-slate-900';
-        enlace.textContent = 'Abrir la práctica interactiva';
-        ejercicio.insertAdjacentElement('afterend', enlace);
+        enlace.textContent = 'Ir a los ejercicios';
+        if (bloque.id === 'capsula-preguntas') {
+            // Vista rediseñada: conserva el encabezado de sección.
+            bloque.innerHTML = `
+                <div class="capsule-section-heading">
+                    <span class="capsule-section-number">03</span>
+                    <div>
+                        <p class="text-xs font-bold uppercase tracking-[0.16em] text-vino-700">Practica lo aprendido</p>
+                        <h2 class="mt-1 text-xl font-bold text-slate-900 sm:text-2xl">Ejercicios</h2>
+                    </div>
+                </div>
+                <div class="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm"><p class="text-sm leading-relaxed text-slate-700">${texto}</p></div>`;
+            enlace.className = 'mt-4 inline-block rounded-lg px-4 py-2 text-sm font-semibold text-white bg-slate-800 hover:bg-slate-900';
+            bloque.querySelector('div.rounded-2xl').appendChild(enlace);
+        } else {
+            // Vista anterior.
+            bloque.innerHTML = `
+                <h3 class="text-base font-bold text-vino-900 flex items-center">
+                    <span class="bg-vino-800 text-white rounded-full w-6 h-6 inline-flex items-center justify-center text-xs mr-2">3</span>
+                    Ejercicios
+                </h3>
+                <div class="pl-8 space-y-3"><p class="text-sm text-slate-700 leading-relaxed">${texto}</p></div>`;
+            enlace.className = 'mt-2 ml-8 inline-block rounded-lg px-4 py-2 text-sm font-semibold text-white bg-slate-800 hover:bg-slate-900';
+            bloque.appendChild(enlace);
+        }
     }
 };
