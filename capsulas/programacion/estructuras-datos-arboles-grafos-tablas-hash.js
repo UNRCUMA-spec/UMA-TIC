@@ -2,6 +2,9 @@ export default {
     orden: 23,
     vista: 'redisenada',
     titulo: "Árboles, grafos y tablas hash",
+    imagenPortada: "assets/images/portadas/portada-estructuras-arboles-grafos-hash.svg",
+    mostrarPortadaCatalogo: true,
+    imagenAlt: "Ilustración de un árbol jerárquico, un grafo y una tabla hash clave-valor.",
     area: "Programación y desarrollo de software",
     duracion: "10 a 15 minutos",
     nivel: "Intermedio",
@@ -41,6 +44,12 @@ export default {
     },
     descripcionRecurso: "Relaciones jerárquicas, de grafo y clave-valor.",
     recursoHtml: `
+        <figure class="overflow-hidden rounded-xl border border-slate-200 bg-white">
+            <img src="assets/images/portadas/portada-estructuras-arboles-grafos-hash.svg"
+             alt="Ilustración de un árbol, un grafo y una tabla hash"
+             class="w-full">
+            <figcaption class="px-4 pb-4 text-sm text-slate-600">Cada estructura representa relaciones diferentes: jerarquía, conectividad general y asociación clave-valor.</figcaption>
+        </figure>
         <div class="grid gap-4 lg:grid-cols-3">
             <section class="rounded-xl border border-amber-200 bg-amber-50 p-4">
                 <h4 class="font-bold text-amber-950">Árbol</h4>
@@ -56,8 +65,8 @@ export default {
             </section>
         </div>
     `,
-    videoId: "RBSGKlAvoiM",
-    videoTitulo: "Data Structures Easy to Advanced Course — freeCodeCamp",
+    videoId: "rM-Iv7uQyII",
+    videoTitulo: "ESTRUCTURAS DE DATOS AVANZADAS: TABLAS HASH, ÁRBOLES Y GRAFOS — FERNANDOSCO (video en español, aprox. 10 min)",
     ejercicioPregunta: "¿Cuál afirmación describe mejor una tabla hash?",
     opciones: [
         "A) Siempre mantiene las claves en orden.",
@@ -106,6 +115,8 @@ export default {
         { titulo: "Cormen et al. Introduction to Algorithms: árboles y grafos.", url: "https://mitpress.mit.edu/9780262046305/introduction-to-algorithms/" },
         { titulo: "GeeksforGeeks. Hashing.", url: "https://www.geeksforgeeks.org/dsa/hashing-data-structure/" },
         { titulo: "MDN Web Docs. Map.", url: "https://developer.mozilla.org/es/docs/Web/JavaScript/Reference/Global_Objects/Map" },
-        { titulo: "freeCodeCamp. Data Structures Easy to Advanced Course (video).", url: "https://www.youtube.com/watch?v=RBSGKlAvoiM" }
+        { titulo: "FERNANDOSCO. ESTRUCTURAS DE DATOS AVANZADAS: TABLAS HASH, ARBOLES Y GRAFOS (video en español, aprox. 10 min).", url: "https://www.youtube.com/watch?v=rM-Iv7uQyII" },
+        { titulo: "GRAFOS en 5 minutos: ¿Qué es un grafo? (video complementario, aprox. 4 min).", url: "https://www.youtube.com/watch?v=_A9EpjnmZz4" },
+        { titulo: "¿Qué son las TABLAS de HASH? (video complementario, aprox. 5 min).", url: "https://www.youtube.com/watch?v=LluB6jU-SwY" }
     ]
 };
