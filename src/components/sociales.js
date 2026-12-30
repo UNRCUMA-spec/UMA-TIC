@@ -100,6 +100,17 @@ document.querySelectorAll('form[data-quiz]').forEach(form => {
     }
     answer.insertAdjacentElement('afterend', bank);
 
+    const feedback = group.querySelector('[role="status"]');
+    function updateOptionFeedback(piece) {
+      if (!feedback || !piece) return;
+      const correct = piece.dataset.correct === 'true';
+      const explanation = group.dataset.explanation || '';
+      feedback.textContent = `Tu respuesta: ${piece.textContent.trim()}. ${correct ? 'Correcto.' : 'Incorrecto.'} ${explanation}`;
+    }
+    function clearOptionFeedback() {
+      if (feedback) feedback.textContent = '';
+    }
+
     let selectedPiece = null;
     function clearSelection() {
       if (selectedPiece) selectedPiece.classList.remove('is-selected');
@@ -111,6 +122,7 @@ document.querySelectorAll('form[data-quiz]').forEach(form => {
       answer.textContent = 'Suelta aquí tu respuesta';
       answer.dataset.answered = 'false';
       answer.setAttribute('aria-label', 'Zona de respuesta. Selecciona una opción y activa esta zona para colocarla.');
+      clearOptionFeedback();
     }
     function placePiece(piece) {
       const existing = answer.querySelector('[data-option-id]');
@@ -120,6 +132,7 @@ document.querySelectorAll('form[data-quiz]').forEach(form => {
       answer.classList.add('has-piece');
       answer.dataset.answered = 'true';
       answer.setAttribute('aria-label', `Respuesta seleccionada: ${piece.textContent}. Activa para quitarla.`);
+      updateOptionFeedback(piece);
       clearSelection();
     }
 
@@ -134,6 +147,7 @@ document.querySelectorAll('form[data-quiz]').forEach(form => {
         clearSelection();
         selectedPiece = piece;
         piece.classList.add('is-selected');
+        updateOptionFeedback(piece);
       });
       piece.addEventListener('dragstart', event => {
         clearSelection();
@@ -187,8 +201,14 @@ document.querySelectorAll('form[data-quiz]').forEach(form => {
       const feedback = group.querySelector('[role="status"]');
       const correct = Boolean(chosen && chosen.dataset.correct === 'true');
       if (correct) score++;
-      const prefix = correct ? 'Correcto. ' : 'Revisa tu respuesta. ';
-      if (feedback) feedback.textContent = prefix + group.dataset.explanation;
+      if (chosen) {
+        const explanation = group.dataset.explanation || '';
+        if (feedback) {
+          feedback.textContent = `Tu respuesta: ${chosen.textContent.trim()}. ${correct ? 'Correcto.' : 'Incorrecto.'} ${explanation}`;
+        }
+      } else if (feedback) {
+        feedback.textContent = `No seleccionaste una respuesta. ${group.dataset.explanation || ''}`;
+      }
     });
 
     const result = form.querySelector('[data-result]');
@@ -367,18 +387,22 @@ document.querySelectorAll('[data-matching]').forEach(matching => {
     }
 
     let correctCount = 0;
+    const rowFeedback = [];
     rows.forEach(row => {
       const slot = row.querySelector('[data-match-slot]');
       const piece = slot.querySelector('[data-option-id]');
       const correct = piece.dataset.matchValue === slot.dataset.match;
       slot.classList.remove('is-correct', 'is-wrong');
       slot.classList.add(correct ? 'is-correct' : 'is-wrong');
+      const prompt = row.querySelector('span')?.textContent.trim() || 'Situación';
+      rowFeedback.push(`${prompt}: ${correct ? 'Correcto.' : 'Incorrecto.'}`);
       if (correct) correctCount++;
     });
 
+    const explanation = matching.dataset.explanation || '';
     feedback.textContent = correctCount === rows.length
-      ? `Correcto. Elegiste el formato adecuado en las ${rows.length} situaciones.`
-      : `Obtienes ${correctCount} de ${rows.length} respuestas correctas. Revisa las opciones marcadas en rojo.`;
+      ? `Correcto. Elegiste el formato adecuado en las ${rows.length} situaciones. ${rowFeedback.join(' ')} ${explanation}`
+      : `Obtienes ${correctCount} de ${rows.length} respuestas correctas. Revisa las opciones marcadas en rojo. ${rowFeedback.join(' ')} ${explanation}`;
   });
 
   resetButton.addEventListener('click', () => {
@@ -505,13 +529,20 @@ document.querySelectorAll('[data-puzzle]').forEach(puzzle => {
         return;
       }
 
-      const correct = slots.every(slot => {
+      const slotResults = slots.map((slot, index) => {
+        const piece = slot.querySelector('[data-piece]');
+        const correct = Boolean(piece && piece.dataset.piece === slot.dataset.correct);
+        return `Elemento ${index + 1}: ${correct ? 'correcto.' : `incorrecto; debía ir «${slot.dataset.placeholder}».`}`;
+      });
+      const correct = slotResults.every((_, index) => {
+        const slot = slots[index];
         const piece = slot.querySelector('[data-piece]');
         return piece && piece.dataset.piece === slot.dataset.correct;
       });
 
+      const explanation = puzzle.dataset.explanation || '';
       feedback.textContent = correct
-        ? 'Correcto. Las piezas forman la secuencia adecuada.'
-        : 'No todavía. Observa el orden y vuelve a intentarlo.';
+        ? `Correcto. Las piezas forman la secuencia adecuada. ${slotResults.join(' ')} ${explanation}`
+        : `No todavía. Observa el orden y vuelve a intentarlo. ${slotResults.join(' ')} ${explanation}`;
     });
 });
