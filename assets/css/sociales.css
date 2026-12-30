@@ -269,6 +269,17 @@ body:not(.page-conceptos-genero) .note:nth-child(3n) {
   margin: 12px auto;
 }
 
+.visual-figure iframe {
+  display: block;
+  width: 100%;
+  max-width: 960px;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  margin: 12px auto;
+  border: 0;
+  border-radius: 10px;
+}
+
 .visual-figure figcaption {
   margin-top: 12px;
   padding: 14px 18px;
