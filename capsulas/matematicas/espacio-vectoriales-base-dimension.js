@@ -38,6 +38,16 @@ export default {
     </p>
     <p>
       Una <span class="bg-amber-100 text-amber-900 font-semibold px-1.5 py-0.5 rounded border border-amber-300">base</span> combina <span class="bg-cyan-100 text-cyan-900 font-semibold px-1.5 py-0.5 rounded border border-cyan-300">independencia lineal</span> con generación del espacio, y el número de vectores de esa base define la <strong class="text-cyan-800">dimensión</strong>. Revisa los acordeones y completa los 5 ejercicios interactivos:
+    "Subespacios"
+  ],
+  competenciaTemaCentral: "Álgebra / Estructura de espacio vectorial, combinación lineal, base y dimensión",
+  objetivoAprendizaje: "Identificar cuándo un conjunto de vectores forma una base de un espacio vectorial y determinar su dimensión en un lapso de 12 minutos.",
+  explicacion: `<div class="bg-gradient-to-r from-fuchsia-50 via-violet-50 to-amber-50 p-4 rounded-xl border-2 border-violet-300 text-slate-700 text-xs sm:text-sm leading-relaxed space-y-2 shadow-sm">
+    <p>
+      Un <strong class="text-fuchsia-800">espacio vectorial</strong> es un conjunto cerrado bajo suma de vectores y multiplicación por escalares que cumple axiomas de estructura algebraica.
+    </p>
+    <p>
+      Una <span class="bg-amber-100 text-amber-900 font-semibold px-1.5 py-0.5 rounded border border-amber-300">base</span> combina independencia lineal con generación del espacio, y el número de vectores de esa base define la <strong class="text-cyan-800">dimensión</strong>.
     </p>
   </div>`,
   tipoRecursoVisual: "Video Breve YouTube",
@@ -45,6 +55,7 @@ export default {
   videoTitulo: "BASE DE UN ESPACIO VECTORIAL - MÉTODO PARA OBTENER BASES - ÁLGEBRA LINEAL",
   urlVideo: "https://www.youtube.com/embed/8W5k6auEQAA",
   recursoHtml: `<div class="bg-gradient-to-br from-fuchsia-50 via-violet-50 to-cyan-50 p-6 rounded-2xl border-2 border-fuchsia-400 space-y-5 shadow-sm">
+  recursoHtml: `<div class="bg-gradient-to-br from-fuchsia-50 via-violet-50 to-cyan-50 p-6 rounded-2xl border-2 border-fuchsia-400 space-y-4 shadow-sm">
   <div class="bg-white/95 p-4 rounded-xl border-2 border-violet-400 shadow-sm text-center space-y-2">
     <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-gradient-to-r from-cyan-50 to-amber-50 border border-amber-300">
       <span class="w-2 h-2 rounded-full bg-fuchsia-600"></span>
@@ -57,8 +68,19 @@ export default {
       Comprende cómo se construye una base a partir de vectores generadores o independientes y cómo hallar la dimensión.
     </p>
   </div>
-
   <!-- TEORÍA EN ACORDEONES (SIN VIDEO DUPLICADO) -->
+  <div class="mt-2 max-w-2xl mx-auto">
+    <div class="relative w-full overflow-hidden rounded-xl border-2 border-violet-300 shadow-sm" style="padding-top: 56.25%;">
+      <iframe
+        src="https://www.youtube.com/embed/8W5k6auEQAA"
+        title="BASE DE UN ESPACIO VECTORIAL - MÉTODO PARA OBTENER BASES - ÁLGEBRA LINEAL"
+        class="absolute top-0 left-0 w-full h-full border-0"
+        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+        referrerpolicy="strict-origin-when-cross-origin"
+        allowfullscreen
+      ></iframe>
+    </div>
+  </div>
   <div class="space-y-2.5 text-left max-w-xl mx-auto">
     <details class="group bg-white rounded-xl border-2 border-violet-300 overflow-hidden shadow-sm" open>
       <summary class="flex items-center justify-between p-3.5 cursor-pointer font-semibold text-sm text-slate-800 hover:bg-fuchsia-50/80 transition-colors list-none">
@@ -71,6 +93,7 @@ export default {
       <div class="p-3.5 pt-2.5 text-xs text-slate-700 border-t-2 border-amber-200 bg-white space-y-2 leading-relaxed">
         <ul class="list-disc pl-4 space-y-1.5">
           <li><strong class="text-fuchsia-800">Linealmente independientes (L.I.):</strong> Ningún vector del conjunto puede escribirse como combinación lineal de los demás; la única solución de <code>c₁v₁ + ... + cₖvₖ = 0</code> es <code>c₁ = ... = cₖ = 0</code>.</li>
+          <li><strong class="text-fuchsia-800">Linealmente independientes (L.I.):</strong> Ningún vector del conjunto puede escribirse como combinación lineal de los demás; la única solución trivial de <code>c₁v₁ + ... + cₖvₖ = 0</code> es <code>c₁ = ... = cₖ = 0</code>.</li>
           <li><strong class="text-violet-800">Conjunto generador:</strong> Todo vector del espacio puede expresarse como combinación lineal de los vectores del conjunto.</li>
         </ul>
       </div>
@@ -93,11 +116,17 @@ export default {
         </div>
         <ul class="list-disc pl-4 space-y-1.5">
           <li><strong class="text-fuchsia-800">Espacio ℝ³:</strong> Tiene dimensión <code>3</code>; su base canónica es <code>{(1,0,0), (0,1,0), (0,0,1)}</code>.</li>
+          Base Canónica y Dimensión
+        </span>
+        <i class="fas fa-chevron-down text-xs text-violet-700 transition-transform duration-200 group-open:rotate-180"></i>
+      </summary>
+      <div class="p-3.5 pt-2.5 text-xs text-slate-700 border-t-2 border-cyan-200 bg-white space-y-2 leading-relaxed">
+        <ul class="list-disc pl-4 space-y-1.5">
+          <li><strong class="text-fuchsia-800">Dimensión de un espacio:</strong> Es la cantidad de vectores que tiene cualquier base de ese espacio; por ejemplo, <code>ℝ³</code> tiene dimensión 3 y su base canónica tiene 3 vectores.</li>
           <li><strong class="text-violet-800">Polinomios de grado ≤ 2 (P₂):</strong> Su base canónica es <code>{1, x, x²}</code>, por lo que <code>dim(P₂) = 3</code>.</li>
         </ul>
       </div>
     </details>
-
     <details class="group bg-white rounded-xl border-2 border-violet-300 overflow-hidden shadow-sm">
       <summary class="flex items-center justify-between p-3.5 cursor-pointer font-semibold text-sm text-slate-800 hover:bg-fuchsia-50/80 transition-colors list-none">
         <span class="flex items-center gap-2.5">
@@ -113,7 +142,6 @@ export default {
         </ul>
       </div>
     </details>
-
     <details class="group bg-white rounded-xl border-2 border-violet-300 overflow-hidden shadow-sm">
       <summary class="flex items-center justify-between p-3.5 cursor-pointer font-semibold text-sm text-slate-800 hover:bg-violet-50/80 transition-colors list-none">
         <span class="flex items-center gap-2.5">
@@ -129,13 +157,11 @@ export default {
       </div>
     </details>
   </div>
-
   <!-- 5 EJERCICIOS INTERACTIVOS CON 5 FORMATOS DISTINTOS -->
   <div class="max-w-xl mx-auto space-y-3 pt-2 border-t-2 border-violet-200" data-practica-interactiva="espacios-vectoriales">
     <h4 class="font-bold text-sm text-slate-900 text-center">
       Práctica Interactiva (5 Formas Distintas de Responder)
     </h4>
-
     <!-- 1. Opción múltiple -->
     <div class="bg-white p-3.5 rounded-xl border-2 border-fuchsia-300 shadow-sm space-y-2 text-xs text-slate-700" data-ejercicio="ej1" data-tipo="opcion_multiple">
       <p class="font-bold text-fuchsia-800">1. [Opción múltiple]</p>
@@ -148,7 +174,6 @@ export default {
       </div>
       <p class="practice-answer-feedback text-xs font-semibold"></p>
     </div>
-
     <!-- 2. Arrastrar y soltar / Ordenar pasos -->
     <div class="bg-white p-3.5 rounded-xl border-2 border-violet-300 shadow-sm space-y-2 text-xs text-slate-700" data-ejercicio="ej2" data-tipo="ordenar">
       <p class="font-bold text-violet-800">2. [Ordenar pasos — Arrastrar y soltar]</p>
@@ -161,7 +186,6 @@ export default {
       <button type="button" data-accion="verificar-orden" data-ok="¡Orden correcto (1, 2, 3)!" data-err="Revisa el orden e inténtalo de nuevo." class="px-3 py-1 rounded-lg bg-violet-600 text-white font-semibold hover:bg-violet-700">Verificar orden</button>
       <p class="practice-answer-feedback text-xs font-semibold"></p>
     </div>
-
     <!-- 3. Verdadero o Falso -->
     <div class="bg-white p-3.5 rounded-xl border-2 border-cyan-300 shadow-sm space-y-2 text-xs text-slate-700" data-ejercicio="ej3" data-tipo="verdadero_falso">
       <p class="font-bold text-cyan-800">3. [Verdadero o Falso]</p>
@@ -172,7 +196,6 @@ export default {
       </div>
       <p class="practice-answer-feedback text-xs font-semibold"></p>
     </div>
-
     <!-- 4. Relacionar columnas -->
     <div class="bg-white p-3.5 rounded-xl border-2 border-amber-300 shadow-sm space-y-2 text-xs text-slate-700" data-ejercicio="ej4" data-tipo="relacionar">
       <p class="font-bold text-amber-800">4. [Relacionar columnas]</p>
@@ -209,7 +232,6 @@ export default {
       <button type="button" data-accion="verificar-relacionar" data-ok="¡Excelente! Todas las relaciones coinciden." data-err="Al menos una relación es incorrecta." class="px-3 py-1 rounded-lg bg-amber-500 text-white font-semibold hover:bg-amber-600">Verificar relaciones</button>
       <p class="practice-answer-feedback text-xs font-semibold"></p>
     </div>
-
     <!-- 5. Completar respuesta corta -->
     <div class="bg-white p-3.5 rounded-xl border-2 border-fuchsia-300 shadow-sm space-y-2 text-xs text-slate-700" data-ejercicio="ej5" data-tipo="completar">
       <p class="font-bold text-fuchsia-800">5. [Completar respuesta corta]</p>
@@ -235,6 +257,9 @@ export default {
       "id": "ej1",
       "tipo": "opcion_multiple",
       "pregunta": "1. [Opción múltiple] ¿Qué dos condiciones debe cumplir un conjunto de vectores para ser una base de un espacio vectorial?",
+
+      "pregunta": "¿Qué dos condiciones debe cumplir un conjunto de vectores para ser una base de un espacio vectorial?",
+
       "opciones": [
         "Ser linealmente independientes y generar el espacio",
         "Ser ortogonales y tener norma 1",
@@ -283,6 +308,24 @@ export default {
       "pregunta": "5. [Completar respuesta corta] ¿Cuál es la dimensión del espacio vectorial ℝ³?",
       "placeholder": "Escribe solo el número...",
       "respuestaCorrecta": "3"
+      "pregunta": "¿Cuál es la dimensión del espacio vectorial ℝ³?",
+      "opciones": [
+        "3",
+        "2",
+        "1",
+        "6"
+      ],
+      "respuestaCorrecta": 0
+    },
+    {
+      "pregunta": "¿Qué sucede si un conjunto de vectores incluye el vector cero?",
+      "opciones": [
+        "Es linealmente dependiente",
+        "Forma una base canónica",
+        "Aumenta la dimensión en 1",
+        "Genera solo el origen"
+      ],
+      "respuestaCorrecta": 0
     }
   ],
   quiz: [
@@ -357,4 +400,29 @@ export default {
       "respuestaCorrecta": 0
     }
   ]
+  ],
+  retoPractico: {
+    "tipo": "ordenar",
+    "titulo": "Ordena los pasos para verificar si un conjunto forma una base",
+    "instrucciones": "Ordena el procedimiento lógico para comprobar si un conjunto de vectores es base.",
+    "items": [
+      {
+        "id": "b3",
+        "texto": "Contar el número de vectores independientes para obtener la dimensión."
+      },
+      {
+        "id": "b1",
+        "texto": "Plantear la combinación lineal igualada al vector cero para probar independencia lineal."
+      },
+      {
+        "id": "b2",
+        "texto": "Comprobar que cualquier vector del espacio pueda expresarse como combinación lineal del conjunto."
+      }
+    ],
+    "respuestaCorrecta": [
+      "b1",
+      "b2",
+      "b3"
+    ]
+  }
 };

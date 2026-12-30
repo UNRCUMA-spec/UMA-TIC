@@ -1,0 +1,769 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Cápsula UMA-TIC: IA Generativa, LLMs y Prompt Engineering</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body {
+            font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background-color: #f4f5f9;
+            color: #1e293b;
+        }
+        code, pre {
+            font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+        }
+        .gen-chip {
+            cursor: grab;
+            user-select: none;
+            touch-action: manipulation;
+            transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
+        }
+        .gen-chip:active { cursor: grabbing; }
+        .gen-chip.selected-chip {
+            transform: scale(1.02);
+            box-shadow: 0 0 0 3px #6d28d9;
+            border-color: #6d28d9 !important;
+            background-color: #f5f3ff !important;
+        }
+        .gen-slot {
+            min-height: 54px;
+            transition: background-color 0.2s ease, border-color 0.2s ease;
+        }
+        .gen-slot.drag-over {
+            background-color: #ede9fe !important;
+            border-color: #6d28d9 !important;
+            border-style: solid !important;
+        }
+        .pair-badge.hidden {
+            display: none !important;
+        }
+    </style>
+</head>
+<body class="min-h-screen antialiased">
+    <!-- Barra superior institucional limpia -->
+    <header class="bg-white border-b border-slate-200 px-4 sm:px-6 py-3">
+        <div class="max-w-5xl mx-auto flex items-center justify-between gap-3">
+            <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-xl bg-[#6d28d9] text-white font-extrabold text-sm flex items-center justify-center shrink-0">
+                    UMA
+                </div>
+                <div>
+                    <div class="font-extrabold text-sm sm:text-base text-slate-900">UMA-TIC • UNRC</div>
+                    <div class="text-xs text-slate-500">Inteligencia Artificial • Datos, Sistemas de Información e IA</div>
+                </div>
+            </div>
+            <span class="hidden sm:inline-flex items-center px-3 py-1 rounded-full text-xs font-bold bg-violet-50 text-violet-900 border border-violet-200">
+                Cápsula de Estudio Interactiva
+            </span>
+        </div>
+    </header>
+
+    <main class="max-w-5xl mx-auto px-4 sm:px-6 py-6 sm:py-8 space-y-6">
+        <!-- Portada principal -->
+        <section class="rounded-3xl bg-gradient-to-br from-slate-950 via-violet-950 to-fuchsia-900 text-white p-6 sm:p-8 shadow-lg border border-violet-900/40 grid grid-cols-1 md:grid-cols-12 gap-6 items-center">
+            <div class="md:col-span-8 space-y-3">
+                <div class="flex flex-wrap gap-2">
+                    <span class="px-3 py-1 rounded-full text-xs font-bold bg-white/15 text-violet-100">
+                        IA Generativa y LLMs
+                    </span>
+                    <span class="px-3 py-1 rounded-full text-xs font-bold bg-white/15 text-violet-100">
+                        12 min • Intermedio
+                    </span>
+                </div>
+                <h1 class="text-2xl sm:text-3xl font-extrabold leading-tight tracking-tight">
+                    IA Generativa, Modelos de Lenguaje (LLMs) y Prompt Engineering
+                </h1>
+                <p class="text-sm sm:text-base text-violet-100/90 leading-relaxed">
+                    Comprende cómo funcionan los Transformers, los tokens, la ventana de contexto, las alucinaciones y la arquitectura RAG para diseñar instrucciones claras, verificables y responsables.
+                </p>
+            </div>
+            <div class="md:col-span-4 flex justify-center">
+                <svg viewBox="0 0 260 150" class="w-full max-w-[260px] h-auto" role="img" aria-label="Flujo de Prompt hacia LLM con RAG y respuesta generada">
+                    <rect x="8" y="10" width="244" height="130" rx="14" fill="rgba(15,23,42,0.55)" stroke="rgba(255,255,255,0.2)" />
+                    <rect x="18" y="54" width="58" height="36" rx="7" fill="#4c1d95" stroke="#c4b5fd" />
+                    <text x="47" y="76" text-anchor="middle" fill="#ffffff" font-size="9" font-weight="bold">PROMPT</text>
+                    <line x1="76" y1="72" x2="98" y2="72" stroke="#c4b5fd" stroke-width="2" />
+                    <rect x="98" y="34" width="70" height="76" rx="10" fill="#6d28d9" stroke="#ddd6fe" stroke-width="1.5" />
+                    <text x="133" y="64" text-anchor="middle" fill="#ffffff" font-size="11" font-weight="bold">LLM</text>
+                    <text x="133" y="79" text-anchor="middle" fill="#ede9fe" font-size="8">Transformer</text>
+                    <text x="133" y="92" text-anchor="middle" fill="#ddd6fe" font-size="7.5">Tokens + RAG</text>
+                    <line x1="168" y1="72" x2="188" y2="72" stroke="#34d399" stroke-width="2" />
+                    <rect x="188" y="50" width="54" height="44" rx="7" fill="#059669" />
+                    <text x="215" y="70" text-anchor="middle" fill="#ffffff" font-size="8.5" font-weight="bold">SALIDA</text>
+                    <text x="215" y="82" text-anchor="middle" fill="#ecfdf5" font-size="7.5">Verificada</text>
+                </svg>
+            </div>
+        </section>
+
+        <!-- 1. Marco Teórico -->
+        <section class="bg-white rounded-2xl p-5 sm:p-6 border border-violet-100 shadow-xs space-y-5">
+            <h2 class="text-lg sm:text-xl font-bold text-violet-950 border-b border-violet-100 pb-2.5">
+                1. Fundamentos de la IA Generativa y los Modelos de Lenguaje (LLMs)
+            </h2>
+            <div class="space-y-3 text-xs sm:text-sm text-slate-700 leading-relaxed">
+                <p>
+                    La <strong>IA Generativa</strong> es una rama de la inteligencia artificial orientada a crear contenido nuevo —texto, código, imágenes, audio o resúmenes— a partir de patrones aprendidos en grandes volúmenes de datos. En el caso del lenguaje, los <strong>Grandes Modelos de Lenguaje (LLMs)</strong> se basan en la arquitectura <em>Transformer</em> (Vaswani et al., 2017), que utiliza mecanismos de <strong>atención</strong> para modelar relaciones entre palabras incluso a larga distancia dentro de un texto.
+                </p>
+                <p>
+                    Es fundamental entender que un LLM no "razona" como una persona ni consulta una base de hechos infalible: calcula la probabilidad del siguiente <strong>token</strong> (fragmento de palabra) dado un contexto. Por ello puede producir <strong>alucinaciones</strong> (afirmaciones fluidas y convincentes pero falsas), lo que hace indispensable la verificación humana y técnicas de anclaje como <strong>RAG</strong> (<em>Retrieval-Augmented Generation</em>).
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5">
+                <div class="bg-violet-50/50 border border-violet-200 border-l-4 border-l-violet-700 rounded-xl p-4 space-y-1">
+                    <span class="text-[11px] font-extrabold uppercase text-violet-800">CONCEPTO 1 • TOKENS</span>
+                    <h3 class="font-bold text-slate-900 text-sm">Tokenización y Ventana de Contexto</h3>
+                    <p class="text-xs text-slate-600 leading-relaxed">
+                        El texto se divide en unidades llamadas <strong>tokens</strong>. La <strong>ventana de contexto</strong> es el máximo de tokens que el modelo puede procesar en una sola conversación o solicitud (entrada + salida).
+                    </p>
+                </div>
+                <div class="bg-fuchsia-50/50 border border-fuchsia-200 border-l-4 border-l-fuchsia-700 rounded-xl p-4 space-y-1">
+                    <span class="text-[11px] font-extrabold uppercase text-fuchsia-800">CONCEPTO 2 • CONTROL</span>
+                    <h3 class="font-bold text-slate-900 text-sm">Temperatura y Aleatoriedad</h3>
+                    <p class="text-xs text-slate-600 leading-relaxed">
+                        La <strong>temperatura</strong> ajusta cuán predecible o creativa es la salida: valores bajos (ej. 0.0–0.2) favorecen respuestas deterministas; valores altos aumentan la diversidad léxica.
+                    </p>
+                </div>
+                <div class="bg-emerald-50/50 border border-emerald-200 border-l-4 border-l-emerald-700 rounded-xl p-4 space-y-1">
+                    <span class="text-[11px] font-extrabold uppercase text-emerald-800">CONCEPTO 3 • ANCLAJE</span>
+                    <h3 class="font-bold text-slate-900 text-sm">RAG (Generación Aumentada por Recuperación)</h3>
+                    <p class="text-xs text-slate-600 leading-relaxed">
+                        Antes de responder, el sistema busca fragmentos relevantes en documentos confiables (políticas, PDFs, bases vectoriales) y los inyecta en el prompt para reducir alucinaciones.
+                    </p>
+                </div>
+                <div class="bg-amber-50/50 border border-amber-200 border-l-4 border-l-amber-700 rounded-xl p-4 space-y-1">
+                    <span class="text-[11px] font-extrabold uppercase text-amber-800">CONCEPTO 4 • DISEÑO</span>
+                    <h3 class="font-bold text-slate-900 text-sm">Prompt Engineering</h3>
+                    <p class="text-xs text-slate-600 leading-relaxed">
+                        Disciplina de estructurar instrucciones claras especificando <strong>rol, tarea, contexto, restricciones y formato de salida</strong> (además de ejemplos mediante <em>few-shot prompting</em>).
+                    </p>
+                </div>
+            </div>
+
+            <div class="overflow-x-auto rounded-xl border border-violet-100">
+                <table class="w-full text-xs text-left border-collapse">
+                    <thead>
+                        <tr class="bg-violet-950 text-white">
+                            <th class="p-3 font-semibold">Técnica</th>
+                            <th class="p-3 font-semibold">¿Qué Hace?</th>
+                            <th class="p-3 font-semibold">Costo / Complejidad</th>
+                            <th class="p-3 font-semibold">Cuándo Usarla</th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-violet-100 bg-white">
+                        <tr>
+                            <td class="p-2.5 font-bold text-slate-900">Zero-Shot Prompting</td>
+                            <td class="p-2.5">Da la instrucción directa sin ejemplos previos</td>
+                            <td class="p-2.5 text-emerald-700 font-semibold">Muy baja</td>
+                            <td class="p-2.5">Resúmenes simples, traducción y clasificación básica</td>
+                        </tr>
+                        <tr class="bg-violet-50/30">
+                            <td class="p-2.5 font-bold text-slate-900">Few-Shot Prompting</td>
+                            <td class="p-2.5">Incluye 2–5 ejemplos de entrada/salida esperada</td>
+                            <td class="p-2.5 text-sky-700 font-semibold">Baja</td>
+                            <td class="p-2.5">Formatos estrictos (JSON, tablas, tono institucional)</td>
+                        </tr>
+                        <tr>
+                            <td class="p-2.5 font-bold text-slate-900">RAG</td>
+                            <td class="p-2.5">Recupera información externa actualizada antes de responder</td>
+                            <td class="p-2.5 text-amber-800 font-semibold">Media</td>
+                            <td class="p-2.5">Manuales internos, reglamentos y soporte con citas</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- 2. Cinco Ejemplos Reales -->
+        <section class="bg-white rounded-2xl p-5 sm:p-6 border border-violet-100 shadow-xs space-y-4">
+            <h2 class="text-lg sm:text-xl font-bold text-violet-950 border-b border-violet-100 pb-2.5">
+                2. Cinco Ejemplos Reales de IA Generativa y LLMs
+            </h2>
+            <div class="space-y-3">
+                <article class="border border-slate-200 border-l-4 border-l-violet-700 rounded-xl p-4 bg-white space-y-1.5">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <span class="text-[11px] font-extrabold px-2.5 py-0.5 rounded-full bg-violet-100 text-violet-900">EJEMPLO 1 • EDUCACIÓN</span>
+                        <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200">Retroalimentación personalizada</span>
+                    </div>
+                    <h3 class="font-bold text-sm sm:text-base text-slate-900">Asistente de estudio basado en el temario oficial (RAG)</h3>
+                    <p class="text-xs text-slate-600 leading-relaxed">
+                        Un tutor virtual responde dudas exclusivamente a partir de las lecturas y reglamentos cargados por el docente, citando la página exacta para evitar respuestas inventadas.
+                    </p>
+                </article>
+
+                <article class="border border-slate-200 border-l-4 border-l-fuchsia-700 rounded-xl p-4 bg-white space-y-1.5">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <span class="text-[11px] font-extrabold px-2.5 py-0.5 rounded-full bg-fuchsia-100 text-fuchsia-900">EJEMPLO 2 • DESARROLLO DE SOFTWARE</span>
+                        <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200">Productividad y pruebas</span>
+                    </div>
+                    <h3 class="font-bold text-sm sm:text-base text-slate-900">Generación asistida de pruebas unitarias y documentación</h3>
+                    <p class="text-xs text-slate-600 leading-relaxed">
+                        Los equipos de ingeniería usan copilotos para redactar casos de prueba y explicar código legado, manteniendo siempre revisión por pares y pruebas automatizadas.
+                    </p>
+                </article>
+
+                <article class="border border-slate-200 border-l-4 border-l-emerald-700 rounded-xl p-4 bg-white space-y-1.5">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <span class="text-[11px] font-extrabold px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-900">EJEMPLO 3 • ATENCIÓN AL CLIENTE</span>
+                        <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200">Resumen de tickets</span>
+                    </div>
+                    <h3 class="font-bold text-sm sm:text-base text-slate-900">Síntesis automática de historiales largos de soporte</h3>
+                    <p class="text-xs text-slate-600 leading-relaxed">
+                        Antes de escalar un caso a un especialista, un LLM resume en 4 viñetas el problema reportado, los intentos previos y la prioridad estimada.
+                    </p>
+                </article>
+
+                <article class="border border-slate-200 border-l-4 border-l-amber-700 rounded-xl p-4 bg-white space-y-1.5">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <span class="text-[11px] font-extrabold px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-900">EJEMPLO 4 • SECTOR SALUD</span>
+                        <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200">Menos carga administrativa</span>
+                    </div>
+                    <h3 class="font-bold text-sm sm:text-base text-slate-900">Estructuración de notas clínicas dictadas por voz</h3>
+                    <p class="text-xs text-slate-600 leading-relaxed">
+                        Convierte transcripciones de consulta en borradores estructurados (síntomas, antecedentes, plan) que el profesional médico revisa, corrige y firma.
+                    </p>
+                </article>
+
+                <article class="border border-slate-200 border-l-4 border-l-indigo-700 rounded-xl p-4 bg-white space-y-1.5">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <span class="text-[11px] font-extrabold px-2.5 py-0.5 rounded-full bg-indigo-100 text-indigo-900">EJEMPLO 5 • LEGAL Y CUMPLIMIENTO</span>
+                        <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200">Extracción estructurada</span>
+                    </div>
+                    <h3 class="font-bold text-sm sm:text-base text-slate-900">Comparación de cláusulas y fechas en contratos</h3>
+                    <p class="text-xs text-slate-600 leading-relaxed">
+                        Extrae vigencias, penalizaciones y obligaciones en formato tabular para agilizar la revisión legal sin reemplazar la validación de abogados.
+                    </p>
+                </article>
+            </div>
+        </section>
+
+        <!-- 3. Simulador Interactivo de Prompt Engineering -->
+        <section class="bg-white rounded-2xl p-5 sm:p-6 border border-violet-100 shadow-xs space-y-4">
+            <h2 class="text-lg sm:text-xl font-bold text-violet-950 border-b border-violet-100 pb-2.5">
+                3. Simulador Interactivo: Comparando la Calidad de un Prompt
+            </h2>
+            <p class="text-xs sm:text-sm text-slate-600">
+                Alterna entre distintos niveles de instrucción para ver cómo mejora la precisión y utilidad de la respuesta:
+            </p>
+            <div class="flex flex-wrap gap-2">
+                <button type="button" id="btn-gen-vago" onclick="simularPromptGen('vago')" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-violet-700 text-white cursor-pointer transition">
+                    Prompt Vago
+                </button>
+                <button type="button" id="btn-gen-estructurado" onclick="simularPromptGen('estructurado')" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-100 text-slate-800 hover:bg-violet-50 border border-slate-200 cursor-pointer transition">
+                    Prompt Estructurado
+                </button>
+                <button type="button" id="btn-gen-rag" onclick="simularPromptGen('rag')" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-100 text-slate-800 hover:bg-violet-50 border border-slate-200 cursor-pointer transition">
+                    Prompt con RAG y Citas
+                </button>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-4 items-start">
+                <div class="md:col-span-7 space-y-1.5">
+                    <div id="gen-sim-titulo" class="text-xs sm:text-sm font-bold text-violet-900">
+                        Nivel 1: Instrucción ambigua (Sin rol, contexto ni formato)
+                    </div>
+                    <pre id="gen-sim-code" class="bg-slate-900 text-violet-200 p-3.5 rounded-xl text-xs overflow-x-auto border border-slate-800">PROMPT: "Explícame normalización de bases de datos."
+RESULTADO: Respuesta genérica, demasiado larga o con nivel inadecuado para el lector.</pre>
+                </div>
+                <div class="md:col-span-5 bg-violet-50/50 border border-violet-100 rounded-xl p-3.5 space-y-1.5 text-xs">
+                    <div class="font-bold text-violet-950">Diagnóstico de Calidad</div>
+                    <div id="gen-sim-meta" class="space-y-1 text-slate-700 leading-relaxed">
+                        <div><strong>Riesgo de alucinación:</strong> Medio-Alto.</div>
+                        <div><strong>Precisión de formato:</strong> Baja (no se indicó estructura).</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. Ejercicio 1: Emparejamiento por Arrastre / Clic -->
+        <section class="bg-white rounded-2xl p-5 sm:p-6 border border-violet-100 shadow-xs space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-2 border-b border-violet-100 pb-2.5">
+                <h2 class="text-lg sm:text-xl font-bold text-violet-950">
+                    4. Ejercicio 1 (Emparejamiento): Asigna cada Práctica a su Concepto
+                </h2>
+                <span class="text-xs font-bold bg-violet-50 text-violet-900 border border-violet-200 px-3 py-1 rounded-full">
+                    Arrastrar / Clic
+                </span>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-4">
+                <div class="md:col-span-5 space-y-2">
+                    <div class="text-xs font-bold text-slate-700">Prácticas por asignar</div>
+                    <div id="gen-bank" class="p-3 rounded-xl bg-violet-50/50 border-2 border-dashed border-violet-300 space-y-2 min-h-[180px]">
+                        <div id="gn-c1" draggable="true" data-cat="rag" class="gen-chip bg-white border-2 border-violet-200 rounded-xl p-2.5 text-xs font-semibold text-slate-900">
+                            Consultar primero una base documental interna e incluir citas exactas en la respuesta.
+                        </div>
+                        <div id="gn-c2" draggable="true" data-cat="fewshot" class="gen-chip bg-white border-2 border-violet-200 rounded-xl p-2.5 text-xs font-semibold text-slate-900">
+                            Agregar 3 ejemplos de entrada y salida JSON esperada dentro del prompt.
+                        </div>
+                        <div id="gn-c3" draggable="true" data-cat="temp" class="gen-chip bg-white border-2 border-violet-200 rounded-xl p-2.5 text-xs font-semibold text-slate-900">
+                            Reducir el parámetro a 0.1 para obtener respuestas consistentes en tareas de clasificación.
+                        </div>
+                        <div id="gn-c4" draggable="true" data-cat="alucinacion" class="gen-chip bg-white border-2 border-violet-200 rounded-xl p-2.5 text-xs font-semibold text-slate-900">
+                            Verificar manualmente una referencia bibliográfica inventada pero redactada con seguridad.
+                        </div>
+                    </div>
+                </div>
+                <div class="md:col-span-7 space-y-2.5">
+                    <div class="border-2 border-dashed border-violet-300 rounded-xl p-3 bg-violet-50/20">
+                        <span class="text-xs font-bold text-violet-950 block mb-1">RAG (Generación Aumentada por Recuperación)</span>
+                        <div id="gen-slot-rag" data-accept="rag" class="gen-slot rounded-lg bg-white p-2 space-y-1.5 border border-slate-200"></div>
+                    </div>
+                    <div class="border-2 border-dashed border-violet-300 rounded-xl p-3 bg-violet-50/20">
+                        <span class="text-xs font-bold text-violet-950 block mb-1">Few-Shot Prompting</span>
+                        <div id="gen-slot-fewshot" data-accept="fewshot" class="gen-slot rounded-lg bg-white p-2 space-y-1.5 border border-slate-200"></div>
+                    </div>
+                    <div class="border-2 border-dashed border-violet-300 rounded-xl p-3 bg-violet-50/20">
+                        <span class="text-xs font-bold text-violet-950 block mb-1">Control de Temperatura</span>
+                        <div id="gen-slot-temp" data-accept="temp" class="gen-slot rounded-lg bg-white p-2 space-y-1.5 border border-slate-200"></div>
+                    </div>
+                    <div class="border-2 border-dashed border-violet-300 rounded-xl p-3 bg-violet-50/20">
+                        <span class="text-xs font-bold text-violet-950 block mb-1">Mitigación de Alucinaciones</span>
+                        <div id="gen-slot-alucinacion" data-accept="alucinacion" class="gen-slot rounded-lg bg-white p-2 space-y-1.5 border border-slate-200"></div>
+                    </div>
+                </div>
+            </div>
+            <div class="flex flex-wrap gap-2.5">
+                <button type="button" id="btn-verificar-gen-match" class="px-4 py-2 rounded-xl bg-violet-700 hover:bg-violet-800 text-white text-xs font-bold cursor-pointer">
+                    Comprobar relaciones
+                </button>
+                <button type="button" id="btn-reiniciar-gen-match" class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 border border-slate-300 text-xs font-semibold cursor-pointer">
+                    Reiniciar ejercicio
+                </button>
+            </div>
+            <div id="gen-match-fb" class="hidden p-3 rounded-xl text-xs font-semibold border"></div>
+        </section>
+
+        <!-- 5. Ejercicio 2: Relacionar Columnas A <-> B -->
+        <section class="bg-white rounded-2xl p-5 sm:p-6 border border-violet-100 shadow-xs space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-2 border-b border-violet-100 pb-2.5">
+                <h2 class="text-lg sm:text-xl font-bold text-violet-950">
+                    5. Ejercicio 2 (Relacionar Columnas): Términos de LLMs
+                </h2>
+                <span class="text-xs font-bold bg-fuchsia-50 text-fuchsia-900 border border-fuchsia-200 px-3 py-1 rounded-full">
+                    Unir Columnas A ↔ B
+                </span>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div class="space-y-2">
+                    <span class="text-xs font-bold text-violet-950 block">Columna A • Concepto</span>
+                    <button type="button" data-gen-a="1" data-pair="p1" class="gen-col-a w-full flex items-center justify-between gap-2 text-left px-3.5 py-2.5 rounded-xl border-2 border-slate-200 bg-white hover:border-violet-500 text-xs font-semibold cursor-pointer transition">
+                        <span>1. Token</span>
+                        <span class="pair-badge hidden px-2 py-0.5 rounded-full bg-violet-700 text-white text-[10px] font-bold"></span>
+                    </button>
+                    <button type="button" data-gen-a="2" data-pair="p2" class="gen-col-a w-full flex items-center justify-between gap-2 text-left px-3.5 py-2.5 rounded-xl border-2 border-slate-200 bg-white hover:border-violet-500 text-xs font-semibold cursor-pointer transition">
+                        <span>2. Ventana de Contexto</span>
+                        <span class="pair-badge hidden px-2 py-0.5 rounded-full bg-violet-700 text-white text-[10px] font-bold"></span>
+                    </button>
+                    <button type="button" data-gen-a="3" data-pair="p3" class="gen-col-a w-full flex items-center justify-between gap-2 text-left px-3.5 py-2.5 rounded-xl border-2 border-slate-200 bg-white hover:border-violet-500 text-xs font-semibold cursor-pointer transition">
+                        <span>3. Alucinación</span>
+                        <span class="pair-badge hidden px-2 py-0.5 rounded-full bg-violet-700 text-white text-[10px] font-bold"></span>
+                    </button>
+                </div>
+                <div class="space-y-2">
+                    <span class="text-xs font-bold text-violet-950 block">Columna B • Definición</span>
+                    <button type="button" data-gen-b="a" data-match="p3" class="gen-col-b w-full flex items-center justify-between gap-2 text-left px-3.5 py-2.5 rounded-xl border-2 border-slate-200 bg-white hover:border-violet-500 text-xs font-semibold cursor-pointer transition">
+                        <span>Generación de información falsa o inventada presentada con apariencia de certeza.</span>
+                        <span class="pair-badge hidden px-2 py-0.5 rounded-full bg-violet-700 text-white text-[10px] font-bold"></span>
+                    </button>
+                    <button type="button" data-gen-b="b" data-match="p1" class="gen-col-b w-full flex items-center justify-between gap-2 text-left px-3.5 py-2.5 rounded-xl border-2 border-slate-200 bg-white hover:border-violet-500 text-xs font-semibold cursor-pointer transition">
+                        <span>Unidad mínima de texto (palabra o subpalabra) que procesa un modelo de lenguaje.</span>
+                        <span class="pair-badge hidden px-2 py-0.5 rounded-full bg-violet-700 text-white text-[10px] font-bold"></span>
+                    </button>
+                    <button type="button" data-gen-b="c" data-match="p2" class="gen-col-b w-full flex items-center justify-between gap-2 text-left px-3.5 py-2.5 rounded-xl border-2 border-slate-200 bg-white hover:border-violet-500 text-xs font-semibold cursor-pointer transition">
+                        <span>Límite máximo de tokens que el modelo puede leer y recordar en una interacción.</span>
+                        <span class="pair-badge hidden px-2 py-0.5 rounded-full bg-violet-700 text-white text-[10px] font-bold"></span>
+                    </button>
+                </div>
+            </div>
+            <div class="flex flex-wrap gap-2.5">
+                <button type="button" id="btn-verificar-gen-cols" class="px-4 py-2 rounded-xl bg-violet-700 hover:bg-violet-800 text-white text-xs font-bold cursor-pointer">
+                    Comprobar columnas
+                </button>
+                <button type="button" id="btn-reiniciar-gen-cols" class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 border border-slate-300 text-xs font-semibold cursor-pointer">
+                    Reiniciar columnas
+                </button>
+            </div>
+            <div id="gen-cols-fb" class="hidden p-3 rounded-xl text-xs font-semibold border"></div>
+        </section>
+
+        <!-- 6. Autoevaluación -->
+        <section class="bg-white rounded-2xl p-5 sm:p-6 border border-violet-100 shadow-xs space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2 border-b border-violet-100 pb-2.5">
+                <h2 class="text-lg sm:text-xl font-bold text-violet-950">6. Autoevaluación Rápida</h2>
+                <span id="gen-quiz-score" class="text-xs bg-violet-100 text-violet-900 font-bold px-3 py-1 rounded-full">Puntaje: 0 / 1</span>
+            </div>
+            <p class="font-bold text-xs sm:text-sm text-slate-900">
+                ¿Cuál es la ventaja principal de combinar un LLM con una arquitectura RAG?
+            </p>
+            <button type="button" data-gen-ok="false" class="gen-opt w-full text-left px-3.5 py-2.5 rounded-xl border border-slate-200 hover:bg-violet-50 text-xs cursor-pointer transition">
+                a. Elimina la necesidad de revisar el prompt o validar fuentes.
+            </button>
+            <button type="button" data-gen-ok="true" class="gen-opt w-full text-left px-3.5 py-2.5 rounded-xl border border-slate-200 hover:bg-violet-50 text-xs cursor-pointer transition">
+                b. Ancla las respuestas en documentos actualizados y verificables, reduciendo alucinaciones.
+            </button>
+            <div id="gen-quiz-fb" class="hidden p-2.5 rounded-lg text-xs font-semibold border"></div>
+        </section>
+
+        <!-- 6.5 Ejercicio 3: Completar Frases Técnicas -->
+        <section class="bg-white rounded-2xl p-5 sm:p-6 border border-violet-100 shadow-xs space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-2 border-b border-violet-100 pb-2.5">
+                <h2 class="text-lg sm:text-xl font-bold text-violet-950">
+                    6.5 Ejercicio 3 (Completar Frases): Parámetros y Arquitectura
+                </h2>
+                <span class="text-xs font-bold bg-emerald-50 text-emerald-900 border border-emerald-200 px-3 py-1 rounded-full">
+                    Selección Contextual
+                </span>
+            </div>
+            <div class="bg-violet-50/40 border border-violet-100 rounded-xl p-4 space-y-3 text-xs sm:text-sm text-slate-800 leading-relaxed">
+                <div>
+                    1. Los modelos de lenguaje modernos se basan en la arquitectura
+                    <select id="gen-cloze-1" class="mx-1 px-2.5 py-1 rounded-lg border border-violet-300 bg-white font-semibold text-violet-950">
+                        <option value="">-- elegir --</option>
+                        <option value="transformer">Transformer</option>
+                        <option value="arbol_b">Árbol B-Tree</option>
+                        <option value="pilas">Cola FIFO</option>
+                    </select>
+                    con mecanismos de atención para procesar contexto a larga distancia.
+                </div>
+                <div>
+                    2. Para tareas que requieren respuestas estables y menos aleatorias, se recomienda configurar una
+                    <select id="gen-cloze-2" class="mx-1 px-2.5 py-1 rounded-lg border border-violet-300 bg-white font-semibold text-violet-950">
+                        <option value="">-- elegir --</option>
+                        <option value="temp_baja">temperatura baja</option>
+                        <option value="temp_alta">temperatura máxima</option>
+                        <option value="sin_contexto">ventana de contexto cero</option>
+                    </select>
+                    en la configuración de generación.
+                </div>
+            </div>
+            <div class="flex flex-wrap gap-2.5">
+                <button type="button" id="btn-verificar-gen-cloze" class="px-4 py-2 rounded-xl bg-violet-700 hover:bg-violet-800 text-white text-xs font-bold cursor-pointer">
+                    Comprobar frases
+                </button>
+                <button type="button" id="btn-reiniciar-gen-cloze" class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 border border-slate-300 text-xs font-semibold cursor-pointer">
+                    Reiniciar frases
+                </button>
+            </div>
+            <div id="gen-cloze-fb" class="hidden p-3 rounded-xl text-xs font-semibold border"></div>
+        </section>
+
+        <!-- 6.6 Ejercicio 4: Verdadero o Falso -->
+        <section class="bg-white rounded-2xl p-5 sm:p-6 border border-violet-100 shadow-xs space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-2 border-b border-violet-100 pb-2.5">
+                <h2 class="text-lg sm:text-xl font-bold text-violet-950">
+                    6.6 Ejercicio 4 (Verdadero o Falso): Mitos sobre LLMs
+                </h2>
+                <span class="text-xs font-bold bg-amber-50 text-amber-900 border border-amber-200 px-3 py-1 rounded-full">
+                    Diagnóstico Rápido
+                </span>
+            </div>
+
+            <div class="border border-slate-200 rounded-xl p-3.5 space-y-2">
+                <p class="text-xs sm:text-sm font-bold text-slate-900">
+                    A. "Si un modelo de lenguaje redacta una cita o dato con mucha seguridad, significa que fue verificado automáticamente."
+                </p>
+                <div class="flex flex-wrap gap-2">
+                    <button type="button" data-gen-tf="1" data-val="V" class="gen-tf-btn px-3.5 py-1.5 rounded-lg border border-slate-300 text-xs font-bold cursor-pointer">Verdadero</button>
+                    <button type="button" data-gen-tf="1" data-val="F" class="gen-tf-btn px-3.5 py-1.5 rounded-lg border border-slate-300 text-xs font-bold cursor-pointer">Falso</button>
+                </div>
+                <div id="gen-tf-fb-1" class="hidden p-2.5 rounded-lg text-xs font-semibold border"></div>
+            </div>
+
+            <div class="border border-slate-200 rounded-xl p-3.5 space-y-2">
+                <p class="text-xs sm:text-sm font-bold text-slate-900">
+                    B. "Incluir ejemplos claros (few-shot prompting) suele mejorar la consistencia del formato de salida."
+                </p>
+                <div class="flex flex-wrap gap-2">
+                    <button type="button" data-gen-tf="2" data-val="V" class="gen-tf-btn px-3.5 py-1.5 rounded-lg border border-slate-300 text-xs font-bold cursor-pointer">Verdadero</button>
+                    <button type="button" data-gen-tf="2" data-val="F" class="gen-tf-btn px-3.5 py-1.5 rounded-lg border border-slate-300 text-xs font-bold cursor-pointer">Falso</button>
+                </div>
+                <div id="gen-tf-fb-2" class="hidden p-2.5 rounded-lg text-xs font-semibold border"></div>
+            </div>
+        </section>
+
+        <!-- 7. Referencias APA 7.ª Edición -->
+        <section class="bg-slate-900 text-violet-100 rounded-2xl p-5 border border-violet-900/40">
+            <h3 class="text-sm font-bold text-white mb-2">Referencias Bibliográficas (APA 7.ª edición)</h3>
+            <ul class="space-y-1.5 text-xs text-violet-100/90 leading-relaxed pl-5 -indent-5">
+                <li>Lewis, P., Perez, E., Piktus, A., Petroni, F., Karpukhin, V., Goyal, N., ... &amp; Kiela, D. (2020). Retrieval-augmented generation for knowledge-intensive NLP tasks. <em>Advances in Neural Information Processing Systems</em>, 33, 9459–9474.</li>
+                <li>Russell, S., &amp; Norvig, P. (2020). <em>Artificial intelligence: A modern approach</em> (4.ª ed.). Pearson.</li>
+                <li>Vaswani, A., Shazeer, N., Parmar, N., Uszkoreit, J., Jones, L., Gomez, A. N., Kaiser, Ł., &amp; Polosukhin, I. (2017). Attention is all you need. <em>Advances in Neural Information Processing Systems</em>, 30, 5998–6008.</li>
+            </ul>
+        </section>
+    </main>
+
+    <script>
+        (function () {
+            const promptsData = {
+                vago: {
+                    titulo: 'Nivel 1: Instrucción ambigua (Sin rol, contexto ni formato)',
+                    code: 'PROMPT: "Explícame normalización de bases de datos."\nRESULTADO: Respuesta genérica, demasiado larga o con nivel inadecuado para el lector.',
+                    meta: '<div><strong>Riesgo de alucinación:</strong> Medio-Alto.</div><div><strong>Precisión de formato:</strong> Baja (no se indicó estructura).</div>'
+                },
+                estructurado: {
+                    titulo: 'Nivel 2: Prompt estructurado (Rol + Tarea + Restricciones + Formato)',
+                    code: 'PROMPT: "Actúa como docente universitario de Bases de Datos.\nExplica 1FN, 2FN y 3FN en una tabla comparativa con columnas:\nRegla | Problema que resuelve | Ejemplo breve.\nAudiencia: estudiantes de primer año."',
+                    meta: '<div><strong>Riesgo de alucinación:</strong> Bajo-Medio.</div><div><strong>Precisión de formato:</strong> Alta (salida clara y directamente usable).</div>'
+                },
+                rag: {
+                    titulo: 'Nivel 3: Prompt anclado con RAG (Contexto documental + Citas)',
+                    code: 'SISTEMA: "Responde SOLO usando los fragmentos adjuntos.\nSi no hay evidencia, responde: No consta en el documento."\nPROMPT: "¿Cuál es la fecha límite de baja? Incluye sección y página."',
+                    meta: '<div><strong>Riesgo de alucinación:</strong> Reduced, but not eliminated (restringido a fuentes).</div><div><strong>Trazabilidad:</strong> Alta (permite auditoría humana directa).</div>'
+                }
+            };
+
+            window.simularPromptGen = function (clave) {
+                const info = promptsData[clave] || promptsData.vago;
+                document.getElementById('gen-sim-titulo').textContent = info.titulo;
+                document.getElementById('gen-sim-code').textContent = info.code;
+                document.getElementById('gen-sim-meta').innerHTML = info.meta;
+                ['vago', 'estructurado', 'rag'].forEach((k) => {
+                    const btn = document.getElementById(`btn-gen-${k}`);
+                    if (!btn) return;
+                    btn.className = k === clave
+                        ? 'px-3.5 py-2 rounded-xl text-xs font-bold bg-violet-700 text-white cursor-pointer transition'
+                        : 'px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-100 text-slate-800 hover:bg-violet-50 border border-slate-200 cursor-pointer transition';
+                });
+            };
+
+            let draggedChip = null;
+            let selectedChip = null;
+
+            document.querySelectorAll('.gen-chip').forEach((chip) => {
+                chip.addEventListener('dragstart', (ev) => {
+                    draggedChip = chip;
+                    if (ev.dataTransfer) ev.dataTransfer.setData('text/plain', chip.id);
+                });
+                chip.addEventListener('click', (ev) => {
+                    ev.stopPropagation();
+                    if (selectedChip === chip) {
+                        chip.classList.remove('selected-chip');
+                        selectedChip = null;
+                        return;
+                    }
+                    document.querySelectorAll('.gen-chip').forEach((c) => c.classList.remove('selected-chip'));
+                    chip.classList.add('selected-chip');
+                    selectedChip = chip;
+                });
+            });
+
+            document.querySelectorAll('.gen-slot').forEach((slot) => {
+                slot.addEventListener('dragover', (ev) => { ev.preventDefault(); slot.classList.add('drag-over'); });
+                slot.addEventListener('dragleave', () => slot.classList.remove('drag-over'));
+                slot.addEventListener('drop', (ev) => {
+                    ev.preventDefault();
+                    slot.classList.remove('drag-over');
+                    const chip = draggedChip || (ev.dataTransfer && document.getElementById(ev.dataTransfer.getData('text/plain')));
+                    if (chip) { slot.appendChild(chip); chip.classList.remove('selected-chip'); }
+                    draggedChip = null; selectedChip = null;
+                });
+                slot.addEventListener('click', () => {
+                    if (!selectedChip) return;
+                    slot.appendChild(selectedChip);
+                    selectedChip.classList.remove('selected-chip');
+                    selectedChip = null;
+                });
+            });
+
+            document.getElementById('btn-verificar-gen-match').addEventListener('click', () => {
+                let okCount = 0;
+                document.querySelectorAll('.gen-slot').forEach((slot) => {
+                    const exp = slot.dataset.accept;
+                    slot.querySelectorAll('.gen-chip').forEach((chip) => {
+                        if (chip.dataset.cat === exp) okCount += 1;
+                    });
+                });
+                const fb = document.getElementById('gen-match-fb');
+                fb.classList.remove('hidden', 'bg-emerald-50', 'text-emerald-900', 'border-emerald-300', 'bg-amber-50', 'text-amber-900', 'border-amber-300');
+                if (okCount === 4) {
+                    fb.classList.add('bg-emerald-50', 'text-emerald-900', 'border-emerald-300');
+                    fb.textContent = '¡Excelente! Asignaste correctamente las 4 prácticas a su concepto de IA Generativa.';
+                } else {
+                    fb.classList.add('bg-amber-50', 'text-amber-900', 'border-amber-300');
+                    fb.textContent = `Llevas ${okCount} de 4 relaciones correctas. Revisa las casillas e inténtalo de nuevo.`;
+                }
+            });
+
+            document.getElementById('btn-reiniciar-gen-match').addEventListener('click', () => {
+                const bank = document.getElementById('gen-bank');
+                ['gn-c1', 'gn-c2', 'gn-c3', 'gn-c4'].forEach((id) => {
+                    const chip = document.getElementById(id);
+                    if (chip && bank) { chip.classList.remove('selected-chip'); bank.appendChild(chip); }
+                });
+                document.getElementById('gen-match-fb').classList.add('hidden');
+                selectedChip = null; draggedChip = null;
+            });
+
+            let activeA = null;
+            const pairs = {};
+
+            document.querySelectorAll('.gen-col-a').forEach((btnA) => {
+                btnA.addEventListener('click', () => {
+                    document.querySelectorAll('.gen-col-a').forEach((b) => b.classList.remove('border-violet-700', 'bg-violet-50'));
+                    activeA = btnA;
+                    btnA.classList.add('border-violet-700', 'bg-violet-50');
+                });
+            });
+
+            document.querySelectorAll('.gen-col-b').forEach((btnB) => {
+                btnB.addEventListener('click', () => {
+                    const fb = document.getElementById('gen-cols-fb');
+                    if (!activeA) {
+                        fb.classList.remove('hidden', 'bg-emerald-50', 'text-emerald-900', 'border-emerald-300');
+                        fb.classList.add('bg-amber-50', 'text-amber-900', 'border-amber-300');
+                        fb.textContent = 'Primero selecciona un concepto de la Columna A.';
+                        return;
+                    }
+                    const idA = activeA.dataset.genA;
+                    const idB = btnB.dataset.genB;
+
+                    Object.keys(pairs).forEach((k) => {
+                        if (pairs[k] === idB) {
+                            delete pairs[k];
+                            const prevA = document.querySelector(`.gen-col-a[data-gen-a="${k}"]`);
+                            if (prevA) {
+                                prevA.classList.remove('border-emerald-500', 'bg-emerald-50');
+                                const badge = prevA.querySelector('.pair-badge');
+                                if (badge) { badge.textContent = ''; badge.classList.add('hidden'); }
+                            }
+                        }
+                    });
+
+                    if (pairs[idA]) {
+                        const prevB = document.querySelector(`.gen-col-b[data-gen-b="${pairs[idA]}"]`);
+                        if (prevB) {
+                            prevB.classList.remove('border-emerald-500', 'bg-emerald-50');
+                            const badge = prevB.querySelector('.pair-badge');
+                            if (badge) { badge.textContent = ''; badge.classList.add('hidden'); }
+                        }
+                    }
+
+                    pairs[idA] = idB;
+                    activeA.classList.remove('border-violet-700', 'bg-violet-50');
+                    activeA.classList.add('border-emerald-500', 'bg-emerald-50');
+                    btnB.classList.add('border-emerald-500', 'bg-emerald-50');
+
+                    const bA = activeA.querySelector('.pair-badge');
+                    const bB = btnB.querySelector('.pair-badge');
+                    if (bA) { bA.textContent = `Par ${idA}`; bA.classList.remove('hidden'); }
+                    if (bB) { bB.textContent = `Par ${idA}`; bB.classList.remove('hidden'); }
+
+                    activeA = null;
+                    fb.classList.add('hidden');
+                });
+            });
+
+            document.getElementById('btn-verificar-gen-cols').addEventListener('click', () => {
+                let okPairs = 0;
+                document.querySelectorAll('.gen-col-a').forEach((btnA) => {
+                    const idA = btnA.dataset.genA;
+                    const btnB = pairs[idA] ? document.querySelector(`.gen-col-b[data-gen-b="${pairs[idA]}"]`) : null;
+                    if (btnB && btnA.dataset.pair === btnB.dataset.match) okPairs += 1;
+                });
+                const fb = document.getElementById('gen-cols-fb');
+                fb.classList.remove('hidden', 'bg-emerald-50', 'text-emerald-900', 'border-emerald-300', 'bg-amber-50', 'text-amber-900', 'border-amber-300');
+                if (okPairs === 3) {
+                    fb.classList.add('bg-emerald-50', 'text-emerald-900', 'border-emerald-300');
+                    fb.textContent = '¡Excelente! Uniste correctamente los 3 pares entre ambas columnas.';
+                } else {
+                    fb.classList.add('bg-amber-50', 'text-amber-900', 'border-amber-300');
+                    fb.textContent = `Tienes ${okPairs} de 3 pares correctos.`;
+                }
+            });
+
+            document.getElementById('btn-reiniciar-gen-cols').addEventListener('click', () => {
+                Object.keys(pairs).forEach((k) => delete pairs[k]);
+                activeA = null;
+                document.querySelectorAll('.gen-col-a, .gen-col-b').forEach((b) => {
+                    b.classList.remove('border-violet-700', 'bg-violet-50', 'border-emerald-500', 'bg-emerald-50');
+                    const badge = b.querySelector('.pair-badge');
+                    if (badge) { badge.textContent = ''; badge.classList.add('hidden'); }
+                });
+                const fb = document.getElementById('gen-cols-fb');
+                fb.textContent = '';
+                fb.classList.add('hidden');
+            });
+
+            let scored = false;
+            document.querySelectorAll('.gen-opt').forEach((btn) => {
+                btn.addEventListener('click', () => {
+                    const isOk = btn.dataset.genOk === 'true';
+                    const fb = document.getElementById('gen-quiz-fb');
+                    document.querySelectorAll('.gen-opt').forEach((o) => o.classList.remove('bg-emerald-50', 'border-emerald-400', 'bg-rose-50', 'border-rose-400', 'font-bold'));
+                    fb.classList.remove('hidden', 'bg-emerald-50', 'text-emerald-900', 'border-emerald-300', 'bg-rose-50', 'text-rose-900', 'border-rose-300');
+                    if (isOk) {
+                        btn.classList.add('bg-emerald-50', 'border-emerald-400', 'font-bold');
+                        fb.classList.add('bg-emerald-50', 'text-emerald-900', 'border-emerald-300');
+                        fb.textContent = '¡Correcto! RAG recupera evidencia confiable antes de generar la respuesta, reduciendo alucinaciones.';
+                        if (!scored) {
+                            scored = true;
+                            document.getElementById('gen-quiz-score').textContent = 'Puntaje: 1 / 1';
+                        }
+                    } else {
+                        btn.classList.add('bg-rose-50', 'border-rose-400', 'font-bold');
+                        fb.classList.add('bg-rose-50', 'text-rose-900', 'border-rose-300');
+                        fb.textContent = 'Inténtalo de nuevo: recuerda que RAG complementa al LLM con recuperación de documentos.';
+                    }
+                });
+            });
+
+            document.getElementById('btn-verificar-gen-cloze').addEventListener('click', () => {
+                const c1 = document.getElementById('gen-cloze-1').value;
+                const c2 = document.getElementById('gen-cloze-2').value;
+                let ok = 0;
+                if (c1 === 'transformer') ok += 1;
+                if (c2 === 'temp_baja') ok += 1;
+                const fb = document.getElementById('gen-cloze-fb');
+                fb.classList.remove('hidden', 'bg-emerald-50', 'text-emerald-900', 'border-emerald-300', 'bg-amber-50', 'text-amber-900', 'border-amber-300');
+                if (ok === 2) {
+                    fb.classList.add('bg-emerald-50', 'text-emerald-900', 'border-emerald-300');
+                    fb.textContent = '¡Excelente! Completaste correctamente ambos enunciados (2 / 2).';
+                } else {
+                    fb.classList.add('bg-amber-50', 'text-amber-900', 'border-amber-300');
+                    fb.textContent = `Llevas ${ok} de 2 espacios correctos. Revisa las opciones seleccionadas.`;
+                }
+            });
+
+            document.getElementById('btn-reiniciar-gen-cloze').addEventListener('click', () => {
+                document.getElementById('gen-cloze-1').value = '';
+                document.getElementById('gen-cloze-2').value = '';
+                document.getElementById('gen-cloze-fb').classList.add('hidden');
+            });
+
+            const respuestasTF = {
+                1: {
+                    correcta: 'F',
+                    ok: '¡Correcto! Es Falso: un LLM puede generar afirmaciones o citas falsas (alucinaciones) con tono seguro.',
+                    err: 'Incorrecto: Es Falso; la fluidez del texto no garantiza veracidad factual.'
+                },
+                2: {
+                    correcta: 'V',
+                    ok: '¡Correcto! Es Verdadero: el few-shot prompting guía al modelo con ejemplos concretos del formato esperado.',
+                    err: 'Incorrecto: Es Verdadero; mostrar ejemplos reduce ambigüedad en la salida.'
+                }
+            };
+
+            document.querySelectorAll('.gen-tf-btn').forEach((btn) => {
+                btn.addEventListener('click', () => {
+                    const num = Number(btn.dataset.genTf);
+                    const val = btn.dataset.val;
+                    const info = respuestasTF[num];
+                    const fb = document.getElementById(`gen-tf-fb-${num}`);
+                    if (!info || !fb) return;
+
+                    document.querySelectorAll(`.gen-tf-btn[data-gen-tf="${num}"]`).forEach((b) => {
+                        b.classList.remove('bg-violet-700', 'text-white', 'border-violet-700');
+                    });
+                    btn.classList.add('bg-violet-700', 'text-white', 'border-violet-700');
+
+                    const esOk = val === info.correcta;
+                    fb.classList.remove('hidden', 'bg-emerald-50', 'text-emerald-900', 'border-emerald-300', 'bg-rose-50', 'text-rose-900', 'border-rose-300');
+                    fb.classList.add(esOk ? 'bg-emerald-50' : 'bg-rose-50', esOk ? 'text-emerald-900' : 'text-rose-900', esOk ? 'border-emerald-300' : 'border-rose-300');
+                    fb.textContent = esOk ? info.ok : info.err;
+                });
+            });
+        })();
+    </script>
+</body>
+</html>
