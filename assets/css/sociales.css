@@ -272,7 +272,7 @@ body:not(.page-conceptos-genero) .note:nth-child(3n) {
 .visual-figure iframe {
   display: block;
   width: 100%;
-  max-width: 760px;
+  max-width: 960px;
   height: auto;
   aspect-ratio: 16 / 9;
   margin: 12px auto;
