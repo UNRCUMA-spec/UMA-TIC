@@ -1,0 +1,596 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Cápsula UMA-TIC | Visión por Computadora: CNN y Sesgo Algorítmico</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet" />
+    <style>
+        body { font-family: 'Inter', sans-serif; background-color: #F4F6FA; color: #1E293B; }
+        h1, h2, h3, .font-heading { font-family: 'Plus Jakarta Sans', sans-serif; }
+        code, pre { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
+        .cv-chip { cursor: grab; user-select: none; touch-action: manipulation; transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease; }
+        .cv-chip:active { cursor: grabbing; }
+        .cv-chip.selected-chip { transform: scale(1.02); box-shadow: 0 0 0 3px #6B1D3A; border-color: #6B1D3A !important; background-color: #fdf2f8 !important; }
+        .cv-slot { min-height: 54px; transition: background-color 0.2s ease, border-color 0.2s ease; }
+        .cv-slot.drag-over { background-color: #fce7f3 !important; border-color: #6B1D3A !important; border-style: solid !important; }
+        .pair-badge.hidden { display: none !important; }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+    <!-- Barra Superior Institucional UMA-TIC -->
+    <header class="sticky top-0 z-50 bg-white/95 backdrop-blur-md border-b border-slate-200 shadow-sm">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
+            <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-[#6B1D3A] to-[#4A1227] flex items-center justify-center text-white font-bold shadow-sm border border-[#D4AF37]/70">
+                    <svg class="w-5 h-5 text-[#D4AF37]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                        <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/>
+                    </svg>
+                </div>
+                <div>
+                    <div class="flex items-center gap-2">
+                        <span class="font-heading font-extrabold text-slate-900 tracking-tight text-base sm:text-lg">UMA-TIC</span>
+                        <span class="hidden sm:inline-block text-[11px] font-semibold px-2 py-0.5 rounded-full bg-[#6B1D3A]/10 text-[#6B1D3A]">UNRC • LTIC</span>
+                    </div>
+                    <p class="text-[11px] text-slate-500 hidden sm:block">Unidades de Microaprendizaje en TIC</p>
+                </div>
+            </div>
+            <div class="flex items-center gap-2 bg-slate-100 px-3 py-1.5 rounded-full text-xs font-semibold text-slate-700">
+                <span>18 min</span>
+            </div>
+        </div>
+        <div class="w-full h-1 bg-slate-100">
+            <div id="reading-progress" class="h-full bg-gradient-to-r from-[#6B1D3A] via-[#9D174D] to-[#D4AF37] w-0 transition-all duration-150"></div>
+        </div>
+    </header>
+
+    <main class="flex-1 max-w-5xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-8 space-y-8">
+
+        <!-- HERO BANNER -->
+        <section class="relative overflow-hidden rounded-3xl bg-gradient-to-br from-[#2B0B17] via-[#4A1227] to-[#1E1024] text-white p-6 sm:p-10 shadow-xl">
+            <div class="absolute -top-24 -right-24 w-72 h-72 rounded-full bg-[#D4AF37]/15 blur-3xl pointer-events-none"></div>
+            <div class="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                <div class="lg:col-span-7 space-y-4">
+                    <div class="inline-flex flex-wrap items-center gap-2">
+                        <span class="px-3 py-1 rounded-full text-xs font-bold bg-[#D4AF37]/20 text-[#FDE047] border border-[#D4AF37]/40">
+                            Inteligencia Artificial • Nivel Intermedio-Avanzado
+                        </span>
+                        <span class="px-3 py-1 rounded-full text-xs font-bold bg-white/10 text-slate-200">
+                            6 dinámicas + Quiz de 6 preguntas
+                        </span>
+                    </div>
+                    <h1 class="text-2xl sm:text-4xl font-extrabold leading-tight tracking-tight">
+                        Visión por Computadora: <span class="text-transparent bg-clip-text bg-gradient-to-r from-[#FDE047] to-rose-200">CNN, Segmentación y Sesgo</span>
+                    </h1>
+                    <p class="text-slate-200 text-sm sm:text-base leading-relaxed">
+                        Analiza cómo las redes convolucionales aprenden jerarquías visuales, qué diferencia a la detección y segmentación, y cómo auditar sesgos en datasets de imágenes.
+                    </p>
+                </div>
+                <div class="lg:col-span-5 flex justify-center">
+                    <div class="w-full max-w-sm bg-black/30 border border-[#D4AF37]/30 rounded-2xl overflow-hidden shadow-inner">
+                        <img src="../../../assets/visuales/bases-de-datos/vision-computadora.png"
+                             alt="Portada UMA-TIC: Visión por Computadora, CNN y Sesgo Algorítmico"
+                             class="w-full h-44 object-cover block" />
+                        <div class="p-3 text-xs text-rose-100 space-y-1">
+                            <div class="font-bold text-white">Jerarquía Visual</div>
+                            <p class="text-slate-300">Bordes y texturas → Partes → Objetos → Auditoría por subgrupos.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECCIÓN 1: MARCO TEÓRICO -->
+        <section class="bg-white rounded-3xl p-6 sm:p-8 shadow-sm border border-slate-200/80 space-y-6">
+            <div class="flex items-center gap-3">
+                <span class="w-8 h-8 rounded-xl bg-[#6B1D3A]/15 text-[#6B1D3A] font-extrabold flex items-center justify-center text-sm">1</span>
+                <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900">Arquitecturas Convolucionales y Tareas Visuales</h2>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                <div class="bg-rose-50/50 border border-rose-200 border-l-4 border-l-[#6B1D3A] rounded-2xl p-4">
+                    <span class="text-[11px] font-extrabold uppercase text-[#6B1D3A]">Clasificación</span>
+                    <h3 class="font-bold text-slate-900 text-sm mt-1">Etiqueta Global</h3>
+                    <p class="text-xs text-slate-600 mt-1">Asigna una categoría a toda la imagen (ej. revisar si una radiografía o pieza tiene defecto).</p>
+                </div>
+                <div class="bg-amber-50/50 border border-amber-200 border-l-4 border-l-amber-600 rounded-2xl p-4">
+                    <span class="text-[11px] font-extrabold uppercase text-amber-800">Detección</span>
+                    <h3 class="font-bold text-slate-900 text-sm mt-1">Cajas Delimitadoras</h3>
+                    <p class="text-xs text-slate-600 mt-1">Localiza múltiples objetos con coordenadas (bounding boxes) y su clase (ej. conteo en inventario).</p>
+                </div>
+                <div class="bg-emerald-50/50 border border-emerald-200 border-l-4 border-l-emerald-700 rounded-2xl p-4">
+                    <span class="text-[11px] font-extrabold uppercase text-emerald-800">Segmentación</span>
+                    <h3 class="font-bold text-slate-900 text-sm mt-1">Máscara a Nivel Píxel</h3>
+                    <p class="text-xs text-slate-600 mt-1">Delimita regiones o instancias exactas (ej. medición de áreas en imágenes satelitales o médicas).</p>
+                </div>
+            </div>
+
+            <p class="text-slate-600 text-sm leading-relaxed">
+                En la práctica, se emplea <strong class="text-slate-900">Transfer Learning</strong> (reutilizar pesos preentrenados en capas iniciales) y <strong class="text-[#6B1D3A]">Data Augmentation</strong> (rotaciones, brillo, recortes) cuidando no invertir etiquetas sensibles como izquierda/derecha o códigos numéricos.
+            </p>
+        </section>
+
+        <!-- SECCIÓN 2: SIMULADOR DE AUGMENTATION -->
+        <section class="bg-white rounded-3xl p-6 sm:p-8 shadow-sm border border-slate-200/80 space-y-4">
+            <div class="flex items-center gap-3">
+                <span class="w-8 h-8 rounded-xl bg-amber-600/15 text-amber-700 font-extrabold flex items-center justify-center text-sm">2</span>
+                <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900">Simulador: Aumento de Datos y Riesgo de Etiqueta</h2>
+            </div>
+            <div class="flex flex-wrap gap-2">
+                <button type="button" id="btn-cv-brillo" onclick="simularCV('brillo')" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-[#6B1D3A] text-white transition">Variación de Luz</button>
+                <button type="button" id="btn-cv-flip" onclick="simularCV('flip')" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-slate-100 text-slate-700 border border-slate-200 transition">Espejo Horizontal</button>
+                <button type="button" id="btn-cv-crop" onclick="simularCV('crop')" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-slate-100 text-slate-700 border border-slate-200 transition">Recorte Agresivo</button>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-4 items-start">
+                <div class="md:col-span-7">
+                    <pre id="cv-sim-code" class="bg-slate-900 text-amber-200 p-4 rounded-2xl text-xs overflow-x-auto border border-slate-800">Transformación: Ajuste de brillo/contraste (±20%)
+Conserva etiqueta: Sí
+Impacto esperado: Mayor robustez ante iluminación desigual.</pre>
+                </div>
+                <div class="md:col-span-5 bg-rose-50/50 border border-rose-100 rounded-2xl p-4 text-xs sm:text-sm">
+                    <div class="font-bold text-[#6B1D3A] mb-1">Criterio de Auditoría</div>
+                    <p id="cv-sim-meta" class="text-slate-700">Útil en cámaras exteriores o almacenes sin iluminación controlada.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- DINÁMICA 1: AUDITORÍA DE DATASET VISUAL (NUEVO TIPO) -->
+        <section class="bg-white rounded-3xl p-6 sm:p-8 shadow-sm border border-slate-200/80 space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+                <div class="flex items-center gap-3">
+                    <span class="w-8 h-8 rounded-xl bg-fuchsia-600/15 text-fuchsia-700 font-extrabold flex items-center justify-center text-sm">3</span>
+                    <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900">Dinámica 1 • Auditoría de Dataset Visual</h2>
+                </div>
+                <span class="text-xs font-bold bg-fuchsia-50 text-fuchsia-900 border border-fuchsia-200 px-3 py-1 rounded-full">Nuevo tipo de pregunta</span>
+            </div>
+
+            <div class="border border-slate-200 rounded-2xl p-4 space-y-2">
+                <p class="text-xs sm:text-sm font-bold">Escenario 1: Un modelo de inspección de envases se entrenó solo con fotos de día y falla de noche.</p>
+                <div class="flex flex-wrap gap-2">
+                    <button type="button" data-cva="1" data-val="shift" class="cva-btn px-3 py-1.5 rounded-lg border border-slate-300 text-xs font-bold">Cambio de dominio / iluminación</button>
+                    <button type="button" data-cva="1" data-val="sql" class="cva-btn px-3 py-1.5 rounded-lg border border-slate-300 text-xs font-bold">Error de sintaxis HTML</button>
+                </div>
+                <div id="cva-fb-1" class="hidden p-2 rounded-lg text-xs font-semibold border"></div>
+            </div>
+
+            <div class="border border-slate-200 rounded-2xl p-4 space-y-2">
+                <p class="text-xs sm:text-sm font-bold">Escenario 2: Todas las fotos de la clase "Aprobado" tienen un fondo verde y las de "Rechazado" fondo rojo.</p>
+                <div class="flex flex-wrap gap-2">
+                    <button type="button" data-cva="2" data-val="shortcut" class="cva-btn px-3 py-1.5 rounded-lg border border-slate-300 text-xs font-bold">Aprendizaje de atajo (spurious correlation)</button>
+                    <button type="button" data-cva="2" data-val="ok" class="cva-btn px-3 py-1.5 rounded-lg border border-slate-300 text-xs font-bold">Balance ideal sin sesgo</button>
+                </div>
+                <div id="cva-fb-2" class="hidden p-2 rounded-lg text-xs font-semibold border"></div>
+            </div>
+        </section>
+
+        <!-- DINÁMICA 2: COMPLETAR FRASES -->
+        <section class="bg-white rounded-3xl p-6 sm:p-8 shadow-sm border border-slate-200/80 space-y-4">
+            <div class="flex items-center gap-3">
+                <span class="w-8 h-8 rounded-xl bg-emerald-600/15 text-emerald-700 font-extrabold flex items-center justify-center text-sm">4</span>
+                <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900">Dinámica 2 • Completar Frases Técnicas</h2>
+            </div>
+            <div class="bg-rose-50/40 border border-rose-100 rounded-2xl p-4 space-y-3 text-xs sm:text-sm text-slate-800">
+                <div>1. Las capas de <select id="cv-cl-1" class="mx-1 px-2 py-1 rounded-lg border border-rose-300 bg-white font-semibold"><option value="">-- elegir --</option><option value="pool">pooling</option><option value="dns">DNS</option></select> reducen resolución espacial y resumen activaciones.</div>
+                <div>2. Reutilizar pesos de una red entrenada en un dataset amplio se llama <select id="cv-cl-2" class="mx-1 px-2 py-1 rounded-lg border border-rose-300 bg-white font-semibold"><option value="">-- elegir --</option><option value="tl">transfer learning</option><option value="ftp">FTP</option></select>.</div>
+                <div>3. En detección de objetos, la superposición entre caja predicha y real se mide con <select id="cv-cl-3" class="mx-1 px-2 py-1 rounded-lg border border-rose-300 bg-white font-semibold"><option value="">-- elegir --</option><option value="iou">IoU</option><option value="ram">RAM</option></select>.</div>
+            </div>
+            <div class="flex gap-2">
+                <button type="button" id="btn-ver-cv-cl" class="px-4 py-2 rounded-xl bg-[#6B1D3A] text-white text-xs font-bold">Comprobar frases</button>
+                <button type="button" id="btn-rst-cv-cl" class="px-4 py-2 rounded-xl bg-slate-100 text-slate-800 border border-slate-300 text-xs font-semibold">Reiniciar</button>
+            </div>
+            <div id="cv-cl-fb" class="hidden p-3 rounded-xl text-xs font-semibold border"></div>
+        </section>
+
+        <!-- DINÁMICA 3: RELACIONAR COLUMNAS -->
+        <section class="bg-white rounded-3xl p-6 sm:p-8 shadow-sm border border-slate-200/80 space-y-4">
+            <div class="flex items-center gap-3">
+                <span class="w-8 h-8 rounded-xl bg-sky-600/15 text-sky-700 font-extrabold flex items-center justify-center text-sm">5</span>
+                <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900">Dinámica 3 • Relacionar Columnas A ↔ B</h2>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div class="space-y-2">
+                    <button type="button" data-cv-a="1" data-pair="p1" class="cv-col-a w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl border-2 border-slate-200 bg-white text-xs font-semibold"><span>1. Kernel / Filtro</span><span class="pair-badge hidden px-2 py-0.5 rounded-full bg-[#6B1D3A] text-white text-[10px] font-bold"></span></button>
+                    <button type="button" data-cv-a="2" data-pair="p2" class="cv-col-a w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl border-2 border-slate-200 bg-white text-xs font-semibold"><span>2. Bounding Box</span><span class="pair-badge hidden px-2 py-0.5 rounded-full bg-[#6B1D3A] text-white text-[10px] font-bold"></span></button>
+                    <button type="button" data-cv-a="3" data-pair="p3" class="cv-col-a w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl border-2 border-slate-200 bg-white text-xs font-semibold"><span>3. Evaluación por subgrupos</span><span class="pair-badge hidden px-2 py-0.5 rounded-full bg-[#6B1D3A] text-white text-[10px] font-bold"></span></button>
+                </div>
+                <div class="space-y-2">
+                    <button type="button" data-cv-b="a" data-match="p3" class="cv-col-b w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl border-2 border-slate-200 bg-white text-xs font-semibold"><span>Medir precisión separada por demografía, cámara o entorno.</span><span class="pair-badge hidden px-2 py-0.5 rounded-full bg-[#6B1D3A] text-white text-[10px] font-bold"></span></button>
+                    <button type="button" data-cv-b="b" data-match="p1" class="cv-col-b w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl border-2 border-slate-200 bg-white text-xs font-semibold"><span>Matriz de pesos que detecta bordes, texturas o patrones.</span><span class="pair-badge hidden px-2 py-0.5 rounded-full bg-[#6B1D3A] text-white text-[10px] font-bold"></span></button>
+                    <button type="button" data-cv-b="c" data-match="p2" class="cv-col-b w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl border-2 border-slate-200 bg-white text-xs font-semibold"><span>Rectángulo con coordenadas que ubica un objeto en la escena.</span><span class="pair-badge hidden px-2 py-0.5 rounded-full bg-[#6B1D3A] text-white text-[10px] font-bold"></span></button>
+                </div>
+            </div>
+            <div class="flex gap-2">
+                <button type="button" id="btn-ver-cv-cols" class="px-4 py-2 rounded-xl bg-[#6B1D3A] text-white text-xs font-bold">Comprobar columnas</button>
+                <button type="button" id="btn-rst-cv-cols" class="px-4 py-2 rounded-xl bg-slate-100 text-slate-800 border border-slate-300 text-xs font-semibold">Reiniciar</button>
+            </div>
+            <div id="cv-cols-fb" class="hidden p-3 rounded-xl text-xs font-semibold border"></div>
+        </section>
+
+        <!-- DINÁMICA 4: ORDENAR SECUENCIA -->
+        <section class="bg-white rounded-3xl p-6 sm:p-8 shadow-sm border border-slate-200/80 space-y-4">
+            <div class="flex items-center gap-3">
+                <span class="w-8 h-8 rounded-xl bg-indigo-600/15 text-indigo-700 font-extrabold flex items-center justify-center text-sm">6</span>
+                <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900">Dinámica 4 • Ordenar Secuencia (Proyecto de Visión)</h2>
+            </div>
+            <div class="space-y-2 text-xs sm:text-sm">
+                <div class="flex items-center justify-between gap-3 p-3 rounded-xl border border-slate-200 bg-slate-50"><span>Ajustar umbral de confianza y auditar errores por subgrupo.</span><select id="cv-o1" class="px-2.5 py-1 rounded-lg border bg-white font-bold"><option value="">Orden</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option></select></div>
+                <div class="flex items-center justify-between gap-3 p-3 rounded-xl border border-slate-200 bg-slate-50"><span>Definir tarea (clasificación/detección) y recolectar muestras diversas.</span><select id="cv-o2" class="px-2.5 py-1 rounded-lg border bg-white font-bold"><option value="">Orden</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option></select></div>
+                <div class="flex items-center justify-between gap-3 p-3 rounded-xl border border-slate-200 bg-slate-50"><span>Entrenar con Transfer Learning y validación estratificada.</span><select id="cv-o3" class="px-2.5 py-1 rounded-lg border bg-white font-bold"><option value="">Orden</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option></select></div>
+                <div class="flex items-center justify-between gap-3 p-3 rounded-xl border border-slate-200 bg-slate-50"><span>Etiquetar, revisar calidad de anotaciones y aplicar augmentation.</span><select id="cv-o4" class="px-2.5 py-1 rounded-lg border bg-white font-bold"><option value="">Orden</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option></select></div>
+            </div>
+            <div class="flex gap-2">
+                <button type="button" id="btn-ver-cv-o" class="px-4 py-2 rounded-xl bg-[#6B1D3A] text-white text-xs font-bold">Comprobar secuencia</button>
+                <button type="button" id="btn-rst-cv-o" class="px-4 py-2 rounded-xl bg-slate-100 text-slate-800 border border-slate-300 text-xs font-semibold">Reiniciar</button>
+            </div>
+            <div id="cv-o-fb" class="hidden p-3 rounded-xl text-xs font-semibold border"></div>
+        </section>
+
+        <!-- DINÁMICA 5: VERDADERO O FALSO -->
+        <section class="bg-white rounded-3xl p-6 sm:p-8 shadow-sm border border-slate-200/80 space-y-4">
+            <div class="flex items-center gap-3">
+                <span class="w-8 h-8 rounded-xl bg-amber-600/15 text-amber-700 font-extrabold flex items-center justify-center text-sm">7</span>
+                <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900">Dinámica 5 • Verdadero o Falso</h2>
+            </div>
+            <div class="space-y-2.5">
+                <div class="border border-slate-200 rounded-2xl p-3.5 space-y-2">
+                    <p class="text-xs sm:text-sm font-bold">1. "La segmentación semántica distingue entre dos instancias separadas del mismo objeto."</p>
+                    <div class="flex gap-2">
+                        <button type="button" data-cv-tf="1" data-val="V" class="cv-tf-btn px-4 py-1.5 rounded-lg border border-slate-300 text-xs font-bold">Verdadero</button>
+                        <button type="button" data-cv-tf="1" data-val="F" class="cv-tf-btn px-4 py-1.5 rounded-lg border border-slate-300 text-xs font-bold">Falso</button>
+                    </div>
+                    <div id="cv-tf-fb-1" class="hidden p-2 rounded-lg text-xs font-semibold border"></div>
+                </div>
+                <div class="border border-slate-200 rounded-2xl p-3.5 space-y-2">
+                    <p class="text-xs sm:text-sm font-bold">2. "Las etiquetas mal anotadas en el dataset limitan el techo de rendimiento del modelo."</p>
+                    <div class="flex gap-2">
+                        <button type="button" data-cv-tf="2" data-val="V" class="cv-tf-btn px-4 py-1.5 rounded-lg border border-slate-300 text-xs font-bold">Verdadero</button>
+                        <button type="button" data-cv-tf="2" data-val="F" class="cv-tf-btn px-4 py-1.5 rounded-lg border border-slate-300 text-xs font-bold">Falso</button>
+                    </div>
+                    <div id="cv-tf-fb-2" class="hidden p-2 rounded-lg text-xs font-semibold border"></div>
+                </div>
+                <div class="border border-slate-200 rounded-2xl p-3.5 space-y-2">
+                    <p class="text-xs sm:text-sm font-bold">3. "Un promedio global alto garantiza equidad en todos los grupos demográficos."</p>
+                    <div class="flex gap-2">
+                        <button type="button" data-cv-tf="3" data-val="V" class="cv-tf-btn px-4 py-1.5 rounded-lg border border-slate-300 text-xs font-bold">Verdadero</button>
+                        <button type="button" data-cv-tf="3" data-val="F" class="cv-tf-btn px-4 py-1.5 rounded-lg border border-slate-300 text-xs font-bold">Falso</button>
+                    </div>
+                    <div id="cv-tf-fb-3" class="hidden p-2 rounded-lg text-xs font-semibold border"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- DINÁMICA 6: EMPAREJAMIENTO -->
+        <section class="bg-white rounded-3xl p-6 sm:p-8 shadow-sm border border-slate-200/80 space-y-4">
+            <div class="flex items-center gap-3">
+                <span class="w-8 h-8 rounded-xl bg-violet-600/15 text-violet-700 font-extrabold flex items-center justify-center text-sm">8</span>
+                <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900">Dinámica 6 • Emparejamiento (Arrastrar o Clic)</h2>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-4">
+                <div class="md:col-span-5">
+                    <div id="cv-bank" class="p-3 rounded-2xl bg-rose-50/40 border-2 border-dashed border-rose-300 space-y-2 min-h-[160px]">
+<button type="button" id="cvc-1" draggable="true" data-cat="cls" aria-pressed="false" class="cv-chip w-full text-left bg-white border-2 border-rose-200 rounded-xl p-2.5 text-xs font-semibold">Indicar si una pieza tiene fisura o no.</button>
+<button type="button" id="cvc-2" draggable="true" data-cat="det" aria-pressed="false" class="cv-chip w-full text-left bg-white border-2 border-rose-200 rounded-xl p-2.5 text-xs font-semibold">Contar vehículos y peatones con recuadros.</button>
+<button type="button" id="cvc-3" draggable="true" data-cat="seg" aria-pressed="false" class="cv-chip w-full text-left bg-white border-2 border-rose-200 rounded-xl p-2.5 text-xs font-semibold">Trazar la frontera exacta de un tumor en resonancia.</button>
+                    </div>
+                </div>
+                <div class="md:col-span-7 space-y-2">
+                    <div class="border-2 border-dashed border-rose-300 rounded-xl p-2.5 bg-rose-50/20"><span class="text-xs font-bold text-[#6B1D3A] block mb-1">Clasificación</span><div data-accept="cls" role="group" tabindex="0" aria-label="Destino de clasificación. Elige una ficha y activa este destino." class="cv-slot rounded-lg bg-white p-2 space-y-1.5 border border-slate-200"></div></div>
+                    <div class="border-2 border-dashed border-rose-300 rounded-xl p-2.5 bg-rose-50/20"><span class="text-xs font-bold text-[#6B1D3A] block mb-1">Detección</span><div data-accept="det" role="group" tabindex="0" aria-label="Destino de detección. Elige una ficha y activa este destino." class="cv-slot rounded-lg bg-white p-2 space-y-1.5 border border-slate-200"></div></div>
+                    <div class="border-2 border-dashed border-rose-300 rounded-xl p-2.5 bg-rose-50/20"><span class="text-xs font-bold text-[#6B1D3A] block mb-1">Segmentación</span><div data-accept="seg" role="group" tabindex="0" aria-label="Destino de segmentación. Elige una ficha y activa este destino." class="cv-slot rounded-lg bg-white p-2 space-y-1.5 border border-slate-200"></div></div>
+                </div>
+            </div>
+            <div class="flex gap-2">
+                <button type="button" id="btn-ver-cv-match" class="px-4 py-2 rounded-xl bg-[#6B1D3A] text-white text-xs font-bold">Comprobar relaciones</button>
+                <button type="button" id="btn-rst-cv-match" class="px-4 py-2 rounded-xl bg-slate-100 text-slate-800 border border-slate-300 text-xs font-semibold">Reiniciar</button>
+            </div>
+            <div id="cv-match-fb" class="hidden p-3 rounded-xl text-xs font-semibold border"></div>
+        </section>
+
+        <!-- DINÁMICA 7: AUTOEVALUACIÓN FINAL (6 PREGUNTAS) -->
+        <section class="bg-gradient-to-br from-[#2B0B17] to-[#1E1024] text-white rounded-3xl p-6 sm:p-8 shadow-lg space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+                <h2 class="text-xl sm:text-2xl font-extrabold">Autoevaluación Final (6 preguntas)</h2>
+                <span id="quiz-score-badge" class="px-3.5 py-1.5 rounded-full text-xs font-bold bg-white/10 border border-[#D4AF37]/40 text-[#FDE047]">Puntaje: 0 / 6</span>
+            </div>
+
+            <div class="bg-white/5 border border-white/10 rounded-2xl p-4">
+                <p class="font-semibold text-sm mb-2">1. ¿Qué tipo de segmentación asigna una máscara de píxeles independiente a cada objeto individual?</p>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                    <button type="button" onclick="checkAnswer(1, true, this)" class="quiz-opt-1 text-left px-3 py-2 rounded-xl text-xs bg-white/10 hover:bg-white/20">A) Segmentación de instancias</button>
+                    <button type="button" onclick="checkAnswer(1, false, this)" class="quiz-opt-1 text-left px-3 py-2 rounded-xl text-xs bg-white/10 hover:bg-white/20">B) Ordenamiento SQL</button>
+                </div>
+                <p id="feedback-1" class="hidden mt-2 text-xs px-3 py-1.5 rounded-lg"></p>
+            </div>
+
+            <div class="bg-white/5 border border-white/10 rounded-2xl p-4">
+                <p class="font-semibold text-sm mb-2">2. ¿Por qué conviene usar Transfer Learning con pocos datos?</p>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                    <button type="button" onclick="checkAnswer(2, true, this)" class="quiz-opt-2 text-left px-3 py-2 rounded-xl text-xs bg-white/10 hover:bg-white/20">A) Aprovecha representaciones visuales ya aprendidas y reduce costo</button>
+                    <button type="button" onclick="checkAnswer(2, false, this)" class="quiz-opt-2 text-left px-3 py-2 rounded-xl text-xs bg-white/10 hover:bg-white/20">B) Elimina la validación</button>
+                </div>
+                <p id="feedback-2" class="hidden mt-2 text-xs px-3 py-1.5 rounded-lg"></p>
+            </div>
+
+            <div class="bg-white/5 border border-white/10 rounded-2xl p-4">
+                <p class="font-semibold text-sm mb-2">3. ¿Qué mide IoU (Intersection over Union)?</p>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                    <button type="button" onclick="checkAnswer(3, false, this)" class="quiz-opt-3 text-left px-3 py-2 rounded-xl text-xs bg-white/10 hover:bg-white/20">A) Velocidad de descarga</button>
+                    <button type="button" onclick="checkAnswer(3, true, this)" class="quiz-opt-3 text-left px-3 py-2 rounded-xl text-xs bg-white/10 hover:bg-white/20">B) Solapamiento entre predicción y anotación real</button>
+                </div>
+                <p id="feedback-3" class="hidden mt-2 text-xs px-3 py-1.5 rounded-lg"></p>
+            </div>
+
+            <div class="bg-white/5 border border-white/10 rounded-2xl p-4">
+                <p class="font-semibold text-sm mb-2">4. ¿Cuándo un flip horizontal puede dañar el dataset?</p>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                    <button type="button" onclick="checkAnswer(4, true, this)" class="quiz-opt-4 text-left px-3 py-2 rounded-xl text-xs bg-white/10 hover:bg-white/20">A) En texto, señales direccionales o asimetrías críticas</button>
+                    <button type="button" onclick="checkAnswer(4, false, this)" class="quiz-opt-4 text-left px-3 py-2 rounded-xl text-xs bg-white/10 hover:bg-white/20">B) Nunca afecta</button>
+                </div>
+                <p id="feedback-4" class="hidden mt-2 text-xs px-3 py-1.5 rounded-lg"></p>
+            </div>
+
+            <div class="bg-white/5 border border-white/10 rounded-2xl p-4">
+                <p class="font-semibold text-sm mb-2">5. ¿Cómo se detecta una disparidad por tono de piel o cámara?</p>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                    <button type="button" onclick="checkAnswer(5, true, this)" class="quiz-opt-5 text-left px-3 py-2 rounded-xl text-xs bg-white/10 hover:bg-white/20">A) Desglosando métricas por subgrupos y entornos</button>
+                    <button type="button" onclick="checkAnswer(5, false, this)" class="quiz-opt-5 text-left px-3 py-2 rounded-xl text-xs bg-white/10 hover:bg-white/20">B) Ocultando la matriz de confusión</button>
+                </div>
+                <p id="feedback-5" class="hidden mt-2 text-xs px-3 py-1.5 rounded-lg"></p>
+            </div>
+
+            <div class="bg-white/5 border border-white/10 rounded-2xl p-4">
+                <p class="font-semibold text-sm mb-2">6. ¿Qué es una correlación espuria (atajo) en visión?</p>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                    <button type="button" onclick="checkAnswer(6, false, this)" class="quiz-opt-6 text-left px-3 py-2 rounded-xl text-xs bg-white/10 hover:bg-white/20">A) Usar GPU</button>
+                    <button type="button" onclick="checkAnswer(6, true, this)" class="quiz-opt-6 text-left px-3 py-2 rounded-xl text-xs bg-white/10 hover:bg-white/20">B) Que el modelo se apoye en fondos o marcas de agua en vez del objeto</button>
+                </div>
+                <p id="feedback-6" class="hidden mt-2 text-xs px-3 py-1.5 rounded-lg"></p>
+            </div>
+        </section>
+
+        <!-- REFERENCIAS -->
+        <section class="bg-white rounded-3xl p-6 sm:p-8 shadow-sm border border-slate-200/80">
+            <h2 class="text-lg sm:text-xl font-extrabold text-slate-900 mb-3">📚 Referencias Bibliográficas (APA 7.ª ed.)</h2>
+            <ul class="space-y-2 text-xs sm:text-sm text-slate-600 pl-6 -indent-6">
+                <li>Buolamwini, J., &amp; Gebru, T. (2018). Gender shades: Intersectional accuracy disparities in commercial gender classification. <em>Proceedings of Machine Learning Research</em>, 81, 77–91.</li>
+                <li>Goodfellow, I., Bengio, Y., &amp; Courville, A. (2016). <em>Deep learning</em>. MIT Press.</li>
+                <li>Szeliski, R. (2022). <em>Computer vision: Algorithms and applications</em> (2.ª ed.). Springer.</li>
+            </ul>
+        </section>
+    </main>
+
+    <footer class="bg-white border-t border-slate-200 py-6 mt-auto">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-500">
+            <p>© UMA-TIC - Universidad Nacional Rosario Castellanos (UNRC) | Licenciatura en TIC</p>
+            <p>Recurso Educativo Abierto • Microaprendizaje Interactivo</p>
+        </div>
+    </footer>
+
+    <script>
+        window.addEventListener("scroll", () => {
+            const bar = document.getElementById("reading-progress");
+            const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+            bar.style.width = `${Math.min(100, Math.max(0, docHeight > 0 ? (window.scrollY / docHeight) * 100 : 0))}%`;
+        });
+
+        const cvSimMap = {
+            brillo: { code: "Transformación: Ajuste de brillo/contraste (±20%)\nConserva etiqueta: Sí\nImpacto esperado: Mayor robustez ante iluminación desigual.", meta: "Útil en cámaras exteriores o almacenes sin iluminación controlada." },
+            flip:   { code: "Transformación: Espejo horizontal\nConserva etiqueta: Depende (cuidado con texto/dirección)\nImpacto esperado: Riesgo de invertir semántica si no se filtra.", meta: "Evitar en lectura de placas, códigos o flechas de tránsito." },
+            crop:   { code: "Transformación: Recorte aleatorio agresivo\nConserva etiqueta: Solo si el objeto sigue visible\nImpacto esperado: Evitar cajas vacías o etiquetas huérfanas.", meta: "Revisar siempre que el IoU con la anotación siga siendo válido." }
+        };
+        function simularCV(k) {
+            document.getElementById("cv-sim-code").textContent = cvSimMap[k].code;
+            document.getElementById("cv-sim-meta").textContent = cvSimMap[k].meta;
+            ["brillo", "flip", "crop"].forEach((x) => {
+                document.getElementById(`btn-cv-${x}`).className = x === k
+                    ? "px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-[#6B1D3A] text-white transition"
+                    : "px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-slate-100 text-slate-700 border border-slate-200 transition";
+            });
+        }
+
+        // Dinámica 1: Auditoría
+        const cvaAns = {
+            1: { ok: "shift", msgOk: "¡Correcto! Es cambio de dominio/iluminación.", msgErr: "Incorrecto: falta diversidad de iluminación en el entrenamiento." },
+            2: { ok: "shortcut", msgOk: "¡Correcto! Es aprendizaje de atajo por el fondo.", msgErr: "Incorrecto: el modelo puede clasificar por color de fondo y no por la pieza." }
+        };
+        document.querySelectorAll(".cva-btn").forEach((btn) => {
+            btn.addEventListener("click", () => {
+                const n = btn.dataset.cva, val = btn.dataset.val;
+                document.querySelectorAll(`.cva-btn[data-cva="${n}"]`).forEach((b) => b.classList.remove("bg-[#6B1D3A]", "text-white", "border-[#6B1D3A]"));
+                btn.classList.add("bg-[#6B1D3A]", "text-white", "border-[#6B1D3A]");
+                const ok = val === cvaAns[n].ok, fb = document.getElementById(`cva-fb-${n}`);
+                fb.className = `p-2 rounded-lg text-xs font-semibold border ${ok ? "bg-emerald-50 text-emerald-900 border-emerald-300" : "bg-rose-50 text-rose-900 border-rose-300"}`;
+                fb.textContent = ok ? cvaAns[n].msgOk : cvaAns[n].msgErr;
+            });
+        });
+
+        // Dinámica 2: Completar
+        document.getElementById("btn-ver-cv-cl").addEventListener("click", () => {
+            const ok = (document.getElementById("cv-cl-1").value === "pool" ? 1 : 0)
+                     + (document.getElementById("cv-cl-2").value === "tl" ? 1 : 0)
+                     + (document.getElementById("cv-cl-3").value === "iou" ? 1 : 0);
+            const fb = document.getElementById("cv-cl-fb");
+            fb.className = `p-3 rounded-xl text-xs font-semibold border ${ok === 3 ? "bg-emerald-50 text-emerald-900 border-emerald-300" : "bg-amber-50 text-amber-900 border-amber-300"}`;
+            fb.textContent = ok === 3 ? "¡Excelente! 3 de 3 espacios correctos." : `Llevas ${ok} de 3 espacios correctos.`;
+        });
+        document.getElementById("btn-rst-cv-cl").addEventListener("click", () => {
+            ["cv-cl-1", "cv-cl-2", "cv-cl-3"].forEach((id) => { document.getElementById(id).value = ""; });
+            document.getElementById("cv-cl-fb").classList.add("hidden");
+        });
+
+        // Dinámica 3: Columnas
+        let activeA = null; const pairs = {};
+        document.querySelectorAll(".cv-col-a").forEach((b) => b.addEventListener("click", () => {
+            document.querySelectorAll(".cv-col-a").forEach((x) => x.classList.remove("border-[#6B1D3A]", "bg-rose-50"));
+            activeA = b; b.classList.add("border-[#6B1D3A]", "bg-rose-50");
+        }));
+        document.querySelectorAll(".cv-col-b").forEach((b) => b.addEventListener("click", () => {
+            const fb = document.getElementById("cv-cols-fb");
+            if (!activeA) { fb.className = "p-3 rounded-xl text-xs font-semibold border bg-amber-50 text-amber-900 border-amber-300"; fb.textContent = "Primero selecciona un concepto de la izquierda."; return; }
+            const idA = activeA.dataset.cvA, idB = b.dataset.cvB;
+            Object.keys(pairs).forEach((k) => { if (pairs[k] === idB) delete pairs[k]; });
+            pairs[idA] = idB;
+            document.querySelectorAll(".cv-col-a, .cv-col-b").forEach((x) => {
+                x.classList.remove("border-[#6B1D3A]", "bg-rose-50", "border-emerald-500", "bg-emerald-50");
+                const badge = x.querySelector(".pair-badge"); if (badge) { badge.textContent = ""; badge.classList.add("hidden"); }
+            });
+            Object.entries(pairs).forEach(([k, v]) => {
+                [document.querySelector(`.cv-col-a[data-cv-a="${k}"]`), document.querySelector(`.cv-col-b[data-cv-b="${v}"]`)].forEach((el) => {
+                    el.classList.add("border-emerald-500", "bg-emerald-50");
+                    const badge = el.querySelector(".pair-badge"); badge.textContent = `Par ${k}`; badge.classList.remove("hidden");
+                });
+            });
+            activeA = null; fb.classList.add("hidden");
+        }));
+        document.getElementById("btn-ver-cv-cols").addEventListener("click", () => {
+            let ok = 0;
+            document.querySelectorAll(".cv-col-a").forEach((aEl) => {
+                const bEl = pairs[aEl.dataset.cvA] ? document.querySelector(`.cv-col-b[data-cv-b="${pairs[aEl.dataset.cvA]}"]`) : null;
+                if (bEl && aEl.dataset.pair === bEl.dataset.match) ok += 1;
+            });
+            const fb = document.getElementById("cv-cols-fb");
+            fb.className = `p-3 rounded-xl text-xs font-semibold border ${ok === 3 ? "bg-emerald-50 text-emerald-900 border-emerald-300" : "bg-amber-50 text-amber-900 border-amber-300"}`;
+            fb.textContent = ok === 3 ? "¡Excelente! 3 de 3 pares correctos." : `Tienes ${ok} de 3 pares correctos.`;
+        });
+        document.getElementById("btn-rst-cv-cols").addEventListener("click", () => {
+            Object.keys(pairs).forEach((k) => delete pairs[k]); activeA = null;
+            document.querySelectorAll(".cv-col-a, .cv-col-b").forEach((x) => {
+                x.classList.remove("border-[#6B1D3A]", "bg-rose-50", "border-emerald-500", "bg-emerald-50");
+                const badge = x.querySelector(".pair-badge"); if (badge) { badge.textContent = ""; badge.classList.add("hidden"); }
+            });
+            document.getElementById("cv-cols-fb").classList.add("hidden");
+        });
+
+        // Dinámica 4: Secuencia (cv-o2=1, cv-o4=2, cv-o3=3, cv-o1=4)
+        document.getElementById("btn-ver-cv-o").addEventListener("click", () => {
+            const ok = (document.getElementById("cv-o2").value === "1" ? 1 : 0)
+                     + (document.getElementById("cv-o4").value === "2" ? 1 : 0)
+                     + (document.getElementById("cv-o3").value === "3" ? 1 : 0)
+                     + (document.getElementById("cv-o1").value === "4" ? 1 : 0);
+            const fb = document.getElementById("cv-o-fb");
+            fb.className = `p-3 rounded-xl text-xs font-semibold border ${ok === 4 ? "bg-emerald-50 text-emerald-900 border-emerald-300" : "bg-amber-50 text-amber-900 border-amber-300"}`;
+            fb.textContent = ok === 4 ? "¡Exacto! Flujo de visión en orden correcto (4 / 4)." : `Tienes ${ok} de 4 pasos en orden.`;
+        });
+        document.getElementById("btn-rst-cv-o").addEventListener("click", () => {
+            ["cv-o1", "cv-o2", "cv-o3", "cv-o4"].forEach((id) => { document.getElementById(id).value = ""; });
+            document.getElementById("cv-o-fb").classList.add("hidden");
+        });
+
+        // Dinámica 5: V/F
+        const cvTf = {
+            1: { ok: "F", msgOk: "¡Correcto! Es Falso: la segmentación de instancias separa objetos individuales.", msgErr: "Incorrecto: Es Falso." },
+            2: { ok: "V", msgOk: "¡Correcto! Es Verdadero: basura entra, basura sale.", msgErr: "Incorrecto: Es Verdadero." },
+            3: { ok: "F", msgOk: "¡Correcto! Es Falso: puede ocultar fallas graves en subgrupos minoritarios.", msgErr: "Incorrecto: Es Falso." }
+        };
+        document.querySelectorAll(".cv-tf-btn").forEach((btn) => {
+            btn.addEventListener("click", () => {
+                const n = Number(btn.dataset.cvTf), val = btn.dataset.val;
+                document.querySelectorAll(`.cv-tf-btn[data-cv-tf="${n}"]`).forEach((b) => b.classList.remove("bg-[#6B1D3A]", "text-white", "border-[#6B1D3A]"));
+                btn.classList.add("bg-[#6B1D3A]", "text-white", "border-[#6B1D3A]");
+                const ok = val === cvTf[n].ok, fb = document.getElementById(`cv-tf-fb-${n}`);
+                fb.className = `p-2 rounded-lg text-xs font-semibold border ${ok ? "bg-emerald-50 text-emerald-900 border-emerald-300" : "bg-rose-50 text-rose-900 border-rose-300"}`;
+                fb.textContent = ok ? cvTf[n].msgOk : cvTf[n].msgErr;
+            });
+        });
+
+        // Dinámica 6: Emparejamiento
+                let dragged = null, selected = null;
+        document.querySelectorAll(".cv-chip").forEach((chip) => {
+            chip.addEventListener("dragstart", (e) => {
+                if (selected) {
+                    selected.classList.remove("selected-chip");
+                    selected.setAttribute("aria-pressed", "false");
+                }
+                selected = null;
+                dragged = chip;
+                e.dataTransfer?.setData("text/plain", chip.id);
+            });
+            chip.addEventListener("dragend", () => { dragged = null; });
+            chip.addEventListener("click", (e) => {
+                e.stopPropagation();
+                document.querySelectorAll(".cv-chip").forEach((c) => {
+                    c.classList.remove("selected-chip");
+                    c.setAttribute("aria-pressed", "false");
+                });
+                selected = selected === chip ? null : chip;
+                if (selected) {
+                    selected.classList.add("selected-chip");
+                    selected.setAttribute("aria-pressed", "true");
+                }
+            });
+        });
+        document.querySelectorAll(".cv-slot").forEach((slot) => {
+            slot.addEventListener("dragover", (e) => {
+                e.preventDefault();
+                slot.classList.add("drag-over");
+            });
+            slot.addEventListener("dragleave", () => slot.classList.remove("drag-over"));
+            slot.addEventListener("drop", (e) => {
+                e.preventDefault();
+                slot.classList.remove("drag-over");
+                const chip = dragged || (e.dataTransfer && document.getElementById(e.dataTransfer.getData("text/plain")));
+                if (chip) {
+                    slot.appendChild(chip);
+                    chip.classList.remove("selected-chip");
+                    chip.setAttribute("aria-pressed", "false");
+                }
+                if (selected && selected !== chip) {
+                    selected.classList.remove("selected-chip");
+                    selected.setAttribute("aria-pressed", "false");
+                }
+                dragged = null;
+                selected = null;
+            });
+            slot.addEventListener("click", () => {
+                if (!selected) return;
+                slot.appendChild(selected);
+                selected.classList.remove("selected-chip");
+                selected.setAttribute("aria-pressed", "false");
+                selected = null;
+            });
+            slot.addEventListener("keydown", (e) => {
+                if (e.target !== slot || (e.key !== "Enter" && e.key !== " ")) return;
+                e.preventDefault();
+                slot.click();
+            });
+        });
+        document.getElementById("btn-ver-cv-match").addEventListener("click", () => {
+            let ok = 0;
+            document.querySelectorAll(".cv-slot").forEach((slot) => {
+                slot.querySelectorAll(".cv-chip").forEach((c) => { if (c.dataset.cat === slot.dataset.accept) ok += 1; });
+            });
+            const fb = document.getElementById("cv-match-fb");
+            fb.className = `p-3 rounded-xl text-xs font-semibold border ${ok === 3 ? "bg-emerald-50 text-emerald-900 border-emerald-300" : "bg-amber-50 text-amber-900 border-amber-300"}`;
+            fb.textContent = ok === 3 ? "¡Excelente! 3 de 3 tareas asignadas." : `Llevas ${ok} de 3 tarjetas correctas.`;
+        });
+        document.getElementById("btn-rst-cv-match").addEventListener("click", () => {
+            dragged = null;
+            selected = null;
+            const bank = document.getElementById("cv-bank");
+            ["cvc-1", "cvc-2", "cvc-3"].forEach((id) => {
+                const el = document.getElementById(id);
+                el.classList.remove("selected-chip");
+                el.setAttribute("aria-pressed", "false");
+                bank.appendChild(el);
+            });
+            document.getElementById("cv-match-fb").classList.add("hidden");
+        });
+
+        // Dinámica 7: Quiz 6 preguntas
+        const correctQuestions = new Set();
+        function checkAnswer(q, isCorrect, btnEl) {
+            document.querySelectorAll(`.quiz-opt-${q}`).forEach((b) => b.classList.remove("ring-2", "ring-emerald-400", "ring-rose-400", "bg-emerald-500/20", "bg-rose-500/20"));
+            btnEl.classList.add("ring-2", isCorrect ? "ring-emerald-400" : "ring-rose-400", isCorrect ? "bg-emerald-500/20" : "bg-rose-500/20");
+            if (isCorrect) correctQuestions.add(q); else correctQuestions.delete(q);
+            const fb = document.getElementById(`feedback-${q}`);
+            fb.className = `mt-2 text-xs px-3 py-1.5 rounded-lg ${isCorrect ? "bg-emerald-500/20 text-emerald-200" : "bg-rose-500/20 text-rose-200"}`;
+            fb.textContent = isCorrect ? "¡Correcto!" : "Revisa el marco teórico e inténtalo de nuevo.";
+            document.getElementById("quiz-score-badge").textContent = `Puntaje: ${correctQuestions.size} / 6`;
+        }
+    </script>
+</body>
+</html>
