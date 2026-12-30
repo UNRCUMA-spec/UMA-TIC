@@ -37,24 +37,13 @@ export default {
       Un <strong class="text-fuchsia-800">espacio vectorial</strong> es un conjunto cerrado bajo suma de vectores y multiplicación por escalares que cumple axiomas de estructura algebraica, base para modelos geométricos, gráficos y análisis numérico en <strong class="text-violet-800">TIC</strong>.
     </p>
     <p>
-      Una <span class="bg-amber-100 text-amber-900 font-semibold px-1.5 py-0.5 rounded border border-amber-300">base</span> combina <span class="bg-cyan-100 text-cyan-900 font-semibold px-1.5 py-0.5 rounded border border-cyan-300">independencia lineal</span> con generación del espacio, y el número de vectores de esa base define la <strong class="text-cyan-800">dimensión</strong>. Revisa los acordeones y completa los 5 ejercicios interactivos:
-    "Subespacios"
-  ],
-  competenciaTemaCentral: "Álgebra / Estructura de espacio vectorial, combinación lineal, base y dimensión",
-  objetivoAprendizaje: "Identificar cuándo un conjunto de vectores forma una base de un espacio vectorial y determinar su dimensión en un lapso de 12 minutos.",
-  explicacion: `<div class="bg-gradient-to-r from-fuchsia-50 via-violet-50 to-amber-50 p-4 rounded-xl border-2 border-violet-300 text-slate-700 text-xs sm:text-sm leading-relaxed space-y-2 shadow-sm">
-    <p>
-      Un <strong class="text-fuchsia-800">espacio vectorial</strong> es un conjunto cerrado bajo suma de vectores y multiplicación por escalares que cumple axiomas de estructura algebraica.
-    </p>
-    <p>
-      Una <span class="bg-amber-100 text-amber-900 font-semibold px-1.5 py-0.5 rounded border border-amber-300">base</span> combina independencia lineal con generación del espacio, y el número de vectores de esa base define la <strong class="text-cyan-800">dimensión</strong>.
+      Una <span class="bg-amber-100 text-amber-900 font-semibold px-1.5 py-0.5 rounded border border-amber-300">base</span> combina <span class="bg-cyan-100 text-cyan-900 font-semibold px-1.5 py-0.5 rounded border border-cyan-300">independencia lineal</span> con generación del espacio, y el número de vectores de esa base define la <strong class="text-cyan-800">dimensión</strong>. Revisa los acordeones y completa los 5 ejercicios interactivos.
     </p>
   </div>`,
   tipoRecursoVisual: "Video Breve YouTube",
   videoId: "8W5k6auEQAA",
   videoTitulo: "BASE DE UN ESPACIO VECTORIAL - MÉTODO PARA OBTENER BASES - ÁLGEBRA LINEAL",
   urlVideo: "https://www.youtube.com/embed/8W5k6auEQAA",
-  recursoHtml: `<div class="bg-gradient-to-br from-fuchsia-50 via-violet-50 to-cyan-50 p-6 rounded-2xl border-2 border-fuchsia-400 space-y-5 shadow-sm">
   recursoHtml: `<div class="bg-gradient-to-br from-fuchsia-50 via-violet-50 to-cyan-50 p-6 rounded-2xl border-2 border-fuchsia-400 space-y-4 shadow-sm">
   <div class="bg-white/95 p-4 rounded-xl border-2 border-violet-400 shadow-sm text-center space-y-2">
     <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-gradient-to-r from-cyan-50 to-amber-50 border border-amber-300">
@@ -308,14 +297,6 @@ export default {
       "pregunta": "5. [Completar respuesta corta] ¿Cuál es la dimensión del espacio vectorial ℝ³?",
       "placeholder": "Escribe solo el número...",
       "respuestaCorrecta": "3"
-      "pregunta": "¿Cuál es la dimensión del espacio vectorial ℝ³?",
-      "opciones": [
-        "3",
-        "2",
-        "1",
-        "6"
-      ],
-      "respuestaCorrecta": 0
     },
     {
       "pregunta": "¿Qué sucede si un conjunto de vectores incluye el vector cero?",
@@ -399,7 +380,6 @@ export default {
       ],
       "respuestaCorrecta": 0
     }
-  ]
   ],
   retoPractico: {
     "tipo": "ordenar",
