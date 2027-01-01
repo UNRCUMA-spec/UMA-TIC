@@ -72,7 +72,8 @@ export default {
         <i class="fas fa-chevron-down text-xs text-fuchsia-700 transition-transform duration-200 group-open:rotate-180"></i>
       </summary>
       <div class="p-3.5 pt-2.5 text-xs text-slate-700 border-t-2 border-amber-200 bg-white space-y-2 leading-relaxed">
-        <p>Es <strong>reflexiva</strong>, <strong>simétrica</strong> y <strong>transitiva</strong>. Genera clases de equivalencia que forman una partición del conjunto.</p>
+        <p>Es <strong>reflexiva</strong>, <strong>simétrica</strong> y <strong>transitiva</strong>. Genera clases de equivalencia disjuntas que forman una partición del conjunto.</p>
+        <p>Ejemplo clásico: la igualdad (<code>=</code>) o la congruencia módulo <code>m</code> en números enteros.</p>
       </div>
     </details>
 
